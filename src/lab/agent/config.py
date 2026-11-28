@@ -57,6 +57,9 @@ class Arm(_Frozen):
     kind: Literal["agent", "pipeline"] = "agent"
     model: ModelSettings
     instructions: str = "baseline"
+    # E4: think as you go (the reference loop), a plan first with one re-plan after a tool
+    # error, or a check pass on each write action before it runs.
+    pattern: Literal["react", "plan_execute", "reflect"] = "react"
     tools: tuple[str, ...] = NON_CODE_TOOLS
     descriptions: DescriptionStyle = "clear"
     strict_schemas: bool = False

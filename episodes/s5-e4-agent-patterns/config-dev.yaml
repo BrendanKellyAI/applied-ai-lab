@@ -1,0 +1,22 @@
+# S5 E4: agent patterns. See PREREGISTRATION.md. Every arm is the reference agent
+# (season5/reference.yaml) with only the pattern changed (src/lab/agent/patterns.py).
+experiment: s5-e4-agent-patterns
+description: Pilot on the 58 dev cases
+cases: [dev]
+concurrency: 4
+requests_per_minute: 120
+arms:
+  # ReAct, think as you go: the reference loop. Its requests match E1's agent, so it runs from
+  # the cache.
+  - name: react
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+  # A plan call first (no tools), the plan added to the instructions, and one re-plan after the
+  # first tool error.
+  - name: plan-execute
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    pattern: plan_execute
+  # A policy check call before each booking, refund and closing decision runs; an objection
+  # stops the action once.
+  - name: reflect
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    pattern: reflect

@@ -2,10 +2,13 @@
 
 Stops when every appliance in the case is closed, when the model answers without asking for a
 tool, or when a cap is hit (turns, tool calls, input tokens), which leaves the case unresolved
-with the cap named. In E3's crash arm, a tool error also ends the run.
+with the cap named. In E3's crash arm, a tool error also ends the run. E4's plan and check calls
+(`lab.agent.patterns`) are recorded as turns of their own, with `step` naming them, and count
+towards the input token cap but not the turn cap.
 """
 
 import json
+from dataclasses import dataclass, field
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -16,10 +19,19 @@ from lab.agent.config import Arm, caps_for
 from lab.agent.env import CaseEnv
 from lab.agent.instructions import first_message, system_prompt
 from lab.agent.kb import KnowledgeBase
-from lab.agent.tool_specs import tool_specs
+from lab.agent.patterns import (
+    WRITE_TOOLS,
+    check_key,
+    check_request,
+    objection,
+    plan_request,
+    read_check,
+    replan_request,
+)
+from lab.agent.tool_specs import real_names, rename_in_text, tool_specs
 from lab.agent.tools import HarnessRules, error, run_tool
 from lab.providers.base import GenerationRequest
-from lab.providers.messages import Message, ToolCall, tool_result
+from lab.providers.messages import Message, ToolCall, tool_result, user
 
 StopReason = Literal[
     "closed", "no_tool_call", "cap_turns", "cap_tool_calls", "cap_tokens", "crash", "length"
@@ -39,6 +51,8 @@ class Turn(_Frozen):
     input_tokens: int
     output_tokens: int
     finish_reason: str
+    # "act" for the agent's own turns; E4's extra calls are "plan", "replan" or "check".
+    step: Literal["act", "plan", "replan", "check"] = "act"
 
 
 class ToolEvent(_Frozen):
@@ -47,7 +61,7 @@ class ToolEvent(_Frozen):
     name: str
     arguments_json: str
     result_json: str
-    outcome: Literal["ok", "tool_error", "blocked", "malformed"]
+    outcome: Literal["ok", "tool_error", "blocked", "malformed", "objected"]
 
 
 class CaseRun(_Frozen):
@@ -71,6 +85,28 @@ WRITE_TABLES = (
 )
 
 
+@dataclass
+class _Case:
+    """One case's working state: what the loop and its helpers share."""
+
+    env: CaseEnv
+    kb: KnowledgeBase
+    rules: HarnessRules
+    arm: Arm
+    caller: ModelCaller
+    history: list[Message]
+    turns: list[Turn] = field(default_factory=list)
+    events: list[ToolEvent] = field(default_factory=list)
+    checked: set[tuple[str, str]] = field(default_factory=set)
+    input_total: int = 0
+
+    def call(self, request: GenerationRequest, index: int, step: str = "act"):
+        result, source = self.caller(request)
+        self.turns.append(_turn(index, result, source, step))
+        self.input_total += result.input_tokens
+        return result
+
+
 def run_case(
     facts: CaseFacts,
     message: str,
@@ -82,49 +118,59 @@ def run_case(
 ) -> CaseRun:
     env = CaseEnv.open(facts)
     caps = caps_for(arm, facts.kind)
-    rules = HarnessRules(**arm.harness.model_dump())
     email = str(env.customer()["email"])
-    history: list[Message] = [
-        first_message(facts, message, email, attach_images=arm.images == "attach")
-    ]
+    first = first_message(facts, message, email, attach_images=arm.images == "attach")
+    case = _Case(env, kb, HarnessRules(**arm.harness.model_dump()), arm, caller, [first])
     tools = tool_specs(arm.tools, style=arm.descriptions, strict=arm.strict_schemas)
-    system = system_prompt(arm.instructions, env)
-    turns: list[Turn] = []
-    events: list[ToolEvent] = []
-    input_total = 0
+    system = rename_in_text(system_prompt(arm.instructions, env), arm.descriptions)
+    base = GenerationRequest(
+        provider=arm.model.provider,
+        model=arm.model.model,
+        system=system,
+        messages=(first,),
+        tools=tools,
+        tool_choice="auto",
+        max_output_tokens=arm.model.max_output_tokens,
+        reasoning=arm.model.reasoning,
+        metadata={"case_id": facts.case_id, "arm": arm.name, "turn": "0"},
+        cache_salt=f"repeat-{repeat}" if repeat else None,
+    )
+    today, names = env.policy.as_of.isoformat(), ", ".join(t.name for t in tools)
+    if arm.pattern == "plan_execute":
+        plan = case.call(plan_request(base, first, today, names), 0, "plan")
+        system = f"{system}\nYOUR PLAN\n{plan.text.strip()}\n"
+    replanned = False
     stop: StopReason = "cap_turns"
     for index in range(caps.max_turns):
         env.state.turn = index
-        request = GenerationRequest(
-            provider=arm.model.provider,
-            model=arm.model.model,
-            system=system,
-            messages=tuple(history),
-            tools=tools,
-            tool_choice="auto",
-            max_output_tokens=arm.model.max_output_tokens,
-            reasoning=arm.model.reasoning,
-            metadata={"case_id": facts.case_id, "arm": arm.name, "turn": str(index)},
-            cache_salt=f"repeat-{repeat}" if repeat else None,
+        metadata = {"case_id": facts.case_id, "arm": arm.name, "turn": str(index)}
+        request = base.model_copy(
+            update={"system": system, "messages": tuple(case.history), "metadata": metadata}
         )
-        result, source = caller(request)
-        turns.append(_turn(index, result, source))
-        input_total += result.input_tokens
+        result = case.call(request, index)
         if not result.tool_calls:
             stop = "length" if result.finish_reason == "length" else "no_tool_call"
             break
-        history.append(Message(role="assistant", text=result.text, tool_calls=result.tool_calls))
-        if len(events) + len(result.tool_calls) > caps.max_tool_calls:
+        case.history.append(
+            Message(role="assistant", text=result.text, tool_calls=result.tool_calls)
+        )
+        if len(case.events) + len(result.tool_calls) > caps.max_tool_calls:
             stop = "cap_tool_calls"
             break
-        crashed = _run_calls(env, kb, rules, arm, index, result.tool_calls, history, events)
-        if crashed:
+        before = len(case.events)
+        if _run_calls(case, request, index, result.tool_calls, today):
             stop = "crash"
             break
         if env.all_closed():
             stop = "closed"
             break
-        if input_total > caps.max_input_tokens:
+        failed = any(e.outcome != "ok" for e in case.events[before:])
+        if arm.pattern == "plan_execute" and failed and not replanned:
+            replanned = True
+            ask = replan_request(request, case.history, today, names)
+            revised = case.call(ask, index, "replan")
+            case.history.append(user(f"Revised plan:\n{revised.text.strip()}"))
+        if case.input_total > caps.max_input_tokens:
             stop = "cap_tokens"
             break
     run = CaseRun(
@@ -132,15 +178,15 @@ def run_case(
         arm=arm.name,
         repeat=repeat,
         stop_reason=stop,
-        turns=tuple(turns),
-        events=tuple(events),
+        turns=tuple(case.turns),
+        events=tuple(case.events),
         end_state=_end_state(env),
     )
     env.db.close()
     return run
 
 
-def _turn(index: int, result, source: str) -> Turn:
+def _turn(index: int, result, source: str, step: str = "act") -> Turn:
     return Turn(
         index=index,
         request_hash=result.request_hash,
@@ -150,39 +196,59 @@ def _turn(index: int, result, source: str) -> Turn:
         input_tokens=result.input_tokens,
         output_tokens=result.output_tokens,
         finish_reason=result.finish_reason,
+        step=step,
     )
 
 
-def _run_calls(env, kb, rules, arm: Arm, index: int, calls, history, events) -> bool:
+def _run_calls(case: _Case, request: GenerationRequest, index: int, calls, today: str) -> bool:
     """Run each call and append its result. True if the run must stop (crash arm)."""
+    arm, env = case.arm, case.env
+    names = real_names(arm.descriptions)
     for call in calls:
+        name = names.get(call.name, call.name)
+        outcome = None
         try:
             args = call.arguments()
         except ValueError as exc:
-            env.audit(call.name, call.arguments_json, "tool_error")
+            env.audit(name, call.arguments_json, "tool_error")
             result, outcome = error(f"could not read the arguments: {exc}"), "malformed"
         else:
-            if call.name not in arm.tools:
+            if name not in arm.tools:
                 env.audit(call.name, call.arguments_json, "tool_error")
                 result = error(f"there is no tool called {call.name}")
+            elif objected := _check(case, request, index, call, name, today):
+                result, outcome = objected, "objected"
             else:
-                result = run_tool(env, kb, rules, call.name, args)
-            outcome = _outcome(result)
-        text = json.dumps(result, ensure_ascii=False, default=str)
-        events.append(
+                result = run_tool(env, case.kb, case.rules, name, args)
+        outcome = outcome or _outcome(result)
+        text = rename_in_text(json.dumps(result, ensure_ascii=False, default=str), arm.descriptions)
+        case.events.append(
             ToolEvent(
                 turn=index,
                 call_id=call.call_id,
-                name=call.name,
+                name=name,
                 arguments_json=call.arguments_json,
                 result_json=text,
                 outcome=outcome,
             )
         )
-        history.append(tool_result(call, text, is_error="error" in result))
+        case.history.append(tool_result(call, text, is_error="error" in result))
         if arm.errors == "raised" and "error" in result:
             return True
     return False
+
+
+def _check(case: _Case, request, index: int, call, name: str, today: str) -> dict | None:
+    """E4's reflect pattern: the objection to a write action, or None to let it run."""
+    if case.arm.pattern != "reflect" or name not in WRITE_TOOLS:
+        return None
+    key = check_key(name, call.arguments_json)
+    if key in case.checked:
+        return None
+    case.checked.add(key)
+    result = case.call(check_request(request, case.history, call, today), index, "check")
+    verdict = read_check(result)
+    return None if verdict.ok else objection(verdict.problem)
 
 
 def _outcome(result: dict[str, object]) -> Literal["ok", "tool_error", "blocked"]:

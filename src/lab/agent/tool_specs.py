@@ -1,10 +1,13 @@
 """The agent's tool definitions: names, two description styles (E3) and argument schemas.
 
 `clear` descriptions say when to use the tool, what it needs and what it returns; `terse` ones
-are a few words. Schemas come `strict` (every field listed as required, optional ones nullable,
-no extra fields, as OpenAI strict mode needs) or `loose` (only the truly required fields).
+are a few words, under one-word names (`SHORT_NAMES`): the model sees the short names, and the
+loop maps them back before running the tool. Schemas come `strict` (every field listed as
+required, optional ones nullable, no extra fields, as OpenAI strict mode needs) or `loose` (only
+the truly required fields).
 """
 
+import re
 from dataclasses import dataclass
 from typing import Literal
 
@@ -172,6 +175,35 @@ TOOLS: tuple[ToolDef, ...] = (
     ),
 )
 BY_NAME = {tool.name: tool for tool in TOOLS}
+SHORT_NAMES = {
+    "lookup_order": "orders",
+    "check_warranty": "warranty",
+    "search_knowledge_base": "search",
+    "read_past_cases": "history",
+    "book_service_visit": "book",
+    "issue_refund": "refund",
+    "ask_customer": "ask",
+    "request_approval": "approve",
+    "close_case": "close",
+}
+_NAME_PATTERN = re.compile(r"\b(" + "|".join(SHORT_NAMES) + r")\b")
+
+
+def shown_name(name: str, style: DescriptionStyle) -> str:
+    """The name the model sees for a tool."""
+    return SHORT_NAMES.get(name, name) if style == "terse" else name
+
+
+def real_names(style: DescriptionStyle) -> dict[str, str]:
+    """Shown name to real name, for mapping the model's calls back."""
+    return {shown_name(name, style): name for name in BY_NAME}
+
+
+def rename_in_text(text: str, style: DescriptionStyle) -> str:
+    """Tool names in an instruction or a tool result, as the model sees them."""
+    if style != "terse":
+        return text
+    return _NAME_PATTERN.sub(lambda m: SHORT_NAMES[m.group(1)], text)
 
 
 def _property(field: Field, strict: bool) -> dict[str, object]:
@@ -196,7 +228,7 @@ def tool_specs(
 ) -> tuple[ToolSpec, ...]:
     return tuple(
         ToolSpec(
-            name=BY_NAME[name].name,
+            name=shown_name(name, style),
             description=getattr(BY_NAME[name], style),
             parameters=schema(BY_NAME[name], strict=strict),
             strict=strict,

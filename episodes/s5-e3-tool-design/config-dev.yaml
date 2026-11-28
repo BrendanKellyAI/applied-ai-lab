@@ -1,0 +1,25 @@
+# S5 E3: tool design. See PREREGISTRATION.md. Every arm is the reference agent
+# (season5/reference.yaml) with one setting changed.
+experiment: s5-e3-tool-design
+description: Pilot on the 58 dev cases
+cases: [dev]
+concurrency: 4
+requests_per_minute: 120
+arms:
+  # One-word tool names and one-line descriptions ("Look up orders.").
+  - name: terse
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    descriptions: terse
+  # The reference: clear descriptions saying when to use each tool, what it needs and what it
+  # returns; loose schemas; errors returned to the model. Its requests match E1's agent, so it
+  # runs from the cache.
+  - name: clear
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+  # Clear descriptions plus strict argument schemas (OpenAI strict mode).
+  - name: strict
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    strict_schemas: true
+  # Clear descriptions, but a tool error ends the run instead of going back to the model.
+  - name: raised
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    errors: raised

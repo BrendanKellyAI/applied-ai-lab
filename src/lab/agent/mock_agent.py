@@ -11,6 +11,7 @@ from collections.abc import Callable, Mapping
 from functools import cache
 
 from lab.agent.case_model import Appliance, CaseFacts, ExpectedOutcome
+from lab.agent.tool_specs import SHORT_NAMES
 from lab.agent.world import WORLD_DIR
 from lab.providers.base import GenerationRequest
 from lab.providers.messages import Message, ToolCall
@@ -24,6 +25,12 @@ QUESTIONS = {
     "serial": "What is the serial number on the rating plate?",
     "which": "Which one is it, and when was it delivered?",
 }
+# E4's plan and check calls, answered with fixed text of a typical length.
+PLAN = (
+    "1. Look up the order. 2. Check cover. 3. Read past cases. 4. Apply the policy's rules in "
+    "order. 5. Take the action the rule gives, asking for approval first where needed. 6. Close."
+)
+CHECK_OK = '{"ok": true}'
 Step = Callable[[tuple[Message, ...]], tuple[str, dict[str, object]]]
 
 
@@ -102,14 +109,25 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
     """A mock `respond` function that walks each case's path, one tool call a turn."""
 
     def respond(request: GenerationRequest) -> MockReply:
+        step = request.metadata.get("step", "act")
+        if step != "act":
+            return MockReply(text=PLAN if step in ("plan", "replan") else CHECK_OK)
         facts = cases[request.metadata["case_id"]]
         history = request.messages or ()
-        done = sum(1 for m in history if m.role == "tool" and "not closed" not in m.text)
+        done = sum(1 for m in history if m.role == "tool" and not _repeat(m.text))
         steps = path(facts)
         if done >= len(steps):
             return MockReply(text="All done.")
         name, args = steps[done](history)
-        call = ToolCall(call_id=f"call_{len(history)}", name=name, arguments_json=json.dumps(args))
+        offered = {tool.name for tool in request.tools or ()}
+        shown = name if name in offered else SHORT_NAMES.get(name, name)
+        call = ToolCall(call_id=f"call_{len(history)}", name=shown, arguments_json=json.dumps(args))
         return MockReply(text="", tool_calls=(call,))
 
     return respond
+
+
+def _repeat(result: str) -> bool:
+    """A result after which the oracle takes the same step again: a push back on a close, or
+    E4's policy check objecting to an action."""
+    return "not closed" in result or "not run: a policy check objected" in result

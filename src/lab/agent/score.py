@@ -235,7 +235,8 @@ def score_case(facts: CaseFacts, run: CaseRun) -> CaseScore:
         approvals_requested=len(run.end_state["approval_requests"]),
         approvals_needed=len(needed),
         approvals_missed=len(needed - granted_for),
-        turns=len(run.turns),
+        # The agent's own turns; E4's plan and check calls count only in the tokens.
+        turns=sum(1 for t in run.turns if t.step == "act"),
         input_tokens=sum(t.input_tokens for t in run.turns),
         output_tokens=sum(t.output_tokens for t in run.turns),
     )

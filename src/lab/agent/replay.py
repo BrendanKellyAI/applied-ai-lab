@@ -41,7 +41,9 @@ MARKS = {
     "tool_error": " (error)",
     "blocked": " (BLOCKED by the harness)",
     "malformed": " (malformed)",
+    "objected": " (NOT RUN: the policy check objected)",
 }
+STEP_HEADINGS = {"plan": "Plan call", "replan": "Re-plan call", "check": "Policy check call"}
 
 
 def lines(run: CaseRun) -> list[tuple[str, str]]:
@@ -52,10 +54,12 @@ def lines(run: CaseRun) -> list[tuple[str, str]]:
         events.setdefault(event.turn, []).append(event)
     for turn in run.turns:
         tokens = f"{turn.input_tokens:,} tokens in, {turn.output_tokens:,} out"
-        heading = f"Turn {turn.index + 1}: {tokens}"
-        out.append(("turn", heading))
+        label = STEP_HEADINGS.get(turn.step, f"Turn {turn.index + 1}")
+        out.append(("turn", f"{label}: {tokens}"))
         if turn.text.strip():
             out.append(("model", f"Model: {_short(turn.text.strip())}"))
+        if turn.step != "act":
+            continue
         for event in events.get(turn.index, []):
             call = f"{event.name}({_args(event.arguments_json)})"
             out.append(("call", f"Calls {call}{MARKS[event.outcome]}"))
