@@ -1,0 +1,12 @@
+{
+ "planned": 161,
+ "written": 160,
+ "failed_wording": [
+  "E5-TWOPART-037"
+ ],
+ "rejected_by_checker": {
+  "E5-SINGLE-000": "{\"answers\": false, \"reason\": \"The reference answer gives the parts lead time for Scotland South, which addresses the wait, but it does not name the service team covering that region as the guidance requires for questions that identify a region; the question also asks about 'my repair,' and the answer applies only to warranty repairs without saying whether the customer's repair qualifies.\"}",
+  "E5-DEV-SINGLE-004": "{\"answers\": false, \"reason\": \"The reference answer gives the visit time for Island Areas but does not name the service team that covers that region, which the question's postcode-area rule requires.\"}"
+ },
+ "kept": 158
+}

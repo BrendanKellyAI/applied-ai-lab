@@ -42,7 +42,10 @@ CHECK_SYSTEM = (
     "written for it. Reply with a JSON object and nothing else: "
     '{"answers": true or false, "reason": "one sentence"}. answers is true only if the reference '
     "answer answers every part of the question, and the question asks for nothing the answer "
-    "leaves out."
+    "leaves out. The library is invented for a test, so its values (times, distances, prices) "
+    "may look unusual: never judge whether a value is plausible. A question that gives a "
+    "postcode area is answered by naming the service team that covers it and then that "
+    "region's terms."
 )
 CHARS_PER_TOKEN = 4
 

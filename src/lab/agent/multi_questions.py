@@ -26,7 +26,7 @@ from lab.rag.build_corpus.build import blueprint
 from lab.rag.build_corpus.catalogue import CorpusConfig, load_corpus_config
 from lab.rag.build_corpus.facts import Fact
 from lab.rag.build_corpus.generate import Task
-from lab.rag.build_corpus.questions import check_question, clean, question_tasks
+from lab.rag.build_corpus.questions import check_question, clean, question_tasks, subject
 from lab.rag.build_corpus.v1 import load_v1
 from lab.rag.corpus import Document, Item, Span, load_library
 from lab.rag.index import words
@@ -38,6 +38,23 @@ PUBLIC_SCOPES = ("general", "product", "plan", "region")
 # UK postcode areas in no region's list: a question about one cannot be answered.
 UNSERVED_AREAS = ("PL", "EX", "TR", "OX", "RG", "SO", "PO", "NR", "IP", "CB", "LN", "HU")
 NEAR_DUPLICATE = 0.6
+# Amendment 1: S2's two-part prompt asks for a question "that needs both facts", and the S5
+# generator answered it by linking the facts (a difference, a total, one timed by the other),
+# which the reference answer, the two facts, does not give. E5 asks for two plain parts.
+TWO_PART = (
+    "Here are two facts from Halvard Home's documents:\n"
+    '"{fact}"\n'
+    '"{fact_b}"\n'
+    'Write one question a customer would ask in two parts joined by "and": the first part '
+    "asks what the first fact answers, about {entity}; the second asks what the second fact "
+    "answers, about {entity_b}. Do not compare, add up or link the two parts. Do not include "
+    "either answer. Use everyday words. Reply with the question only."
+)
+LINKED = re.compile(
+    r"\b(compare[ds]?|comparison|difference|differ|total|combined|altogether|whether|"
+    r"(more|less|longer|shorter|sooner|later) than)\b",
+    re.IGNORECASE,
+)
 NOT_FOUND_ANSWER = "The documents do not say which service team covers that postcode area."
 COUNTS = {
     "test": {"two_part": 40, "bridge": 40, "not_found": 20, "single": 30},
@@ -149,7 +166,18 @@ def _as_s2(plan: ItemPlan) -> ItemPlan:
 
 
 def tasks(s2: S2, plans: Sequence[ItemPlan]) -> list[Task]:
-    return question_tasks(s2.config, [_as_s2(p) for p in plans], s2.facts)
+    """S2's prompts, except two-part questions, which use E5's own (Amendment 1)."""
+    out = []
+    s2_tasks = question_tasks(s2.config, [_as_s2(p) for p in plans], s2.facts)
+    for plan, task in zip(plans, s2_tasks, strict=True):
+        if plan.type == "two_part":
+            a, b = (s2.facts[f] for f in plan.facts)
+            prompt = TWO_PART.format(
+                fact=a.named, fact_b=b.named, entity=subject(a), entity_b=subject(b)
+            )
+            task = task.model_copy(update={"prompt": prompt})
+        out.append(task)
+    return out
 
 
 def check(s2: S2, plans: Mapping[str, ItemPlan], task_id: str, text: str) -> str | None:
@@ -158,6 +186,13 @@ def check(s2: S2, plans: Mapping[str, ItemPlan], task_id: str, text: str) -> str
     if problem:
         return problem
     question = clean(text)
+    if plans[task_id].type == "two_part":
+        linked = LINKED.search(question)
+        if linked or " and " not in question:
+            return (
+                'Ask two separate things joined by "and": one for each fact. Do not compare, '
+                "add up or link them."
+            )
     if any(similarity(question, other) >= NEAR_DUPLICATE for other in s2.questions):
         return "It is too close to a question already asked. Word it differently."
     return None

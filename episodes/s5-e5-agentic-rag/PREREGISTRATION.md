@@ -73,3 +73,22 @@ or reads more than 1.3 times the estimate, the test run goes back for approval f
 
 `build_questions.py` and `run.py` refuse to start without `budgets.s5-e5-agentic-rag`. The
 estimate goes to Brendan before any call.
+
+## Amendment 1, 28 November 2026 (after the first question build, before any arm ran)
+
+The first build kept 110 of 161 questions; the label checker rejected 51, for two reasons.
+
+- **Two-part questions linked their facts.** Asked for a question "that needs both facts",
+  the S5 generator joined them into a difference, a total, or one timed by the other ("How many
+  more working days ... compared to ..."). The reference answer, the two facts, does not give
+  that, so the checker was right; 22 of 40 test two-part questions went. E5 now asks for two
+  plain parts joined by "and", and a code check sends back a question that compares, adds up
+  or links them, or has no "and" (`TWO_PART` and `LINKED` in
+  `src/lab/agent/multi_questions.py`).
+- **The checker judged invented values.** It rejected bridge and single questions because a
+  value looked implausible ("201 minutes", "58 working days"). The library's values are
+  planted by design, so its instruction now says never to judge plausibility, and that a
+  postcode question is answered by naming the service team and then its region's terms.
+
+The questions are rebuilt with both changes; the arms, claims, cases and estimate are
+unchanged. Questions the checker still rejects are dropped and reported.

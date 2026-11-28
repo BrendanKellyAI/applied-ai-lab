@@ -118,3 +118,15 @@ def test_the_agent_searches_up_to_its_cap_then_answers(cap, tmp_path):
     numbers = [line for m in last for line in m.text.splitlines() if line.startswith("[P")]
     assert numbers[0].startswith("[P1]")
     assert len({c.chunk_id for c in answer.chunks}) == len(answer.chunks)
+
+
+def test_two_part_questions_must_ask_two_plain_parts():
+    plan = next(p for p in PLANS if p.type == "two_part")
+    a, b = (S2.facts[f].entity.split()[0] for f in plan.facts if S2.facts[f].entity)
+    by_id = {plan.id: plan}
+    linked = f"How many more days does the {a} take than the {b}?"
+    plain = f"How long does the {a} take and what does the {b} need?"
+    assert "Do not compare" in (check(S2, by_id, plan.id, linked) or "")
+    assert check(S2, by_id, plan.id, plain) in (None,) or "Do not compare" not in check(
+        S2, by_id, plan.id, plain
+    )
