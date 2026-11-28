@@ -59,7 +59,7 @@ def test_unresolved_split_tells_a_hand_over_from_a_wrong_action():
 
 
 def test_the_committed_counts_recompute_from_the_runs(monkeypatch):
-    monkeypatch.setattr(analyse, "model_prices", lambda: None)
+    monkeypatch.setattr(analyse, "model_prices", lambda *_: None)
     for name in analyse.ARMS:
         summary, money = analyse.arm_summary(name)
         assert money is None

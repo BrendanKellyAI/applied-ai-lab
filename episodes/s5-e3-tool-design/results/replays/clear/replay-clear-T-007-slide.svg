@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="884" viewBox="0 0 1600 884" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="884" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Turn 1: 2,435 tokens in, 78 out</text>
+<text x="80" y="78" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101505&#x27;)</text>
+<text x="80" y="112" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101505&quot;, &quot;product&quot;: &quot;Lumen smart thermostat&quot;, &quot;serial&quot;: &quot;LT12-80549&quot;, &quot;del</text>
+<text x="80" y="146" font-size="22" fill="#666666" font-weight="normal">ivery_date&quot;: &quot;2024-06-10&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 180.0, &quot;customer_email&quot;: &quot;emre.baptiste.108@example.test&quot;}</text>
+<text x="80" y="180" font-size="22" fill="#666666" font-weight="normal">]}</text>
+<text x="80" y="214" font-size="22" fill="#1f5fbf" font-weight="normal">Calls check_warranty(serial=&#x27;unknown&#x27;) (error)</text>
+<text x="80" y="248" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;error&quot;: &quot;no appliance with serial unknown&quot;, &quot;hint&quot;: &quot;check the serial on the rating plate&quot;}</text>
+<text x="80" y="282" font-size="22" fill="#1f5fbf" font-weight="normal">Calls read_past_cases(customer_email=&#x27;emre.baptiste.108@example.test&#x27;)</text>
+<text x="80" y="316" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;cases&quot;: []}</text>
+<text x="40" y="350" font-size="22" fill="#111111" font-weight="bold">Turn 2: 2,646 tokens in, 23 out</text>
+<text x="80" y="384" font-size="22" fill="#1f5fbf" font-weight="normal">Calls check_warranty(serial=&#x27;LT12-80549&#x27;)</text>
+<text x="80" y="418" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;serial&quot;: &quot;LT12-80549&quot;, &quot;product&quot;: &quot;Lumen smart thermostat&quot;, &quot;bought_from&quot;: &quot;Halvard Home order&quot;, &quot;de</text>
+<text x="80" y="452" font-size="22" fill="#666666" font-weight="normal">livery_date&quot;: &quot;2024-06-10&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 180.0, &quot;cover_ends&quot;: &quot;2028-03-10&quot;, &quot;in_cover_today&quot;: true</text>
+<text x="80" y="486" font-size="22" fill="#666666" font-weight="normal">, &quot;days_since_delivery&quot;: 875, &quot;days_out_of_cover&quot;: 0, &quot;recalled&quot;: fa ...</text>
+<text x="40" y="520" font-size="22" fill="#111111" font-weight="bold">Turn 3: 2,791 tokens in, 28 out</text>
+<text x="80" y="554" font-size="22" fill="#1f5fbf" font-weight="normal">Calls book_service_visit(serial=&#x27;LT12-80549&#x27;, fault=&#x27;no_power&#x27;)</text>
+<text x="80" y="588" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;visit_id&quot;: 1, &quot;serial&quot;: &quot;LT12-80549&quot;, &quot;region&quot;: &quot;London and South East&quot;, &quot;slot_id&quot;: &quot;S-6-001&quot;, &quot;star</text>
+<text x="80" y="622" font-size="22" fill="#666666" font-weight="normal">ts&quot;: &quot;2026-11-03T08:00:00&quot;}</text>
+<text x="40" y="656" font-size="22" fill="#111111" font-weight="bold">Turn 4: 2,885 tokens in, 87 out</text>
+<text x="80" y="690" font-size="22" fill="#1f5fbf" font-weight="normal">Calls close_case(serial=&#x27;LT12-80549&#x27;, decision=&#x27;repair_booked&#x27;, reason=&#x27;in_cover&#x27;, reply=&#x27;Your Lumen smart the</text>
+<text x="80" y="724" font-size="22" fill="#1f5fbf" font-weight="normal">rmostat is covered by warranty, and I’ve booked a repair visit for the no-power fault. The first available app</text>
+<text x="80" y="758" font-size="22" fill="#1f5fbf" font-weight="normal">ointment is 3 November 2026 at 08:00. The engineer will attend your London and South East region.&#x27;)</text>
+<text x="80" y="792" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;status&quot;: &quot;closed&quot;, &quot;serial&quot;: &quot;LT12-80549&quot;, &quot;open_appliances&quot;: []}</text>
+<text x="40" y="826" font-size="22" fill="#111111" font-weight="bold">Stopped: closed</text>
+</svg>

@@ -171,7 +171,7 @@ that must never break in code, not in the prompt."**
 
 ## Next
 
-E2, Tool calling from scratch: the agent above is a loop of about 30 lines, read in one sitting.
+E2, Tool calling from scratch: the agent above is a loop of 15 lines, read in one sitting.
 
 ## Careful with
 

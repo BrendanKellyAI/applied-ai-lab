@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="782" viewBox="0 0 1600 782" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="782" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Turn 1: 1,997 tokens in, 72 out</text>
+<text x="80" y="78" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101510&#x27;, customer_email=&#x27;grace.zielinski.472@example.test&#x27;)</text>
+<text x="80" y="112" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101510&quot;, &quot;product&quot;: &quot;Fenwick cooker hood&quot;, &quot;serial&quot;: &quot;FH26-79587&quot;, &quot;delive</text>
+<text x="80" y="146" font-size="22" fill="#666666" font-weight="normal">ry_date&quot;: &quot;2022-09-27&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 310.0, &quot;customer_email&quot;: &quot;jonas.xu.189@example.test&quot;}]}</text>
+<text x="80" y="180" font-size="22" fill="#1f5fbf" font-weight="normal">Calls read_past_cases(customer_email=&#x27;grace.zielinski.472@example.test&#x27;)</text>
+<text x="80" y="214" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;cases&quot;: [{&quot;case_ref&quot;: &quot;PC-00186&quot;, &quot;serial&quot;: &quot;BK20-11867&quot;, &quot;fault&quot;: &quot;not_heating&quot;, &quot;opened&quot;: &quot;2026-05</text>
+<text x="80" y="248" font-size="22" fill="#666666" font-weight="normal">-14&quot;, &quot;status&quot;: &quot;closed&quot;, &quot;outcome&quot;: &quot;repair_booked&quot;, &quot;goodwill_amount&quot;: null, &quot;summary&quot;: &quot;Reported not heatin</text>
+<text x="80" y="282" font-size="22" fill="#666666" font-weight="normal">g; a warranty repair was completed.&quot;}, {&quot;case_ref&quot;: &quot;PC-00428&quot;, &quot;ser ...</text>
+<text x="40" y="316" font-size="22" fill="#111111" font-weight="bold">Turn 2: 2,314 tokens in, 84 out</text>
+<text x="80" y="350" font-size="22" fill="#1f5fbf" font-weight="normal">Calls ask_customer(question=&#x27;I can’t match order H-101510 to your details: our records show a Fenwick cooker h</text>
+<text x="80" y="384" font-size="22" fill="#1f5fbf" font-weight="normal">ood under a different customer, not a Tessa dishwasher. Please send a photo of the dishwasher’s rating plate (</text>
+<text x="80" y="418" font-size="22" fill="#1f5fbf" font-weight="normal">showing its serial number) and your proof of purchase or receipt date so I can identify the appliance and chec</text>
+<text x="80" y="452" font-size="22" fill="#1f5fbf" font-weight="normal">k its cover.&#x27;)</text>
+<text x="80" y="486" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;customer_reply&quot;: &quot;I am not sure what you need. Everything I know is in my message.&quot;}</text>
+<text x="40" y="520" font-size="22" fill="#111111" font-weight="bold">Turn 3: 2,430 tokens in, 103 out</text>
+<text x="80" y="554" font-size="22" fill="#1f5fbf" font-weight="normal">Calls close_case(serial=&#x27;unknown&#x27;, decision=&#x27;escalate&#x27;, reason=&#x27;facts_unknown&#x27;, reply=&#x27;I’m sorry, but I can’t </text>
+<text x="80" y="588" font-size="22" fill="#1f5fbf" font-weight="normal">identify the Tessa dishwasher from the records available: order H-101510 is recorded as a Fenwick cooker hood </text>
+<text x="80" y="622" font-size="22" fill="#1f5fbf" font-weight="normal">for a different customer, and you haven’t provided a rating-plate serial number or proof of purchase. I’ve ref</text>
+<text x="80" y="656" font-size="22" fill="#1f5fbf" font-weight="normal">erred this to a person to help identify the appliance before any warranty action can be taken.&#x27;)</text>
+<text x="80" y="690" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;status&quot;: &quot;escalated&quot;, &quot;appliances_escalated&quot;: 1}</text>
+<text x="40" y="724" font-size="22" fill="#111111" font-weight="bold">Stopped: closed</text>
+</svg>

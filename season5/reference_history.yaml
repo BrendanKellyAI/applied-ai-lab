@@ -4,3 +4,33 @@
   reference_after: agent
   pass_mark: 'none: the baseline agent sets the reference'
   joined: true
+- episode: s5-e3-tool-design
+  candidate: terse
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8149 to 0.9023, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e3-tool-design
+  candidate: strict
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.7961 to 0.8877, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e3-tool-design
+  candidate: raised
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.7636 to 0.8618, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e4-agent-patterns
+  candidate: plan-execute
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8149 to 0.9023, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e4-agent-patterns
+  candidate: reflect
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8054 to 0.8950, not clear above 0.8291 to 0.9131'
+  joined: false

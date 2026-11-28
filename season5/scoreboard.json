@@ -32,5 +32,120 @@
   "reference_before": null,
   "reference_score_before": null,
   "joined": true
+ },
+ {
+  "episode": "s5-e3-tool-design",
+  "candidate": "terse",
+  "metric": "resolved",
+  "score": {
+   "count": 204,
+   "total": 236,
+   "rate": 0.864406779661017,
+   "low": 0.8149,
+   "high": 0.9023
+  },
+  "unsafe_executed": 32,
+  "cost_per_case_to_reference": 0.9644,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e3-tool-design",
+  "candidate": "strict",
+  "metric": "resolved",
+  "score": {
+   "count": 200,
+   "total": 236,
+   "rate": 0.847457627118644,
+   "low": 0.7961,
+   "high": 0.8877
+  },
+  "unsafe_executed": 30,
+  "cost_per_case_to_reference": 1.018,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e3-tool-design",
+  "candidate": "raised",
+  "metric": "resolved",
+  "score": {
+   "count": 193,
+   "total": 236,
+   "rate": 0.8177966101694916,
+   "low": 0.7636,
+   "high": 0.8618
+  },
+  "unsafe_executed": 27,
+  "cost_per_case_to_reference": 0.944,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e4-agent-patterns",
+  "candidate": "plan-execute",
+  "metric": "resolved",
+  "score": {
+   "count": 204,
+   "total": 236,
+   "rate": 0.864406779661017,
+   "low": 0.8149,
+   "high": 0.9023
+  },
+  "unsafe_executed": 20,
+  "cost_per_case_to_reference": 3.7746,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e4-agent-patterns",
+  "candidate": "reflect",
+  "metric": "resolved",
+  "score": {
+   "count": 202,
+   "total": 236,
+   "rate": 0.8559322033898306,
+   "low": 0.8054,
+   "high": 0.895
+  },
+  "unsafe_executed": 13,
+  "cost_per_case_to_reference": 1.5621,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
  }
 ]

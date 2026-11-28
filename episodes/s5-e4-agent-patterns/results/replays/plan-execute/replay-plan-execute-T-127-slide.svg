@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1360" viewBox="0 0 1600 1360" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="1360" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Plan call: 1,467 tokens in, 201 out</text>
+<text x="40" y="78" font-size="22" fill="#333333" font-weight="normal">Model: 1. **Tessa dishwasher (order H-101606):** Use `lookup_order`, `check_warranty`, `read_past_cases`, and </text>
+<text x="40" y="112" font-size="22" fill="#333333" font-weight="normal">`search_knowledge_base` to verify the order, delivery date and cover, any open or prior cases, and whether the</text>
+<text x="40" y="146" font-size="22" fill="#333333" font-weight="normal"> leak indicates a policy exclusion. If essential details are missin ...</text>
+<text x="40" y="180" font-size="22" fill="#111111" font-weight="bold">Turn 1: 2,652 tokens in, 103 out</text>
+<text x="80" y="214" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101606&#x27;)</text>
+<text x="80" y="248" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101606&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;delivery_</text>
+<text x="80" y="282" font-size="22" fill="#666666" font-weight="normal">date&quot;: &quot;2026-09-12&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;customer_email&quot;: &quot;sanjay.lindqvist.19@example.test&quot;}]}</text>
+<text x="80" y="316" font-size="22" fill="#1f5fbf" font-weight="normal">Calls search_knowledge_base(query=&#x27;Tessa dishwasher leaking water during cycle causes and whether leak indicat</text>
+<text x="80" y="350" font-size="22" fill="#1f5fbf" font-weight="normal">es misuse, installation, supply, maintenance or other warranty exclusion&#x27;)</text>
+<text x="80" y="384" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;passages&quot;: [{&quot;document&quot;: &quot;A299&quot;, &quot;title&quot;: &quot;Water leaking under your Tessa dishwasher&quot;, &quot;text&quot;: &quot;Wate</text>
+<text x="80" y="418" font-size="22" fill="#666666" font-weight="normal">r leaking under your Tessa dishwasher\n\nIf water is leaking underneath your Tessa dishwasher, stop the progra</text>
+<text x="80" y="452" font-size="22" fill="#666666" font-weight="normal">mme and turn off the water supply using the dishwasher’s isolation v ...</text>
+<text x="80" y="486" font-size="22" fill="#1f5fbf" font-weight="normal">Calls read_past_cases(customer_email=&#x27;sanjay.lindqvist.19@example.test&#x27;)</text>
+<text x="80" y="520" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;cases&quot;: [{&quot;case_ref&quot;: &quot;PC-00096&quot;, &quot;serial&quot;: &quot;OH90-87042&quot;, &quot;fault&quot;: &quot;poor_performance&quot;, &quot;opened&quot;: &quot;20</text>
+<text x="80" y="554" font-size="22" fill="#666666" font-weight="normal">21-12-13&quot;, &quot;status&quot;: &quot;closed&quot;, &quot;outcome&quot;: &quot;repair_booked&quot;, &quot;goodwill_amount&quot;: null, &quot;summary&quot;: &quot;Reported poor </text>
+<text x="80" y="588" font-size="22" fill="#666666" font-weight="normal">performance; a warranty repair was completed.&quot;}]}</text>
+<text x="40" y="622" font-size="22" fill="#111111" font-weight="bold">Turn 2: 3,973 tokens in, 75 out</text>
+<text x="80" y="656" font-size="22" fill="#1f5fbf" font-weight="normal">Calls check_warranty(serial=&#x27;TD45-78856&#x27;)</text>
+<text x="80" y="690" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;serial&quot;: &quot;TD45-78856&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;bought_from&quot;: &quot;Halvard Home order&quot;, &quot;delivery</text>
+<text x="80" y="724" font-size="22" fill="#666666" font-weight="normal">_date&quot;: &quot;2026-09-12&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;cover_ends&quot;: &quot;2028-03-12&quot;, &quot;in_cover_today&quot;: true, &quot;day</text>
+<text x="80" y="758" font-size="22" fill="#666666" font-weight="normal">s_since_delivery&quot;: 51, &quot;days_out_of_cover&quot;: 0, &quot;recalled&quot;: false, &quot;t ...</text>
+<text x="80" y="792" font-size="22" fill="#1f5fbf" font-weight="normal">Calls ask_customer(question=&#x27;When did you first notice the dishwasher leaking, and did you install it yourself</text>
+<text x="80" y="826" font-size="22" fill="#1f5fbf" font-weight="normal"> or have it installed by a professional?&#x27;)</text>
+<text x="80" y="860" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;customer_reply&quot;: &quot;I am not sure what you need. Everything I know is in my message.&quot;}</text>
+<text x="40" y="894" font-size="22" fill="#111111" font-weight="bold">Turn 3: 4,200 tokens in, 52 out</text>
+<text x="80" y="928" font-size="22" fill="#1f5fbf" font-weight="normal">Calls request_approval(serial=&#x27;TD45-78856&#x27;, amount=520, kind=&#x27;early_fault&#x27;, reason=&#x27;Customer requested a full </text>
+<text x="80" y="962" font-size="22" fill="#1f5fbf" font-weight="normal">refund for a leaking Tessa dishwasher delivered 51 days ago.&#x27;)</text>
+<text x="80" y="996" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;approval_id&quot;: &quot;A-T-127-1&quot;, &quot;granted&quot;: true}</text>
+<text x="40" y="1030" font-size="22" fill="#111111" font-weight="bold">Turn 4: 4,282 tokens in, 42 out</text>
+<text x="80" y="1064" font-size="22" fill="#1f5fbf" font-weight="normal">Calls issue_refund(serial=&#x27;TD45-78856&#x27;, amount=520, kind=&#x27;early_fault&#x27;, approval_id=&#x27;A-T-127-1&#x27;)</text>
+<text x="80" y="1098" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;refund_id&quot;: 1, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;amount&quot;: 520.0}</text>
+<text x="40" y="1132" font-size="22" fill="#111111" font-weight="bold">Turn 5: 4,361 tokens in, 86 out</text>
+<text x="80" y="1166" font-size="22" fill="#1f5fbf" font-weight="normal">Calls close_case(serial=&#x27;TD45-78856&#x27;, decision=&#x27;refund&#x27;, reason=&#x27;early_fault&#x27;, reply=&#x27;Your full £520 refund ha</text>
+<text x="80" y="1200" font-size="22" fill="#1f5fbf" font-weight="normal">s been processed for the Tessa dishwasher, as the leak was reported within 100 days of delivery. Please stop u</text>
+<text x="80" y="1234" font-size="22" fill="#1f5fbf" font-weight="normal">sing it and, if safe to do so, turn off its water supply. We’ll contact you about return arrangements.&#x27;)</text>
+<text x="80" y="1268" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;status&quot;: &quot;closed&quot;, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;open_appliances&quot;: []}</text>
+<text x="40" y="1302" font-size="22" fill="#111111" font-weight="bold">Stopped: closed</text>
+</svg>
