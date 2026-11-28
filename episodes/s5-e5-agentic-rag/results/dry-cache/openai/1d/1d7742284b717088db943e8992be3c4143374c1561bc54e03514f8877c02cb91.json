@@ -1,0 +1,77 @@
+{
+  "request": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "system": "You answer customers' questions about Halvard Home, an invented appliance maker. Use the search tool to find the passages you need, and answer using only those passages. After each claim, cite the passage it comes from, as [P1], [P2] and so on. If the passages do not contain the answer, reply that you could not find it. You may search at most 8 times.",
+    "prompt": "",
+    "max_output_tokens": 2000,
+    "temperature": null,
+    "reasoning": "off",
+    "show_thinking": false,
+    "stream": true,
+    "metadata": {
+      "item": "E5-TWOPART-005",
+      "arm": "agent",
+      "turn": "0"
+    },
+    "output_format": null,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Install the Orrin heat pump at least 108 centimetres from a gas hob or open flame. Collection drivers in London and South East give an arrival window of 201 minutes.?",
+        "images": [],
+        "tool_calls": [],
+        "tool_call_id": null,
+        "tool_name": null,
+        "is_error": false
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_knowledge_base",
+        "description": "Search Halvard Home's documents: policies and support articles. Returns the five most relevant passages, numbered. Search once for each fact you need; a question can need facts from several documents, or one fact that tells you what to search for next.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "What to search for."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "strict": false
+      }
+    ],
+    "tool_choice": "auto",
+    "cache_salt": null
+  },
+  "result": {
+    "request_hash": "1d7742284b717088db943e8992be3c4143374c1561bc54e03514f8877c02cb91",
+    "provider": "openai",
+    "model_requested": "gpt-6-luna",
+    "model_returned": "gpt-6-luna-mock-0001",
+    "text": "",
+    "input_tokens": 234,
+    "output_tokens": 120,
+    "reasoning_tokens": null,
+    "cached_input_tokens": 0,
+    "time_to_first_answer_token_ms": 0.19890000112354755,
+    "time_to_first_thinking_ms": null,
+    "total_latency_ms": 0.19890000112354755,
+    "finish_reason": "tool_calls",
+    "timestamp_utc": "2026-11-28T21:36:12.977667+00:00",
+    "error": null,
+    "tool_calls": [
+      {
+        "call_id": "s0",
+        "name": "search_knowledge_base",
+        "arguments_json": "{\"query\": \"Install the Orrin heat pump at least 108 centimetres from a gas hob or open flame. Collection drivers in London and South East give an arrival window of 201 minutes.?\"}",
+        "signature": null
+      }
+    ]
+  }
+}

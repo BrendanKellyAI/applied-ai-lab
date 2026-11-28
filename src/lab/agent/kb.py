@@ -33,6 +33,8 @@ PASSAGE_CHARS = 1200
 class KnowledgeBase(Protocol):
     def search(self, query: str) -> list[dict[str, str]]: ...
 
+    def chunks(self, query: str) -> list[Chunk]: ...
+
 
 def _passage(chunk: Chunk) -> dict[str, str]:
     text = chunk.text if len(chunk.text) <= PASSAGE_CHARS else chunk.text[:PASSAGE_CHARS] + " ..."
@@ -57,10 +59,13 @@ class KeywordKB:
     def _bm25(self) -> BM25Okapi:
         return BM25Okapi([words(chunk.text) for chunk in self._chunks])
 
-    def search(self, query: str) -> list[dict[str, str]]:
+    def chunks(self, query: str) -> list[Chunk]:
         scores = self._bm25.get_scores(words(query))
         best = sorted(range(len(scores)), key=lambda i: -scores[i])[:TOP_K]
-        return [_passage(self._chunks[i]) for i in best if scores[i] > 0]
+        return [self._chunks[i] for i in best if scores[i] > 0]
+
+    def search(self, query: str) -> list[dict[str, str]]:
+        return [_passage(chunk) for chunk in self.chunks(query)]
 
 
 class ReferenceKB:
@@ -95,14 +100,18 @@ class ReferenceKB:
         )
         return pipeline, embedder, index, reorder
 
-    def search(self, query: str) -> list[dict[str, str]]:
+    def chunks(self, query: str) -> list[Chunk]:
+        """The top passages, whole: the same chunks the S2 reference puts in its prompt."""
         from lab.rag.retrieve import retrieve
 
         with self._lock:
             pipeline, embedder, index, reorder = self._parts
             item = _query_item(query)
             retrieval = retrieve([item], index, pipeline, embedder, reorder=reorder)[item.id]
-        return [_passage(index.chunks[hit.index]) for hit in retrieval.ranked[:TOP_K]]
+        return [index.chunks[hit.index] for hit in retrieval.ranked[:TOP_K]]
+
+    def search(self, query: str) -> list[dict[str, str]]:
+        return [_passage(chunk) for chunk in self.chunks(query)]
 
 
 def _query_item(query: str) -> Item:

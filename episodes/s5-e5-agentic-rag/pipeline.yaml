@@ -1,0 +1,14 @@
+# S5 E5's pipeline arm: the Season 2 reference system, unchanged, on E5's questions
+# (datasets/halvard-multi). One retrieval, then one answer, then the S2 judge. run.py swaps the
+# library's items for E5's before running this condition.
+episode: s5-e5-agentic-rag
+description: The S2 reference system on E5's multi-part questions
+base: ../../season2/reference.yaml
+library: ../../datasets/halvard
+items: test
+limits:
+  openai: {max_concurrency: 8, requests_per_minute: 300}
+  google: {max_concurrency: 8, requests_per_minute: 300}
+conditions:
+  - name: pipeline
+    measure: full

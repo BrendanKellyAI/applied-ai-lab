@@ -1,0 +1,95 @@
+{
+  "request": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "system": "You answer customers' questions about Halvard Home, an invented appliance maker. Use the search tool to find the passages you need, and answer using only those passages. After each claim, cite the passage it comes from, as [P1], [P2] and so on. If the passages do not contain the answer, reply that you could not find it. You may search at most 8 times.",
+    "prompt": "",
+    "max_output_tokens": 2000,
+    "temperature": null,
+    "reasoning": "off",
+    "show_thinking": false,
+    "stream": true,
+    "metadata": {
+      "item": "E5-SINGLE-011",
+      "arm": "agent",
+      "turn": "1"
+    },
+    "output_format": null,
+    "messages": [
+      {
+        "role": "user",
+        "text": "After moving the Ashby tumble dryer, wait 38 hours before switching it on.?",
+        "images": [],
+        "tool_calls": [],
+        "tool_call_id": null,
+        "tool_name": null,
+        "is_error": false
+      },
+      {
+        "role": "assistant",
+        "text": "",
+        "images": [],
+        "tool_calls": [
+          {
+            "call_id": "s0",
+            "name": "search_knowledge_base",
+            "arguments_json": "{\"query\": \"After moving the Ashby tumble dryer, wait 38 hours before switching it on.?\"}",
+            "signature": null
+          }
+        ],
+        "tool_call_id": null,
+        "tool_name": null,
+        "is_error": false
+      },
+      {
+        "role": "tool",
+        "text": "[P1] Safety and recalls\n### Installation and moving\n\nThe Ashby tumble dryer must be installed and moved with care to protect people, property and the appliance. Follow the installation instructions supplied with it alongside this policy. If the instructions are missing or unclear, contact Halvard Home before attempting installation or moving.\n\nCheck the appliance and its packaging for signs of damage when it arrives. Do not connect it if the casing is dented, the door is damaged or electrical parts appear exposed. Report damage to the retailer or Halvard Home and keep the appliance disconnected.\n\nChoose an indoor location that is dry, ventilated and protected from weather. Do not install the appliance where water could splash onto it or where damp could affect electrical connections. Keep the surrounding area free from rubbish, loose packaging and combustible materials.\n\nThe floor must be firm, stable and suitable for supporting the appliance during use. Do not place it on an unstable platform or improvise supports beneath it. Follow the supplied instructions for levelling, and seek help if the appliance rocks or cannot stand securely.\n\nAllow the ventilation openings to remain unobstructed. Carpets, furniture and stored items must not block airflow around the appliance. Follow the installation instructions for the space required around it, and do not enclose it in furniture unless the instructions expressly permit that arrangement.\n\nThe Ashby tumble dryer must not be placed near an open flame. Install it at least 113 centimetres from a gas hob or open flame.\n\nKeep the installation area clear of heat sources that could damage the appliance, its lead or its connections. Do not store cleaning solvents, fuel or aerosols beside it. If the proposed location presents a fire risk, choose a suitable alternative before proceeding.\n\nThe power lead of the Ashby tumble dryer is deliberately short. It must be installed within 297 centimetres of its socket.\n\nPosition the appliance so the lead reaches the socket without being stretched, trapped or pulled across a walkway. Do not use an extension lead or adaptor. If the socket is unsuitable or poorly positioned, ask a qualified electrician to assess the installation.\n\nThe socket must remain accessible so the appliance can be disconnected safely. Do not route the lead beneath the appliance or against a sharp edge. Never alter the plug or lead yourself, and do not connect the appliance if either appears damaged.\n\nArrange any drainage or ventilation connections as described in the supplied instructions. Secure them without crushing, twisting or trapping them. Do not modify fittings or connect the appliance to an unsuitable outlet. Ask a competent installer for help if the required arrangement is unclear.\n\nKeep children and pets away while installation or moving is taking place. Remove packaging from the work area and dispose of it responsibly. Plastic wrapping and loose packing materials can cause suffocation or other injury and must not be left where children can reach them.\n\nBefore moving the appliance, switch it off and disconnect it from the electricity supply. Pull the plug rather than the lead. Let hot surfaces cool, remove laundry and follow the supplied instructions for emptying collected water and disconnecting attached hoses or fittings.\n\nPlan a clear route to the intended location. Check that doors can open freely and that the route is free from trailing leads, loose rugs and other obstacles. Protect the floor without creating a slippery surface or making the appliance unstable.\n\nDo not attempt to lift or carry the appliance unaided. Use suitable handling equipment and seek help from people who can move it safely. Never use the door, control panel, power lead or attached fittings as lifting points.\n\nKeep the appliance upright during handling and transport, following the supplied moving instructions. Secure the door and protect loose connections without damaging them. If safe handling is not possible, stop and arrange assistance from a competent installer or removal service.\n\nAfter moving the Ashby tumble dryer, wait 38 hours before switching it on. Keep it disconnected while it settles, and prevent anyone from switching it on inadvertently.\n\nBefore reconnecting it, inspect the lead, plug, casing and connections for damage caused during the move. Confirm that it stands securely and that airflow is unobstructed. If anything appears damaged, displaced or unsafe, leave it disconnected and contact Halvard Home for advice.\n\n[P2] Ashby tumble dryer not switching on\nAshby tumble dryer not switching on\n\nIf your Ashby tumble dryer will not switch on, start with the power supply.\n\nCheck that the plug is fully inserted and the wall socket is switched on. With dry hands, unplug the dryer and test the socket with a lamp you know works. If the lamp stays off, the socket or household power supply may need attention.\n\nIf the socket works, leave the dryer unplugged for 60 seconds before reconnecting it. Close the door firmly, then try switching it on again.\n\nStop using the dryer if the plug or cable looks damaged, smells burnt or feels unusually hot. Do not remove any panels.\n\nIf it still will not switch on, contact Halvard Home support.\n\n[P3] # Ashby tumble dryer: unusual vibration\n# Ashby tumble dryer: unusual vibration\n\nIf your Ashby tumble dryer vibrates more than usual, stop the programme and wait until the drum has stopped. Switch it off and unplug it before checking the appliance.\n\nCheck that the dryer stands firmly on a hard, level floor. All four feet should touch the floor, and the cabinet should not rock when gently pressed at opposite corners. Adjust the feet if needed.\n\nMake sure the dryer is not touching nearby cupboards or other appliances. Remove anything resting on top.\n\nAn uneven load can also cause vibration. Untangle bulky items and spread them loosely around the drum before restarting.\n\nIf the vibration continues, or you hear scraping or banging, stop using the dryer and contact Halvard Home support.\n\n[P4] Resetting your Ashby tumble dryer\nResetting your Ashby tumble dryer\n\nOn the Ashby tumble dryer, E-2194 means a factory reset was interrupted before the saved settings could be cleared. Your previous preferences may still be active.\n\nTo try the reset again:\n\n1. Switch the dryer off, unplug it and wait five minutes.\n2. Check that the drum is empty, then close the door.\n3. Plug the dryer back in and switch it on without selecting a programme.\n4. Press and hold the Temperature and Delay Start buttons together for ten seconds.\n5. Release both buttons when the display shows “Reset”, then wait until the programme selection screen returns.\n\nA completed reset clears saved drying preferences and delayed starts. If the warning returns, stop repeating the reset and contact Halvard Home support.\n\n[P5] Ashby tumble dryer: fault code on the display\nAshby tumble dryer: fault code on the display\n\nIf your Ashby tumble dryer shows a fault code, stop the programme and note exactly what appears on the display.\n\nSwitch the dryer off at the wall and unplug it. Wait 5 minutes before reconnecting it. While it is unplugged and cool, remove fluff from the lint filter and check that any accessible air vents are clear. If your dryer has a water container, empty it and refit it securely.\n\nReconnect the dryer and try starting a programme once. If the code returns, stop using the appliance and contact Halvard Home support with the displayed code and your model details.\n\nDo not remove panels or attempt internal repairs. If you notice smoke or a burning smell, do not restart the dryer.",
+        "images": [],
+        "tool_calls": [],
+        "tool_call_id": "s0",
+        "tool_name": "search_knowledge_base",
+        "is_error": false
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_knowledge_base",
+        "description": "Search Halvard Home's documents: policies and support articles. Returns the five most relevant passages, numbered. Search once for each fact you need; a question can need facts from several documents, or one fact that tells you what to search for next.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "What to search for."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "strict": false
+      }
+    ],
+    "tool_choice": "auto",
+    "cache_salt": null
+  },
+  "result": {
+    "request_hash": "381d21ac1c6bb9174dad697edda82596f6a94fa9de50268f46be3383e2babfcc",
+    "provider": "openai",
+    "model_requested": "gpt-6-luna",
+    "model_returned": "gpt-6-luna-mock-0001",
+    "text": "After moving the Ashby tumble dryer, wait 38 hours before switching it on. [P1]",
+    "input_tokens": 1727,
+    "output_tokens": 120,
+    "reasoning_tokens": null,
+    "cached_input_tokens": 0,
+    "time_to_first_answer_token_ms": 0.1002000062726438,
+    "time_to_first_thinking_ms": null,
+    "total_latency_ms": 0.1002000062726438,
+    "finish_reason": "stop",
+    "timestamp_utc": "2026-11-28T21:38:37.477765+00:00",
+    "error": null,
+    "tool_calls": []
+  }
+}

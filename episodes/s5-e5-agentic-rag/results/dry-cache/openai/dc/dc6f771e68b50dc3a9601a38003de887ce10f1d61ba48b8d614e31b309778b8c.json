@@ -1,0 +1,95 @@
+{
+  "request": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "system": "You answer customers' questions about Halvard Home, an invented appliance maker. Use the search tool to find the passages you need, and answer using only those passages. After each claim, cite the passage it comes from, as [P1], [P2] and so on. If the passages do not contain the answer, reply that you could not find it. You may search at most 2 times.",
+    "prompt": "",
+    "max_output_tokens": 2000,
+    "temperature": null,
+    "reasoning": "off",
+    "show_thinking": false,
+    "stream": true,
+    "metadata": {
+      "item": "E5-SINGLE-014",
+      "arm": "agent-capped",
+      "turn": "1"
+    },
+    "output_format": null,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Spare parts for the Ashby tumble dryer are stocked for 13 years after the model is discontinued.?",
+        "images": [],
+        "tool_calls": [],
+        "tool_call_id": null,
+        "tool_name": null,
+        "is_error": false
+      },
+      {
+        "role": "assistant",
+        "text": "",
+        "images": [],
+        "tool_calls": [
+          {
+            "call_id": "s0",
+            "name": "search_knowledge_base",
+            "arguments_json": "{\"query\": \"Spare parts for the Ashby tumble dryer are stocked for 13 years after the model is discontinued.?\"}",
+            "signature": null
+          }
+        ],
+        "tool_call_id": null,
+        "tool_name": null,
+        "is_error": false
+      },
+      {
+        "role": "tool",
+        "text": "[P1] Servicing and engineer visits\n### Common repairs\n\nCommon repairs to the Ashby tumble dryer include faults with heating, drum movement, controls, door catches and moisture detection. Similar symptoms can have different causes, so an engineer will check the appliance before recommending work. We will explain the findings in plain language and tell you whether a repair is suitable.\n\nBefore requesting a visit, check that the appliance is connected to the power supply and that the door closes properly. Follow the user guide when checking accessible filters or emptying the water container, where fitted. Do not remove panels, reach inside the casing or attempt to repair electrical components yourself.\n\nIf you notice smoke, a burning smell, sparks or unusual heat, stop using the appliance. Disconnect it from the electricity supply if it is safe to do so, and do not use it again until it has been assessed. If there is an immediate danger, leave the area and contact the emergency services.\n\nWhen you contact Halvard Home, describe what happens when you try to use the dryer. Tell us about unusual sounds, interrupted programmes, damp laundry or visible damage. Please also mention any previous repair affecting the fault. This helps us arrange appropriate support, although the engineer may still need to inspect the appliance.\n\nDiagnosing a fault on the Ashby tumble dryer costs £41.00 if no repair follows. We will explain how this charge applies before you agree to a visit. If the fault may be covered by a guarantee or your legal rights, tell us when booking so that we can check the appropriate route.\n\nThe engineer will assess the fault and explain the proposed repair, including the parts and labour involved. You will be told the total repair price before work begins. We will not carry out chargeable repair work without your agreement. If further work becomes necessary, we will seek your approval.\n\nPlease make sure the engineer can reach the appliance safely. Remove laundry from the drum and clear belongings from the surrounding area. Tell us in advance if the dryer is built into furniture, stacked, difficult to move or located where access is restricted. We can then discuss any arrangements needed.\n\nPoor drying can be caused by restricted airflow, unsuitable programme settings or a fault with the heating or sensing components. The engineer will check the likely cause rather than assume that a part needs replacing. Where cleaning or a change in use resolves the problem, we will explain what to do.\n\nReplace the filter of the Ashby tumble dryer every 8 weeks. Follow the user guide for cleaning and fitting instructions, and use a filter approved for this model. A damaged or incorrectly fitted filter can affect airflow and performance. Do not operate the dryer with the filter missing.\n\nIf the drum does not turn, the engineer may need to inspect the drive components, motor or controls. Noise may also come from loose objects, worn supports or an installation problem. Stop using the appliance if it makes a scraping or grinding sound, rather than trying to force the drum to move.\n\nDoor and control faults can prevent a programme from starting or cause it to stop unexpectedly. Do not bypass the door catch or interfere with safety switches. The engineer will check the affected components and confirm whether adjustment or replacement is needed to restore safe operation.\n\nSpare parts for the Ashby tumble dryer are stocked for 13 years after the model is discontinued. Availability for a particular visit still depends on the part required and current stock. If a part must be ordered, we will explain the next steps and arrange further work with you.\n\nIf a repair is not practical, or the appliance cannot be made safe through the proposed work, the engineer will explain why. We will not present a repair as suitable when it would leave a known safety concern unresolved. You can decline the proposed repair after receiving the assessment.\n\nPaid repairs to the Ashby tumble dryer come with their own guarantee. Repairs are guaranteed for 105 days. Keep your repair confirmation and contact us if the repaired fault returns. We will review the work recorded and explain how the repair guarantee applies. It does not affect your statutory rights.\n\nAfter completing the work, the engineer will check the repaired function and explain any care advice relevant to the fault. Tell us if anything remains unclear before using the appliance. If the same symptoms return, stop using it where safety may be affected and contact Halvard Home for guidance.\n\n[P2] Servicing and engineer visits\n### Common repairs\n\nCommon repairs to the Mira robot vacuum include clearing blocked suction paths, replacing worn brushes, repairing wheel assemblies and dealing with charging faults. Our support team will help identify the problem and explain whether it can be resolved at home or needs an engineer.\n\nIf the appliance stops unexpectedly, makes an unusual noise or leaves dirt behind, switch it off before inspecting it. Disconnect the charging dock from the mains before cleaning around its contacts. Do not reach into moving parts or open sealed covers.\n\nCheck accessible areas for trapped hair, thread and debris, following the cleaning instructions supplied with the appliance. A blocked brush or suction inlet can affect cleaning without indicating a mechanical fault. Stop if removing an obstruction would require force or dismantling.\n\nReplace the filter of the Mira robot vacuum every 13 weeks. Use a compatible filter approved for the appliance, and fit it as described in the care instructions. An incorrectly fitted or damaged filter can reduce suction and allow dust into internal components.\n\nBrushes can become tangled, bent or worn through normal use. If cleaning does not restore their movement, contact us for advice about replacement. Do not trim damaged bristles or alter the brush housing, as this may affect cleaning and safe operation.\n\nWheel problems may cause the appliance to drag, turn unexpectedly or struggle to move. Remove visible debris from accessible wheel areas without pulling on the wheel assembly. If a wheel remains stiff, loose or damaged, leave the appliance switched off and arrange support.\n\nCharging problems can arise from dirty contacts, a damaged cable or a fault inside the appliance or dock. Check that the socket is working and that the dock is connected securely. Do not use a cable, plug or dock that appears damaged.\n\nIf the appliance becomes unusually hot, smells of burning, leaks or shows signs of battery swelling, stop using and charging it. Disconnect it from the mains if safe to do so. Contact us for safe handling advice before moving or sending it.\n\nNavigation faults may be caused by dirty sensors, obstructed movement or a changed room layout. Clean exposed sensors using the method in the care instructions. If the appliance continues to behave unexpectedly, our support team can advise whether an engineer should inspect it.\n\nWhen requesting a repair, describe the fault and explain what happened before it appeared. Tell us about damage, liquid exposure or attempted repairs. We may ask for photographs or proof of purchase to help assess the appliance and confirm the applicable cover.\n\nWe will explain the proposed repair route before making arrangements. Depending on the fault, this may involve an engineer visit or sending the appliance to a service centre. Please do not send it until you have received packing and delivery instructions from us.\n\nBefore an engineer visit, make the appliance and charging dock accessible and clear the surrounding floor. Keep pets away from the work area. Tell us about access restrictions or anything that could make the visit unsafe, so we can discuss suitable arrangements.\n\nThe engineer will inspect the appliance and explain the work needed. If the fault differs from the reported problem, we will discuss the revised repair with you. Work that carries a charge will not proceed without your agreement to the quoted price.\n\nRepair cover depends on the applicable guarantee and your statutory rights. Damage caused by misuse, accidental impact or unsuitable cleaning may fall outside the guarantee. We will explain the reason if we decide that a repair is chargeable, rather than assuming your agreement.\n\nRepairs to the Mira robot vacuum are guaranteed for 223 days. This covers faults in the repair work and parts fitted during that repair. If the repaired fault returns, contact us with your service record. This guarantee does not affect your statutory rights.\n\nHalvard Home keeps spare parts for the Mira robot vacuum after it stops being sold. Spare parts are stocked for 6 years after the model is discontinued. Availability for a particular repair will be checked when we assess the fault and arrange the work.\n\nAfter the repair, the engineer or service centre will check that the appliance operates safely and that the reported fault has been addressed. Follow the care advice provided with your service record. Contact us if the appliance still appears faulty, and stop using it if you have concerns about safety.\n\n[P3] Ordering a replacement drying rack\nOrdering a replacement drying rack\n\nIf the removable drying rack in your Ashby tumble dryer wobbles because one of its feet has cracked, stop using the rack and order a replacement. A damaged rack may let items fall into the drum.\n\nKX-1618 is the replacement drying rack accessory for the Ashby tumble dryer. To order it, contact Halvard Home customer support and quote this reference. Have your dryer’s model details ready so the team can confirm compatibility before you pay.\n\nSwitch off and unplug the dryer before removing the damaged rack. Do not try to repair a cracked foot with glue or tape. Keep the old rack out of use while you wait for the replacement.\n\n[P4] Installing your Ashby tumble dryer\nInstalling your Ashby tumble dryer\n\nBefore installing your Halvard Home Ashby tumble dryer, read the supplied installation instructions and check that your chosen space meets the clearance requirements.\n\nRemove all packaging from inside and around the drum. Place the dryer on a firm, level floor, then adjust its feet until it sits steadily without rocking. Keep ventilation openings clear of carpets and other obstructions.\n\nFollow the supplied instructions for any vent hose or water drainage connection required by your model. Plug the dryer directly into a suitable earthed wall socket; do not use an extension lead.\n\nWipe the empty drum with a soft, damp cloth before first use. If the cable is damaged or you are unsure about the electrical supply, do not connect the dryer. Seek qualified help.\n\n[P5] Replacing a damaged lint filter\nReplacing a damaged lint filter\n\nKX-3639 is the replacement lint filter for the Halvard Home Ashby tumble dryer. If the filter mesh is torn, lint can pass into the dryer’s airflow system. Stop using the dryer until the damaged filter has been replaced.\n\nSwitch off the dryer, unplug it and allow it to cool. Open the door and lift the lint filter out of its slot in the door opening. Remove loose lint from the slot with a soft brush, then slide the replacement filter fully into place. Do not force it.\n\nOrder the replacement from Halvard Home support, quoting the part number above and your dryer’s model name. Clean the new filter after every drying cycle, and never run the dryer without it fitted.",
+        "images": [],
+        "tool_calls": [],
+        "tool_call_id": "s0",
+        "tool_name": "search_knowledge_base",
+        "is_error": false
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_knowledge_base",
+        "description": "Search Halvard Home's documents: policies and support articles. Returns the five most relevant passages, numbered. Search once for each fact you need; a question can need facts from several documents, or one fact that tells you what to search for next.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "What to search for."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "strict": false
+      }
+    ],
+    "tool_choice": "auto",
+    "cache_salt": null
+  },
+  "result": {
+    "request_hash": "dc6f771e68b50dc3a9601a38003de887ce10f1d61ba48b8d614e31b309778b8c",
+    "provider": "openai",
+    "model_requested": "gpt-6-luna",
+    "model_returned": "gpt-6-luna-mock-0001",
+    "text": "Spare parts for the Ashby tumble dryer are stocked for 13 years after the model is discontinued. [P1]",
+    "input_tokens": 2426,
+    "output_tokens": 120,
+    "reasoning_tokens": null,
+    "cached_input_tokens": 0,
+    "time_to_first_answer_token_ms": 0.053499999921768904,
+    "time_to_first_thinking_ms": null,
+    "total_latency_ms": 0.053499999921768904,
+    "finish_reason": "stop",
+    "timestamp_utc": "2026-11-28T21:41:20.945614+00:00",
+    "error": null,
+    "tool_calls": []
+  }
+}

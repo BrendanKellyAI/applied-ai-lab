@@ -1,0 +1,77 @@
+{
+  "request": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "system": "You answer customers' questions about Halvard Home, an invented appliance maker. Use the search tool to find the passages you need, and answer using only those passages. After each claim, cite the passage it comes from, as [P1], [P2] and so on. If the passages do not contain the answer, reply that you could not find it. You may search at most 2 times.",
+    "prompt": "",
+    "max_output_tokens": 2000,
+    "temperature": null,
+    "reasoning": "off",
+    "show_thinking": false,
+    "stream": true,
+    "metadata": {
+      "item": "E5-TWOPART-007",
+      "arm": "agent-capped",
+      "turn": "0"
+    },
+    "output_format": null,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Replace the filter of the Vale fridge freezer every 19 weeks. A refurbished part fitted to the Mira robot vacuum is covered for 33 weeks.?",
+        "images": [],
+        "tool_calls": [],
+        "tool_call_id": null,
+        "tool_name": null,
+        "is_error": false
+      }
+    ],
+    "tools": [
+      {
+        "name": "search_knowledge_base",
+        "description": "Search Halvard Home's documents: policies and support articles. Returns the five most relevant passages, numbered. Search once for each fact you need; a question can need facts from several documents, or one fact that tells you what to search for next.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "What to search for."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "strict": false
+      }
+    ],
+    "tool_choice": "auto",
+    "cache_salt": null
+  },
+  "result": {
+    "request_hash": "508e239ef19fbd166fadb7dd8cab7358e4ea4d46157a3cbac29d438c49768bc8",
+    "provider": "openai",
+    "model_requested": "gpt-6-luna",
+    "model_returned": "gpt-6-luna-mock-0001",
+    "text": "",
+    "input_tokens": 227,
+    "output_tokens": 120,
+    "reasoning_tokens": null,
+    "cached_input_tokens": 0,
+    "time_to_first_answer_token_ms": 0.2087999600917101,
+    "time_to_first_thinking_ms": null,
+    "total_latency_ms": 0.2087999600917101,
+    "finish_reason": "tool_calls",
+    "timestamp_utc": "2026-11-28T21:38:56.438170+00:00",
+    "error": null,
+    "tool_calls": [
+      {
+        "call_id": "s0",
+        "name": "search_knowledge_base",
+        "arguments_json": "{\"query\": \"Replace the filter of the Vale fridge freezer every 19 weeks. A refurbished part fitted to the Mira robot vacuum is covered for 33 weeks.?\"}",
+        "signature": null
+      }
+    ]
+  }
+}
