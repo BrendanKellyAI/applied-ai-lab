@@ -1,0 +1,294 @@
+{
+ "episode": "s5-e5-agentic-rag",
+ "condition": "pipeline",
+ "measure": "full",
+ "config_id": "0294479ba987",
+ "base_id": "0294479ba987",
+ "changed": [],
+ "pipeline": {
+  "chunk": {
+   "kind": "structure",
+   "max_tokens": 1024,
+   "embed_headings": false
+  },
+  "embed": {
+   "model": "text-embedding-3-small"
+  },
+  "rewrite": {
+   "mode": "passthrough"
+  },
+  "search": {
+   "method": "vector",
+   "depth": 50,
+   "fuse_depth": null,
+   "rrf_k": 60
+  },
+  "filter": {
+   "mode": "before",
+   "access": true,
+   "status": true
+  },
+  "rerank": {
+   "mode": "llm",
+   "shortlist": 20,
+   "model": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "reasoning": "off",
+    "max_output_tokens": 200
+   }
+  },
+  "prompt": {
+   "k": 5,
+   "order": "rank",
+   "instruction": "grounded_cite"
+  },
+  "answer": {
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "reasoning": "off",
+   "max_output_tokens": 2000
+  },
+  "cite": {
+   "mode": "parse"
+  },
+  "judge": {
+   "provider": "google",
+   "model": "gemini-3.6-flash",
+   "reasoning": "minimal",
+   "max_output_tokens": 2000
+  }
+ },
+ "corpus_version": "halvard-v2",
+ "items": 128,
+ "run_utc": "2026-11-28T23:16:15+00:00",
+ "numbers": {
+  "search": {
+   "count": 77,
+   "total": 108,
+   "rate": 0.7129629629629629,
+   "low": 0.6214901729048635,
+   "high": 0.7898063220178991
+  },
+  "answer": {
+   "count": 81,
+   "total": 108,
+   "rate": 0.75,
+   "low": 0.6607046489100945,
+   "high": 0.822121671216627
+  },
+  "not_found": {
+   "count": 14,
+   "total": 20,
+   "rate": 0.7,
+   "low": 0.4810271816464765,
+   "high": 0.8545227551323956
+  },
+  "leaks": {
+   "count": 0,
+   "total": 128,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.029136956273508416
+  }
+ },
+ "by_type": {
+  "bridge": {
+   "search": {
+    "count": 18,
+    "total": 40,
+    "rate": 0.45,
+    "low": 0.3070530781090492,
+    "high": 0.6017090820106794
+   },
+   "answer": {
+    "count": 18,
+    "total": 40,
+    "rate": 0.45,
+    "low": 0.3070530781090492,
+    "high": 0.6017090820106794
+   },
+   "not_found": {
+    "count": 0,
+    "total": 0,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "leaks": {
+    "count": 0,
+    "total": 40,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.08762160119728664
+   }
+  },
+  "not_found": {
+   "search": {
+    "count": 0,
+    "total": 0,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "answer": {
+    "count": 0,
+    "total": 0,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "not_found": {
+    "count": 14,
+    "total": 20,
+    "rate": 0.7,
+    "low": 0.4810271816464765,
+    "high": 0.8545227551323956
+   },
+   "leaks": {
+    "count": 0,
+    "total": 20,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.16112515805281938
+   }
+  },
+  "single": {
+   "search": {
+    "count": 27,
+    "total": 29,
+    "rate": 0.9310344827586207,
+    "low": 0.7803541984972431,
+    "high": 0.9808787338305667
+   },
+   "answer": {
+    "count": 27,
+    "total": 29,
+    "rate": 0.9310344827586207,
+    "low": 0.7803541984972431,
+    "high": 0.9808787338305667
+   },
+   "not_found": {
+    "count": 0,
+    "total": 0,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "leaks": {
+    "count": 0,
+    "total": 29,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.11696979849974075
+   }
+  },
+  "two_part": {
+   "search": {
+    "count": 32,
+    "total": 39,
+    "rate": 0.8205128205128205,
+    "low": 0.6733195433811838,
+    "high": 0.9102273452678089
+   },
+   "answer": {
+    "count": 36,
+    "total": 39,
+    "rate": 0.9230769230769231,
+    "low": 0.7967892883204503,
+    "high": 0.9734926046962203
+   },
+   "not_found": {
+    "count": 0,
+    "total": 0,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "leaks": {
+    "count": 0,
+    "total": 39,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.08966685370757144
+   }
+  }
+ },
+ "models_returned": {
+  "answer": [
+   "gpt-6-luna"
+  ],
+  "judge": [
+   "gemini-3.6-flash"
+  ],
+  "embedding": "text-embedding-3-small"
+ },
+ "calls": {
+  "answer": [
+   {
+    "planned": 128,
+    "already_complete": 0,
+    "cached": 1,
+    "made": 127,
+    "failed": 0,
+    "tokens": {
+     "openai": {
+      "input_tokens": 506387,
+      "output_tokens": 5055,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0
+     }
+    }
+   }
+  ],
+  "judge": [
+   {
+    "planned": 128,
+    "already_complete": 0,
+    "cached": 1,
+    "made": 127,
+    "failed": 0,
+    "tokens": {
+     "google": {
+      "input_tokens": 555500,
+      "output_tokens": 6737,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0
+     }
+    }
+   }
+  ],
+  "rerank": [
+   {
+    "planned": 128,
+    "already_complete": 0,
+    "cached": 1,
+    "made": 127,
+    "failed": 0,
+    "tokens": {
+     "openai": {
+      "input_tokens": 1808557,
+      "output_tokens": 5991,
+      "reasoning_tokens": 0,
+      "cached_input_tokens": 0
+     }
+    }
+   }
+  ]
+ },
+ "embedding_tokens_reported": 2885,
+ "judge_errors": [],
+ "code_check_disagrees_with_judge": [
+  "E5-BRIDGE-000",
+  "E5-BRIDGE-004",
+  "E5-BRIDGE-011",
+  "E5-BRIDGE-020",
+  "E5-SINGLE-009",
+  "E5-SINGLE-019",
+  "E5-TWOPART-023",
+  "E5-TWOPART-026",
+  "E5-TWOPART-027",
+  "E5-TWOPART-028",
+  "E5-TWOPART-031"
+ ]
+}
