@@ -19,7 +19,12 @@ from lab.agent.score import score_case
 from lab.agent.tool_specs import SHORT_NAMES, real_names, rename_in_text, tool_specs
 from lab.agent.tools import HarnessRules, run_tool
 from lab.cache import ResponseCache
-from lab.providers.base import GenerationRequest, GenerationResult, request_hash
+from lab.providers.base import (
+    GenerationRequest,
+    GenerationResult,
+    InvalidRequestError,
+    request_hash,
+)
 from lab.providers.messages import Message, ToolCall, tool_result, user
 from lab.providers.mock import MockProvider, MockReply
 
@@ -202,3 +207,19 @@ def test_the_e2_demo_runs_on_the_mock_without_a_cache(tmp_path, monkeypatch):
     assert "the mock oracle" in text and "## Stopped: closed" in text
     assert "lab.agent.tools.close_case" in text
     assert demo.loop_lines() <= 20
+
+
+def test_a_rejected_request_ends_only_its_own_case_unresolved(tmp_path):
+    case = next(c for c in DEV if c.facts.kind == "routine")
+    good = oracle({case.facts.case_id: case.facts})
+
+    def respond(request: GenerationRequest) -> MockReply:
+        if request.metadata.get("step") == "plan":
+            raise InvalidRequestError("flagged")
+        return good(request)
+
+    run = run_case(
+        case.facts, case.message, _arm(pattern="plan_execute"), _caller(respond, tmp_path), KB
+    )
+    assert run.stop_reason == "rejected" and not run.turns
+    assert not score_case(case.facts, run).resolved

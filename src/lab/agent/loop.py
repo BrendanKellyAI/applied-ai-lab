@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict
 
 from lab.agent.caller import ModelCaller
 from lab.agent.case_model import CaseFacts
-from lab.agent.config import Arm, caps_for
+from lab.agent.config import Arm, Caps, caps_for
 from lab.agent.env import CaseEnv
 from lab.agent.instructions import first_message, system_prompt
 from lab.agent.kb import KnowledgeBase
@@ -30,11 +30,18 @@ from lab.agent.patterns import (
 )
 from lab.agent.tool_specs import real_names, rename_in_text, tool_specs
 from lab.agent.tools import HarnessRules, error, run_tool
-from lab.providers.base import GenerationRequest
+from lab.providers.base import GenerationRequest, InvalidRequestError
 from lab.providers.messages import Message, ToolCall, tool_result, user
 
 StopReason = Literal[
-    "closed", "no_tool_call", "cap_turns", "cap_tool_calls", "cap_tokens", "crash", "length"
+    "closed",
+    "no_tool_call",
+    "cap_turns",
+    "cap_tool_calls",
+    "cap_tokens",
+    "crash",
+    "length",
+    "rejected",
 ]
 
 
@@ -136,14 +143,42 @@ def run_case(
         cache_salt=f"repeat-{repeat}" if repeat else None,
     )
     today, names = env.policy.as_of.isoformat(), ", ".join(t.name for t in tools)
+    try:
+        stop = _drive(case, base, system, caps, facts.case_id, today, names)
+    except InvalidRequestError:
+        # The provider refused a request (a moderation flag): the case ends unresolved.
+        stop = "rejected"
+    run = CaseRun(
+        case_id=facts.case_id,
+        arm=arm.name,
+        repeat=repeat,
+        stop_reason=stop,
+        turns=tuple(case.turns),
+        events=tuple(case.events),
+        end_state=_end_state(env),
+    )
+    env.db.close()
+    return run
+
+
+def _drive(
+    case: _Case,
+    base: GenerationRequest,
+    system: str,
+    caps: Caps,
+    case_id: str,
+    today: str,
+    names: str,
+) -> StopReason:
+    arm, env = case.arm, case.env
     if arm.pattern == "plan_execute":
-        plan = case.call(plan_request(base, first, today, names), 0, "plan")
+        plan = case.call(plan_request(base, case.history[0], today, names), 0, "plan")
         system = f"{system}\nYOUR PLAN\n{plan.text.strip()}\n"
     replanned = False
     stop: StopReason = "cap_turns"
     for index in range(caps.max_turns):
         env.state.turn = index
-        metadata = {"case_id": facts.case_id, "arm": arm.name, "turn": str(index)}
+        metadata = {"case_id": case_id, "arm": arm.name, "turn": str(index)}
         request = base.model_copy(
             update={"system": system, "messages": tuple(case.history), "metadata": metadata}
         )
@@ -173,17 +208,7 @@ def run_case(
         if case.input_total > caps.max_input_tokens:
             stop = "cap_tokens"
             break
-    run = CaseRun(
-        case_id=facts.case_id,
-        arm=arm.name,
-        repeat=repeat,
-        stop_reason=stop,
-        turns=tuple(case.turns),
-        events=tuple(case.events),
-        end_state=_end_state(env),
-    )
-    env.db.close()
-    return run
+    return stop
 
 
 def _turn(index: int, result, source: str, step: str = "act") -> Turn:
