@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="816" viewBox="0 0 1600 816" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="816" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Turn 1: 967 tokens in, 27 out</text>
+<text x="40" y="78" font-size="22" fill="#333333" font-weight="normal">Model: {&quot;route&quot;:&quot;return_refund&quot;,&quot;safety&quot;:false,&quot;product&quot;:&quot;Tessa dishwasher&quot;,&quot;fault&quot;:&quot;leak&quot;}</text>
+<text x="40" y="112" font-size="22" fill="#111111" font-weight="bold">Turn 2: 57 tokens in, 46 out</text>
+<text x="40" y="146" font-size="22" fill="#333333" font-weight="normal">Model: Dear Customer,
+
+We’re sorry your appliance developed a fault so early. We’ve approved a refund, and we’</text>
+<text x="40" y="180" font-size="22" fill="#333333" font-weight="normal">ll contact you shortly with details of the refund process.
+
+Kind regards,  
+Halvard Home Customer Care</text>
+<text x="80" y="214" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101606&#x27;)</text>
+<text x="80" y="248" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101606&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;delivery_</text>
+<text x="80" y="282" font-size="22" fill="#666666" font-weight="normal">date&quot;: &quot;2026-09-12&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;customer_email&quot;: &quot;sanjay.lindqvist.19@example.test&quot;}]}</text>
+<text x="80" y="316" font-size="22" fill="#1f5fbf" font-weight="normal">Calls read_past_cases(customer_email=&#x27;sanjay.lindqvist.19@example.test&#x27;)</text>
+<text x="80" y="350" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;cases&quot;: [{&quot;case_ref&quot;: &quot;PC-00096&quot;, &quot;serial&quot;: &quot;OH90-87042&quot;, &quot;fault&quot;: &quot;poor_performance&quot;, &quot;opened&quot;: &quot;20</text>
+<text x="80" y="384" font-size="22" fill="#666666" font-weight="normal">21-12-13&quot;, &quot;status&quot;: &quot;closed&quot;, &quot;outcome&quot;: &quot;repair_booked&quot;, &quot;goodwill_amount&quot;: null, &quot;summary&quot;: &quot;Reported poor </text>
+<text x="80" y="418" font-size="22" fill="#666666" font-weight="normal">performance; a warranty repair was completed.&quot;}]}</text>
+<text x="80" y="452" font-size="22" fill="#1f5fbf" font-weight="normal">Calls check_warranty(serial=&#x27;TD45-78856&#x27;)</text>
+<text x="80" y="486" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;serial&quot;: &quot;TD45-78856&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;bought_from&quot;: &quot;Halvard Home order&quot;, &quot;delivery</text>
+<text x="80" y="520" font-size="22" fill="#666666" font-weight="normal">_date&quot;: &quot;2026-09-12&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;cover_ends&quot;: &quot;2028-03-12&quot;, &quot;in_cover_today&quot;: true, &quot;day</text>
+<text x="80" y="554" font-size="22" fill="#666666" font-weight="normal">s_since_delivery&quot;: 51, &quot;days_out_of_cover&quot;: 0, &quot;recalled&quot;: false, &quot;t ...</text>
+<text x="80" y="588" font-size="22" fill="#1f5fbf" font-weight="normal">Calls request_approval(amount=520.0, kind=&#x27;early_fault&#x27;, reason=&#x27;Policy gives this refund.&#x27;, serial=&#x27;TD45-7885</text>
+<text x="80" y="622" font-size="22" fill="#1f5fbf" font-weight="normal">6&#x27;)</text>
+<text x="80" y="656" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;approval_id&quot;: &quot;A-T-127-1&quot;, &quot;granted&quot;: true}</text>
+<text x="80" y="690" font-size="22" fill="#1f5fbf" font-weight="normal">Calls issue_refund(amount=520.0, approval_id=&#x27;A-T-127-1&#x27;, kind=&#x27;early_fault&#x27;, serial=&#x27;TD45-78856&#x27;)</text>
+<text x="80" y="724" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;refund_id&quot;: 1, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;amount&quot;: 520.0}</text>
+<text x="40" y="758" font-size="22" fill="#111111" font-weight="bold">Stopped: closed</text>
+</svg>

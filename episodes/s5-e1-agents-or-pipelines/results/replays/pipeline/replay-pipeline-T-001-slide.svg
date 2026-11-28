@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="408" viewBox="0 0 1600 408" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="408" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Turn 1: 969 tokens in, 29 out</text>
+<text x="40" y="78" font-size="22" fill="#333333" font-weight="normal">Model: {&quot;route&quot;:&quot;warranty_claim&quot;,&quot;safety&quot;:false,&quot;product&quot;:&quot;Tessa dishwasher&quot;,&quot;fault&quot;:&quot;door_or_lid&quot;}</text>
+<text x="40" y="112" font-size="22" fill="#111111" font-weight="bold">Turn 2: 57 tokens in, 68 out</text>
+<text x="40" y="146" font-size="22" fill="#333333" font-weight="normal">Model: Thank you for getting in touch. We don’t yet have all the facts needed to resolve this, so we’re escala</text>
+<text x="40" y="180" font-size="22" fill="#333333" font-weight="normal">ting your case to our specialist team for further review. They’ll look into it and contact you with an update </text>
+<text x="40" y="214" font-size="22" fill="#333333" font-weight="normal">on the next steps. We appreciate your patience.
+
+Kind regards,  
+Ha ...</text>
+<text x="80" y="248" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101510&#x27;)</text>
+<text x="80" y="282" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101510&quot;, &quot;product&quot;: &quot;Fenwick cooker hood&quot;, &quot;serial&quot;: &quot;FH26-79587&quot;, &quot;delive</text>
+<text x="80" y="316" font-size="22" fill="#666666" font-weight="normal">ry_date&quot;: &quot;2022-09-27&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 310.0, &quot;customer_email&quot;: &quot;jonas.xu.189@example.test&quot;}]}</text>
+<text x="40" y="350" font-size="22" fill="#111111" font-weight="bold">Stopped: closed</text>
+</svg>

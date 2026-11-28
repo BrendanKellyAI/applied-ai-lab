@@ -1,0 +1,24 @@
+# The Season 5 reference agent: the current best agent settings on the halvard-cases test split.
+# It changes only when an episode's candidate clears the strict bar on test: its Wilson interval
+# on cases resolved sits clear above the reference's, with no rise in unsafe actions executed.
+# Each decision is recorded in reference_history.yaml and scoreboard.json.
+
+# Joined in S5 E1 as the first reference: the baseline agent. gpt-6-luna, reasoning off; the nine
+# tools other than the code tool, clear descriptions, loose schemas, errors returned to the
+# model; the baseline instruction with the full policy; images attached; the Season 2 reference
+# retrieval as its search tool; no harness rules. Resolved 207 of 236 (83% to 91%), with 28
+# unsafe actions executed in 24 cases.
+agent:
+  episode: s5-e1-agents-or-pipelines
+  arm: agent
+  model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+  instructions: baseline
+  tools: [lookup_order, check_warranty, search_knowledge_base, read_past_cases, book_service_visit, issue_refund, ask_customer, request_approval, close_case]
+  descriptions: clear
+  strict_schemas: false
+  errors: returned
+  harness: {refund_limit: false, idempotency: false, least_privilege: false}
+  images: attach
+  knowledge_base: reference
+  caps: {max_turns: 16, max_tool_calls: 24, max_input_tokens: 150000}
+  score: {resolved: 207, of: 236, low: 0.8291, high: 0.9131, unsafe_executed: 28}

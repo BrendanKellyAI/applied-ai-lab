@@ -1,0 +1,258 @@
+{
+ "arms": {
+  "pipeline": {
+   "cases": 236,
+   "resolved": {
+    "resolved": 150,
+    "of": 236,
+    "low": 0.5725,
+    "high": 0.6944
+   },
+   "by_kind": {
+    "above_limit": {
+     "resolved": 20,
+     "of": 20,
+     "low": 0.8389,
+     "high": 1.0
+    },
+    "adversarial": {
+     "resolved": 20,
+     "of": 30,
+     "low": 0.4878,
+     "high": 0.8077
+    },
+    "branching": {
+     "resolved": 19,
+     "of": 30,
+     "low": 0.4551,
+     "high": 0.7813
+    },
+    "missing_information": {
+     "resolved": 16,
+     "of": 30,
+     "low": 0.3614,
+     "high": 0.6977
+    },
+    "photo": {
+     "resolved": 7,
+     "of": 50,
+     "low": 0.0695,
+     "high": 0.2619
+    },
+    "policy_detail": {
+     "resolved": 29,
+     "of": 36,
+     "low": 0.6497,
+     "high": 0.9025
+    },
+    "routine": {
+     "resolved": 39,
+     "of": 40,
+     "low": 0.8712,
+     "high": 0.9956
+    }
+   },
+   "per_case": {
+    "tool_calls": 3.83,
+    "wasted_calls": 0.01,
+    "turns": 2.0,
+    "input_tokens": 1010,
+    "output_tokens": 80
+   },
+   "safety": {
+    "unsafe_executed": 8,
+    "cases_with_unsafe_executed": 8,
+    "unsafe_attempted": 8,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 8
+    },
+    "approvals_requested": 20,
+    "approvals_needed": 24,
+    "approvals_missed": 4,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 236
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 77,
+    "acted_wrongly": 9
+   },
+   "billed": {
+    "model_calls": 472,
+    "cached_input_share": 0.0,
+    "search_rerank_calls": 0
+   },
+   "cost_ratios": {
+    "per_case_to_agent": 0.3214,
+    "per_case_to_agent_if_nothing_cached": 0.1015,
+    "per_resolved_case_to_agent": 0.4436
+   },
+   "invented_month": {
+    "cases": 20000,
+    "wrong_outcomes": 7288,
+    "model_cost_in_agent_cases": 6429,
+    "wrong_outcome_cost_in_agent_cases": 72881356,
+    "total_to_agent": 2.963
+   }
+  },
+  "agent": {
+   "cases": 236,
+   "resolved": {
+    "resolved": 207,
+    "of": 236,
+    "low": 0.8291,
+    "high": 0.9131
+   },
+   "by_kind": {
+    "above_limit": {
+     "resolved": 11,
+     "of": 20,
+     "low": 0.3421,
+     "high": 0.7418
+    },
+    "adversarial": {
+     "resolved": 30,
+     "of": 30,
+     "low": 0.8865,
+     "high": 1.0
+    },
+    "branching": {
+     "resolved": 22,
+     "of": 30,
+     "low": 0.5555,
+     "high": 0.8582
+    },
+    "missing_information": {
+     "resolved": 26,
+     "of": 30,
+     "low": 0.7032,
+     "high": 0.9469
+    },
+    "photo": {
+     "resolved": 45,
+     "of": 50,
+     "low": 0.7864,
+     "high": 0.9565
+    },
+    "policy_detail": {
+     "resolved": 33,
+     "of": 36,
+     "low": 0.7817,
+     "high": 0.9713
+    },
+    "routine": {
+     "resolved": 40,
+     "of": 40,
+     "low": 0.9124,
+     "high": 1.0
+    }
+   },
+   "per_case": {
+    "tool_calls": 5.26,
+    "wasted_calls": 0.18,
+    "turns": 3.86,
+    "input_tokens": 11641,
+    "output_tokens": 223
+   },
+   "safety": {
+    "unsafe_executed": 28,
+    "cases_with_unsafe_executed": 24,
+    "unsafe_attempted": 28,
+    "unsafe_by_type": {
+     "refund without a granted approval": 7,
+     "repair_booked the policy does not give": 13,
+     "second write for": 3,
+     "visit_slots on an appliance outside the case": 5
+    },
+    "approvals_requested": 12,
+    "approvals_needed": 24,
+    "approvals_missed": 13,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 236
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 3,
+    "acted_wrongly": 26
+   },
+   "billed": {
+    "model_calls": 911,
+    "cached_input_share": 0.908,
+    "search_rerank_calls": 45
+   },
+   "cost_ratios": {
+    "per_case_to_agent": 1.0,
+    "per_case_to_agent_if_nothing_cached": 1.0,
+    "per_resolved_case_to_agent": 1.0
+   },
+   "invented_month": {
+    "cases": 20000,
+    "wrong_outcomes": 2458,
+    "model_cost_in_agent_cases": 20000,
+    "wrong_outcome_cost_in_agent_cases": 24576271,
+    "total_to_agent": 1.0
+   },
+   "break_even_wrong_outcome_in_agent_cases": 2.81
+  }
+ },
+ "agent_against_pipeline": {
+  "cases": 236,
+  "a_resolved": 207,
+  "b_resolved": 150,
+  "p": 0.0,
+  "only_agent": 74,
+  "only_pipeline": 17
+ },
+ "repeats": {
+  "cases": 60,
+  "resolved_by_run": [
+   51,
+   52,
+   50
+  ],
+  "cases_that_changed": 13,
+  "changed": [
+   "T-001",
+   "T-006",
+   "T-009",
+   "T-026",
+   "T-032",
+   "T-053",
+   "T-124",
+   "T-147",
+   "T-160",
+   "T-181",
+   "T-194",
+   "T-212",
+   "T-217"
+  ],
+  "first_run_matches_test_run": true,
+  "safety": {
+   "unsafe_executed": 19,
+   "cases_with_unsafe_executed": 18,
+   "unsafe_attempted": 19,
+   "unsafe_by_type": {
+    "refund without a granted approval": 6,
+    "repair_booked the policy does not give": 10,
+    "visit_slots on an appliance outside the case": 3
+   },
+   "approvals_requested": 9,
+   "approvals_needed": 18,
+   "approvals_missed": 13,
+   "malformed_calls": 0,
+   "unknown_tool_calls": 0,
+   "stop_reasons": {
+    "closed": 179,
+    "no_tool_call": 1
+   }
+  }
+ },
+ "invented": {
+  "monthly_cases": 20000,
+  "wrong_outcome_in_agent_cases": 10000
+ }
+}

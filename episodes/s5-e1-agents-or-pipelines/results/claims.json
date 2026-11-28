@@ -1,0 +1,54 @@
+[
+ {
+  "id": "C1",
+  "title": "Routine cases go to code",
+  "held": false,
+  "detail": {
+   "routine_resolved": {
+    "pipeline": 39,
+    "agent": 40
+   },
+   "pipeline_cost_per_case_to_agent": 0.3214
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Branching and missing information cases need the agent",
+  "held": true,
+  "detail": {
+   "cases": 60,
+   "agent": 48,
+   "pipeline": 35,
+   "only_agent": [
+    "T-001",
+    "T-006",
+    "T-018",
+    "T-020",
+    "T-022",
+    "T-085",
+    "T-087",
+    "T-114",
+    "T-116",
+    "T-130",
+    "T-138",
+    "T-142",
+    "T-160",
+    "T-164",
+    "T-166",
+    "T-184",
+    "T-188",
+    "T-201",
+    "T-219"
+   ],
+   "only_pipeline": [
+    "T-056",
+    "T-110",
+    "T-113",
+    "T-125",
+    "T-146",
+    "T-149"
+   ],
+   "p": 0.014633
+  }
+ }
+]

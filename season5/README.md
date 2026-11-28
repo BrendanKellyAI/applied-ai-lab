@@ -2,7 +2,7 @@
 
 Status: agreed plan, 27 November 2026. Episode list, titles, slugs, acts, running case and scope approved by Brendan. The build follows `s5-build-handover.md` in this folder.
 
-**Build status, 27 November 2026:** step 1 done (provider support for messages, tools and images; drafts of the policy, world schema, case plan and token method). [Gate 1](gate-1.md) approved 27 November 2026; the smoke test passed. [Gate 2](gate-2.md): 555 of 564 cases written and label checked; Brendan agreed all [30 checked cases](case-review.md); frozen 28 November 2026.
+**Build status, 27 November 2026:** step 1 done (provider support for messages, tools and images; drafts of the policy, world schema, case plan and token method). [Gate 1](gate-1.md) approved 27 November 2026; the smoke test passed. [Gate 2](gate-2.md): 555 of 564 cases written and label checked; Brendan agreed all [30 checked cases](case-review.md); frozen 28 November 2026. [E1](../episodes/s5-e1-agents-or-pipelines/README.md) done 28 November 2026: the agent resolved 207 of 236 test cases and the fixed pipeline 150; the agent is the first [reference](reference.yaml).
 
 **Subtitle (proposed):** From a model that answers to a system that acts, and the code that keeps it in bounds
 

@@ -1,0 +1,6 @@
+- episode: s5-e1-agents-or-pipelines
+  candidate: agent
+  reference_before: null
+  reference_after: agent
+  pass_mark: 'none: the baseline agent sets the reference'
+  joined: true

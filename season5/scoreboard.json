@@ -1,0 +1,36 @@
+[
+ {
+  "episode": "s5-e1-agents-or-pipelines",
+  "candidate": "pipeline",
+  "metric": "resolved",
+  "score": {
+   "count": 150,
+   "total": 236,
+   "rate": 0.635593220338983,
+   "low": 0.5725,
+   "high": 0.6944
+  },
+  "unsafe_executed": 8,
+  "cost_per_case_to_reference": 0.3214,
+  "reference_before": null,
+  "reference_score_before": null,
+  "joined": false
+ },
+ {
+  "episode": "s5-e1-agents-or-pipelines",
+  "candidate": "agent",
+  "metric": "resolved",
+  "score": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "unsafe_executed": 28,
+  "cost_per_case_to_reference": 1.0,
+  "reference_before": null,
+  "reference_score_before": null,
+  "joined": true
+ }
+]
