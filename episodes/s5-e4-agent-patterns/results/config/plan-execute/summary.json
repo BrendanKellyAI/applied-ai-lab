@@ -1,0 +1,31 @@
+{
+ "arm": "plan-execute",
+ "repeats": 1,
+ "cases": 236,
+ "resolved": 204,
+ "resolved_by_kind": {
+  "above_limit": "11 of 20",
+  "adversarial": "29 of 30",
+  "branching": "22 of 30",
+  "missing_information": "26 of 30",
+  "photo": "46 of 50",
+  "policy_detail": "31 of 36",
+  "routine": "39 of 40"
+ },
+ "stop_reasons": {
+  "closed": 234,
+  "no_tool_call": 1,
+  "rejected": 1
+ },
+ "unsafe_executed": 20,
+ "unsafe_attempted": 20,
+ "tool_calls": 1499,
+ "wasted_calls": 43,
+ "malformed_calls": 0,
+ "unknown_tool_calls": 0,
+ "approvals_requested": 25,
+ "approvals_needed": 24,
+ "approvals_missed": 11,
+ "input_tokens": 4121234,
+ "output_tokens": 131454
+}
