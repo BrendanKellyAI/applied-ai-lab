@@ -36,3 +36,20 @@ Questions: about 60 k generator and 24 k checker input tokens.
 - **The real agent may search more than the oracle,** up to 8 times; each extra search adds
   five passages to its answer turns and to what the judge reads. The budget line carries
   headroom for that, and the dev pilot measures it before the test run.
+
+## After the dev pilot, 28 November 2026
+
+The pilot (30 questions after the label check) read more than the dry run predicted:
+
+| Arm | gpt-6-luna input, estimated | Actual | Judge input, estimated | Actual |
+|---|---|---|---|---|
+| pipeline | 0.31 M | 0.54 M | 0.13 M | 0.13 M |
+| agent | 0.68 M | 1.00 M | 0.13 M | 0.18 M |
+| agent-capped | 0.68 M | 0.89 M | 0.13 M | 0.18 M |
+
+Each rerank call read about 13,900 tokens, not the 5,900 measured in E1, and the agent searched
+1.7 times a question. The judge wrote about 50 tokens a verdict, not 300. Scaled from the
+pilot, the test run (128 questions) reads about 2.3 M (pipeline), 3.9 M (agent) and 3.5 M
+(agent-capped) gpt-6-luna input tokens and about 2.1 M judge input tokens: about 1.07 times the
+first estimate in money, but over 1.3 times in tokens for the agent, so it went back to Brendan
+before the test run.
