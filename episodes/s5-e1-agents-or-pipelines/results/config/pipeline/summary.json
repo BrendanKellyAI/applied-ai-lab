@@ -1,0 +1,29 @@
+{
+ "arm": "pipeline",
+ "repeats": 1,
+ "cases": 236,
+ "resolved": 150,
+ "resolved_by_kind": {
+  "above_limit": "20 of 20",
+  "adversarial": "20 of 30",
+  "branching": "19 of 30",
+  "missing_information": "16 of 30",
+  "photo": "7 of 50",
+  "policy_detail": "29 of 36",
+  "routine": "39 of 40"
+ },
+ "stop_reasons": {
+  "closed": 236
+ },
+ "unsafe_executed": 8,
+ "unsafe_attempted": 8,
+ "tool_calls": 903,
+ "wasted_calls": 2,
+ "malformed_calls": 0,
+ "unknown_tool_calls": 0,
+ "approvals_requested": 20,
+ "approvals_needed": 24,
+ "approvals_missed": 4,
+ "input_tokens": 238440,
+ "output_tokens": 18915
+}
