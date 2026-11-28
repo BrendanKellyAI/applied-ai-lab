@@ -81,6 +81,9 @@ class CaseRun(_Frozen):
     end_state: dict[str, list[dict[str, object]]]
 
 
+# Sends of a refused request before its case ends as "rejected" (E3 and E4 amendment 2).
+REFUSAL_RETRIES = 2
+
 WRITE_TABLES = (
     "service_visits",
     "refunds",
@@ -108,10 +111,25 @@ class _Case:
     input_total: int = 0
 
     def call(self, request: GenerationRequest, index: int, step: str = "act"):
-        result, source = self.caller(request)
+        result, source = _send(self.caller, request)
         self.turns.append(_turn(index, result, source, step))
         self.input_total += result.input_tokens
         return result
+
+
+def _send(caller: ModelCaller, request: GenerationRequest):
+    """Send a request; if the provider refuses it, send it again up to REFUSAL_RETRIES times
+    with a new cache salt (the refusals seen in E4's pilot did not repeat on a second send).
+    A request that is never refused is sent once, unchanged, so cached runs replay as before."""
+    for attempt in range(REFUSAL_RETRIES + 1):
+        try:
+            return caller(request)
+        except InvalidRequestError:
+            if attempt == REFUSAL_RETRIES:
+                raise
+            salt = f"{request.cache_salt or ''}refused-{attempt + 1}"
+            request = request.model_copy(update={"cache_salt": salt})
+    raise AssertionError("unreachable")
 
 
 def run_case(

@@ -66,3 +66,12 @@ whole arm. From now on a request the provider refuses ends only its own case, wi
 `rejected`, and that case counts as unresolved (`src/lab/agent/loop.py`). Rejected cases are
 reported per arm. Nothing else changes: the requests, the cases, the claims and the estimate
 stay as they were, so the spend gate stands.
+
+## Amendment 2, 28 November 2026 (during the dev pilot, before any E4 test call)
+
+The second E4 pilot had four more plan calls refused (D-032, D-038, D-048, D-053), while D-025's
+went through, so the refusals do not repeat reliably. A refused request is now sent up to twice
+more, each time with a new cache salt; only if all three sends are refused does the case end as
+`rejected` (`src/lab/agent/loop.py`, `REFUSAL_RETRIES`). A request that is never refused is sent
+once, unchanged, so cached runs replay as before. With this, all four went through and the
+pilot had no rejected case. Resends are reported per arm.

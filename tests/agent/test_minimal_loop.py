@@ -223,3 +223,25 @@ def test_a_rejected_request_ends_only_its_own_case_unresolved(tmp_path):
     )
     assert run.stop_reason == "rejected" and not run.turns
     assert not score_case(case.facts, run).resolved
+
+
+def test_a_refused_request_is_sent_again_with_a_new_salt(tmp_path):
+    case = next(c for c in DEV if c.facts.kind == "routine")
+    good = oracle({case.facts.case_id: case.facts})
+    seen: list[GenerationRequest] = []
+
+    def respond(request: GenerationRequest) -> MockReply:
+        if request.metadata.get("step") == "plan" and request.cache_salt is None:
+            raise InvalidRequestError("flagged")
+        return good(request)
+
+    run = run_case(
+        case.facts,
+        case.message,
+        _arm(pattern="plan_execute"),
+        _caller(_recording(respond, seen), tmp_path),
+        KB,
+    )
+    assert run.stop_reason == "closed" and run.turns[0].step == "plan"
+    assert [r.cache_salt for r in seen[:2]] == [None, "refused-1"]
+    assert all(r.cache_salt is None for r in seen[2:])
