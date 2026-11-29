@@ -1,0 +1,30 @@
+[
+ {
+  "id": "C1",
+  "title": "Multi-part questions need the agent",
+  "held": true,
+  "detail": {
+   "questions": 79,
+   "a_right": 78,
+   "b_right": 54,
+   "only_a": 24,
+   "only_b": 0,
+   "p": 1.19e-07,
+   "a": "agent",
+   "b": "pipeline"
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Single-fact questions do not",
+  "held": false,
+  "detail": {
+   "pipeline_right": 27,
+   "agent_right": 29,
+   "of": 29,
+   "accuracy_held": true,
+   "pipeline_cost_as_share_of_agent": 0.9213,
+   "cost_held": false
+  }
+ }
+]

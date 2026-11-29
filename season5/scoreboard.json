@@ -147,5 +147,56 @@
    "high": 0.9131
   },
   "joined": false
+ },
+ {
+  "episode": "s5-e5-agentic-rag",
+  "candidate": "pipeline",
+  "metric": "right",
+  "score": {
+   "count": 95,
+   "total": 128,
+   "rate": 0.7422,
+   "low": 0.6601,
+   "high": 0.8101
+  },
+  "cost_per_question_to_pipeline": 1.0,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: questions over the S2 library (halvard-multi), not warranty cases"
+ },
+ {
+  "episode": "s5-e5-agentic-rag",
+  "candidate": "agent",
+  "metric": "right",
+  "score": {
+   "count": 118,
+   "total": 128,
+   "rate": 0.9219,
+   "low": 0.8622,
+   "high": 0.957
+  },
+  "cost_per_question_to_pipeline": 1.8905,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: questions over the S2 library (halvard-multi), not warranty cases"
+ },
+ {
+  "episode": "s5-e5-agentic-rag",
+  "candidate": "agent-capped",
+  "metric": "right",
+  "score": {
+   "count": 113,
+   "total": 128,
+   "rate": 0.8828,
+   "low": 0.8156,
+   "high": 0.9277
+  },
+  "cost_per_question_to_pipeline": 1.5614,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: questions over the S2 library (halvard-multi), not warranty cases"
  }
 ]
