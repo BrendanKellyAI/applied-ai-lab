@@ -74,3 +74,15 @@ on.
 
 `lab agent estimate` gives the tokens (`ESTIMATE.md`). No call is made before Brendan approves,
 and `lab agent run` refuses to start without `budgets.s5-e6-multimodal-agents`.
+
+## Amendment 1, 29 November 2026 (after the pre-registration commit, before any E6 call)
+
+The `read` arm's test requests are E1's agent's, so its runs already exist. After committing
+this pre-registration, the field classifier (`src/lab/agent/image_reads.py`) was checked against
+them. On the 50 readable cases `read` took 85 of the 100 fields right from the photo, below
+C1's mark of 90; 7 of its 8 wrong purchase dates were the day and month swapped (a receipt's
+"11/03/2021" used as 3 November), and 6 of its 7 wrong serials were on blurred photos. On the 10
+unreadable cases it guessed no field. Nothing is changed for this: the arms, the cases, the
+claims and their marks stand as committed. Two clarifications to the measures, made while
+checking the classifier: a value of "unknown" is not a use of the field, and a wrong purchase
+date that is the true one with day and month swapped is also reported as a swap.
