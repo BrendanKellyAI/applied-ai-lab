@@ -1,5 +1,7 @@
 """The agent's system instructions, by name, and the first message of each case."""
 
+from typing import Literal
+
 from lab.agent.case_model import CaseFacts
 from lab.agent.env import CaseEnv
 from lab.agent.message_prompts import policy_text
@@ -19,16 +21,35 @@ POLICY
 {policy}
 """
 
-INSTRUCTIONS = {"baseline": BASELINE}
+# E6: the baseline, plus when to trust a detail read from a photo.
+CONFIRM = (
+    BASELINE
+    + """
+PHOTOS
+When the customer sends a receipt or a rating plate, read the purchase date and the serial
+number from it. If any character of a detail you need is unclear in the image, do not guess:
+ask the customer to type that detail, and use their answer. Use a detail straight from the
+image only when you can read every character of it.
+"""
+)
+
+INSTRUCTIONS = {"baseline": BASELINE, "confirm": CONFIRM}
 
 
 def system_prompt(name: str, env: CaseEnv) -> str:
     return INSTRUCTIONS[name].format(today=env.policy.as_of.isoformat(), policy=policy_text())
 
 
-def first_message(facts: CaseFacts, message: str, email: str, *, attach_images: bool) -> Message:
+def first_message(
+    facts: CaseFacts,
+    message: str,
+    email: str,
+    *,
+    attach_images: bool,
+    detail: Literal["high", "low"] = "high",
+) -> Message:
     images = tuple(
-        ImagePart.from_file(_repo_path(path), detail="high")
+        ImagePart.from_file(_repo_path(path), detail=detail)
         for appliance in facts.appliances
         for path in appliance.images
     )

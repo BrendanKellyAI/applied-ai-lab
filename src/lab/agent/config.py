@@ -67,6 +67,8 @@ class Arm(_Frozen):
     errors: Literal["returned", "raised"] = "returned"
     harness: Harness = Harness()
     images: Literal["attach", "none"] = "attach"
+    # E6: how finely the provider reads each image. "low" fits it in 512 by 512 pixels first.
+    image_detail: Literal["high", "low"] = "high"
     knowledge_base: Literal["reference", "keyword"] = "reference"
     caps: Caps | None = None
 

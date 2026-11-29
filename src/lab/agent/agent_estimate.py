@@ -34,12 +34,17 @@ OUTPUT_PER_TURN = 120
 IMAGE_PATCH = 32
 IMAGE_FACTOR = 1.2
 HIGH_DETAIL_PATCHES = 2500
+LOW_DETAIL_SIDE = 512
 
 
 @cache
-def image_tokens(path: Path) -> int:
+def image_tokens(path: Path, detail: str = "high") -> int:
     with Image.open(path) as image:
         width, height = image.size
+    if detail == "low":
+        # OpenAI's rule for gpt-5.6-luna, assumed for gpt-6-luna: fit in 512 by 512, never enlarge.
+        scale = min(1.0, LOW_DETAIL_SIDE / width, LOW_DETAIL_SIDE / height)
+        width, height = math.floor(width * scale), math.floor(height * scale)
     patches = min(
         math.ceil(width / IMAGE_PATCH) * math.ceil(height / IMAGE_PATCH), HIGH_DETAIL_PATCHES
     )
@@ -53,7 +58,7 @@ def request_tokens(request: GenerationRequest) -> int:
     for turn in request.turns():
         text.append(turn.text)
         text += [c.arguments_json + c.name for c in turn.tool_calls]
-        images += sum(image_tokens(REPO / image.path) for image in turn.images)
+        images += sum(image_tokens(REPO / i.path, i.detail) for i in turn.images)
     return chat_tokens("\n".join(text)) + images + 4 * len(request.turns())
 
 

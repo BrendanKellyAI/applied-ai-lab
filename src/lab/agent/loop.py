@@ -144,7 +144,9 @@ def run_case(
     env = CaseEnv.open(facts)
     caps = caps_for(arm, facts.kind)
     email = str(env.customer()["email"])
-    first = first_message(facts, message, email, attach_images=arm.images == "attach")
+    first = first_message(
+        facts, message, email, attach_images=arm.images == "attach", detail=arm.image_detail
+    )
     case = _Case(env, kb, HarnessRules(**arm.harness.model_dump()), arm, caller, [first])
     tools = tool_specs(arm.tools, style=arm.descriptions, strict=arm.strict_schemas)
     system = rename_in_text(system_prompt(arm.instructions, env), arm.descriptions)
