@@ -3,7 +3,7 @@
 experiment: s5-e7-agent-memory
 description: Dev gate for the learned lessons (36 cases)
 cases: [sequences-dev]
-concurrency: 4
+concurrency: 8
 requests_per_minute: 120
 arms:
   # Semantic, plus lessons.md: rules learned from semantic's failed dev cases

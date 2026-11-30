@@ -3,7 +3,7 @@
 experiment: s5-e7-agent-memory
 description: Pilot on the 10 dev sequences (36 cases)
 cases: [sequences-dev]
-concurrency: 4
+concurrency: 8
 requests_per_minute: 120
 arms:
   # The reference agent (season5/reference.yaml): each case alone, nothing carried over.
