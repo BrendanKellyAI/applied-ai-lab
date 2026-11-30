@@ -20,7 +20,8 @@ from lab.agent.arm_report import arm_summary, cost_ratios, model_prices
 from lab.agent.case_model import CaseFacts
 from lab.agent.kb import REPO
 from lab.agent.loop import CaseRun
-from lab.agent.memory import RECALL, REMEMBER, depends_on_memory
+from lab.agent.memory import RECALL, REMEMBER
+from lab.agent.memory import depends_on_memory as _depends
 from lab.agent.mock_agent import emails
 from lab.agent.run import load_cases
 from lab.agent.score import CaseScore
@@ -51,6 +52,15 @@ def folders(run_name: str) -> dict[str, Path]:
     if run_name == "config-dev":
         base["procedural"] = RESULTS / "config-dev-procedural" / "procedural"
     return {arm: path for arm, path in base.items() if (path / "scores.jsonl").exists()}
+
+
+_DEPENDS: dict[str, bool] = {}
+
+
+def depends_on_memory(facts: CaseFacts) -> bool:
+    if facts.case_id not in _DEPENDS:
+        _DEPENDS[facts.case_id] = _depends(facts)
+    return _DEPENDS[facts.case_id]
 
 
 def load_facts(split: str) -> dict[str, CaseFacts]:
@@ -144,6 +154,18 @@ def memory_report(
             )
             for link in LINKS
         },
+        "preference_by_time": {
+            time: resolved(
+                [
+                    s
+                    for s in scores
+                    if depends_on_memory(facts[s.case_id])
+                    and "preference" in s.tags
+                    and facts[s.case_id].contact_preference == f"{time}s only"
+                ]
+            )
+            for time in ("morning", "afternoon")
+        },
         "wrong_memory": {
             "cases": sum(bool(wrong_memory(r, facts[r.case_id])) for r in runs),
             **dict(sorted(wrong.items())),
@@ -190,6 +212,18 @@ def tests(scores, facts, arms_report) -> dict[str, Any]:
         for b, a in REPORTED
         if {a, b} <= set(scores)
     }
+    if {"episodic", "none"} <= set(scores):
+        other = {c for c, f in facts.items() if not depends_on_memory(f)}
+        pick = {arm: [s for s in scores[arm] if s.case_id in other] for arm in ("none", "episodic")}
+        result = paired(pick["none"], pick["episodic"])
+        out["other_cases"] = {
+            "cases": result["cases"],
+            "none_resolved": result["a_resolved"],
+            "episodic_resolved": result["b_resolved"],
+            "only_none": result["only_a"],
+            "only_episodic": result["only_b"],
+            "p": result["p"],
+        }
     adjusted = holm({k: v["p"] for k, v in reported.items()}) if reported else {}
     out["reported"] = {k: {**v, "p_holm": round(adjusted[k], 6)} for k, v in reported.items()}
     return out

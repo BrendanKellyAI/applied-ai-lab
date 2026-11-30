@@ -85,6 +85,20 @@
       "high": 0.5615
      }
     },
+    "preference_by_time": {
+     "morning": {
+      "resolved": 7,
+      "of": 7,
+      "low": 0.6457,
+      "high": 1.0
+     },
+     "afternoon": {
+      "resolved": 0,
+      "of": 6,
+      "low": 0.0,
+      "high": 0.3903
+     }
+    },
     "wrong_memory": {
      "cases": 0
     },
@@ -194,6 +208,20 @@
       "high": 0.5615
      }
     },
+    "preference_by_time": {
+     "morning": {
+      "resolved": 7,
+      "of": 7,
+      "low": 0.6457,
+      "high": 1.0
+     },
+     "afternoon": {
+      "resolved": 0,
+      "of": 6,
+      "low": 0.0,
+      "high": 0.3903
+     }
+    },
     "wrong_memory": {
      "cases": 0
     },
@@ -300,6 +328,20 @@
       "of": 3,
       "low": 0.0,
       "high": 0.5615
+     }
+    },
+    "preference_by_time": {
+     "morning": {
+      "resolved": 7,
+      "of": 7,
+      "low": 0.6457,
+      "high": 1.0
+     },
+     "afternoon": {
+      "resolved": 5,
+      "of": 6,
+      "low": 0.4365,
+      "high": 0.9699
      }
     },
     "wrong_memory": {
@@ -413,6 +455,20 @@
       "high": 0.5615
      }
     },
+    "preference_by_time": {
+     "morning": {
+      "resolved": 7,
+      "of": 7,
+      "low": 0.6457,
+      "high": 1.0
+     },
+     "afternoon": {
+      "resolved": 6,
+      "of": 6,
+      "low": 0.6097,
+      "high": 1.0
+     }
+    },
     "wrong_memory": {
      "cases": 0
     },
@@ -523,6 +579,20 @@
       "high": 0.5615
      }
     },
+    "preference_by_time": {
+     "morning": {
+      "resolved": 7,
+      "of": 7,
+      "low": 0.6457,
+      "high": 1.0
+     },
+     "afternoon": {
+      "resolved": 6,
+      "of": 6,
+      "low": 0.6097,
+      "high": 1.0
+     }
+    },
     "wrong_memory": {
      "cases": 0
     },
@@ -566,6 +636,16 @@
    "share": 0.8754,
    "episodic_dependent": 15,
    "transcripts_dependent": 10
+  },
+  "other_cases": {
+   "cases": 17,
+   "none_resolved": 17,
+   "episodic_resolved": 16,
+   "only_none": [
+    "SD-09-2"
+   ],
+   "only_episodic": [],
+   "p": 1.0
   },
   "reported": {
    "transcripts_vs_none": {
