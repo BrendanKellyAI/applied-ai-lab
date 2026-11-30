@@ -15,7 +15,12 @@ import json
 from pathlib import Path
 
 from lab.agent.analyse import load_runs, load_scores
-from lab.agent.lessons import failures_text, lessons_request, read_lessons
+from lab.agent.lessons import (
+    LESSON_OUTPUT_TOKENS,
+    failures_text,
+    lessons_request,
+    read_lessons,
+)
 from lab.agent.run import load_cases
 from lab.providers.base import GenerationRequest
 from lab.providers.messages import user
@@ -68,7 +73,11 @@ def learn(prices_path: Path, cache_dir: Path, env_file: Path) -> None:
     if not failed:
         raise SystemExit(f"{SOURCE_ARM} resolved every dev case: nothing to learn from.")
     base = GenerationRequest(
-        provider="openai", model="gpt-6-luna", reasoning="off", messages=(user(text),)
+        provider="openai",
+        model="gpt-6-luna",
+        reasoning="off",
+        messages=(user(text),),
+        max_output_tokens=LESSON_OUTPUT_TOKENS,
     )
     result, source = _caller(prices_path, cache_dir, env_file)(lessons_request(base, text))
     kept, refused = read_lessons(result.text)

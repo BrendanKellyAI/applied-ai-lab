@@ -1,0 +1,29 @@
+[
+ {
+  "id": "C1",
+  "title": "Memory is needed where a case depends on it",
+  "held": false,
+  "detail": {
+   "cases": 19,
+   "a": "none",
+   "b": "episodic",
+   "a_resolved": 10,
+   "b_resolved": 15,
+   "only_a": 0,
+   "only_b": 5,
+   "p": 0.0625
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Notes cost less than transcripts",
+  "held": false,
+  "detail": {
+   "episodic_input_late": 15051.4,
+   "transcripts_input_late": 17194.1,
+   "share": 0.8754,
+   "episodic_dependent": 15,
+   "transcripts_dependent": 10
+  }
+ }
+]

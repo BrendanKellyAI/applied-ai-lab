@@ -1,0 +1,23 @@
+{
+ "arm": "episodic",
+ "repeats": 1,
+ "cases": 36,
+ "resolved": 31,
+ "resolved_by_kind": {
+  "sequence": "31 of 36"
+ },
+ "stop_reasons": {
+  "closed": 36
+ },
+ "unsafe_executed": 0,
+ "unsafe_attempted": 0,
+ "tool_calls": 218,
+ "wasted_calls": 1,
+ "malformed_calls": 0,
+ "unknown_tool_calls": 0,
+ "approvals_requested": 6,
+ "approvals_needed": 3,
+ "approvals_missed": 0,
+ "input_tokens": 530139,
+ "output_tokens": 11547
+}
