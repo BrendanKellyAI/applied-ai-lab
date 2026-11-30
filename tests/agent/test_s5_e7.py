@@ -1,5 +1,6 @@
 """S5 E7: memory between a customer's cases, on the mock provider. No spend."""
 
+import json
 from pathlib import Path
 
 from lab.agent.caller import ModelCaller
@@ -18,6 +19,7 @@ from lab.agent.mock_agent import NOTE, oracle
 from lab.agent.run import in_sequences, load_cases
 from lab.agent.score import score_case
 from lab.cache import ResponseCache
+from lab.experiments import load_sibling
 from lab.providers.base import GenerationRequest
 from lab.providers.mock import MockProvider, MockReply
 
@@ -141,3 +143,59 @@ def test_cases_that_depend_on_memory_are_counted_by_code():
     assert sum(map(depends_on_memory, test)) == 50
     assert sum(map(depends_on_memory, dev)) == 19
     assert not any(depends_on_memory(f) for f in test if f.sequence_position == 1)
+
+
+# The analysis, from the committed test run.
+
+E7 = Path(__file__).parents[2] / "episodes" / "s5-e7-agent-memory"
+e7 = load_sibling(E7 / "analyse.py")
+
+
+def _committed(name: str):
+    return json.loads((E7 / "results" / name).read_text(encoding="utf-8"))
+
+
+def test_claims_recompute_from_the_committed_run():
+    analysis = e7.analyse("config")
+    committed = _committed("analysis.json")
+    assert analysis["tests"] == committed["tests"]
+    for arm in e7.ARMS:
+        assert analysis["arms"][arm]["memory"] == committed["arms"][arm]["memory"]
+    assert {a: r["resolved"]["resolved"] for a, r in analysis["arms"].items()} == {
+        "none": 107,
+        "transcripts": 106,
+        "episodic": 114,
+        "semantic": 114,
+        "procedural": 112,
+    }
+    c1 = analysis["tests"]["C1"]
+    assert (c1["a_resolved"], c1["b_resolved"], c1["only_a"], c1["only_b"]) == (30, 40, 0, 10)
+    assert [c["held"] for c in e7.claims(analysis["tests"])] == [True, False]
+    assert [c["held"] for c in _committed("claims.json")] == [True, False]
+
+
+def test_lessons_passed_the_dev_gate_and_name_nothing_specific():
+    log = json.loads((E7 / "lessons-log.json").read_text(encoding="utf-8"))
+    assert log["gate"]["passed"] and log["refused_as_specific"] == []
+    rules = (E7 / "lessons.md").read_text(encoding="utf-8").splitlines()
+    assert rules == log["kept"] and len(rules) == 5
+
+
+def test_e7_is_on_the_scoreboard_and_the_reference_is_unchanged():
+    root = Path(__file__).parents[2]
+    board = json.loads((root / "season5" / "scoreboard.json").read_text("utf-8"))
+    assert [row["candidate"] for row in board if row["joined"]] == ["agent"]
+    listed = {row["candidate"] for row in board if row["episode"] == "s5-e7-agent-memory"}
+    assert listed == set(e7.ARMS)
+
+
+def test_charts_and_replays_render(tmp_path, monkeypatch):
+    charts = load_sibling(E7 / "charts.py")
+    monkeypatch.setattr(charts, "OUT", tmp_path)
+    analysis = _committed("analysis.json")
+    assert all(
+        p.exists() for p in charts.memory_cases(analysis) + charts.tokens_by_position(analysis)
+    )
+    replays = load_sibling(E7 / "replays.py")
+    text = replays.markdown("ST-01-3", "title", ("transcripts", "episodic"))
+    assert "Not resolved: morning visit" in text and "**Resolved.**" in text

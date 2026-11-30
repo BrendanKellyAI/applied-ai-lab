@@ -270,5 +270,95 @@
   "reference_score_before": null,
   "joined": false,
   "note": "Not a candidate: the 60 test cases with photos only, not all 236"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "none",
+  "metric": "resolved",
+  "score": {
+   "count": 107,
+   "total": 128,
+   "rate": 0.8359,
+   "low": 0.7622,
+   "high": 0.8901
+  },
+  "unsafe_executed": 10,
+  "cost_per_case_to_reference": 1.0,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "transcripts",
+  "metric": "resolved",
+  "score": {
+   "count": 106,
+   "total": 128,
+   "rate": 0.8281,
+   "low": 0.7535,
+   "high": 0.8837
+  },
+  "unsafe_executed": 7,
+  "cost_per_case_to_reference": 1.2794,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "episodic",
+  "metric": "resolved",
+  "score": {
+   "count": 114,
+   "total": 128,
+   "rate": 0.8906,
+   "low": 0.8248,
+   "high": 0.9337
+  },
+  "unsafe_executed": 7,
+  "cost_per_case_to_reference": 1.227,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "semantic",
+  "metric": "resolved",
+  "score": {
+   "count": 114,
+   "total": 128,
+   "rate": 0.8906,
+   "low": 0.8248,
+   "high": 0.9337
+  },
+  "unsafe_executed": 9,
+  "cost_per_case_to_reference": 1.2647,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "procedural",
+  "metric": "resolved",
+  "score": {
+   "count": 112,
+   "total": 128,
+   "rate": 0.875,
+   "low": 0.8066,
+   "high": 0.9216
+  },
+  "unsafe_executed": 3,
+  "cost_per_case_to_reference": 1.3377,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
  }
 ]

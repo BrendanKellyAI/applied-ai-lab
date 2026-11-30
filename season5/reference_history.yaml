@@ -64,3 +64,27 @@
   reference_after: agent
   pass_mark: 'not a candidate: E6 runs only the 60 test cases with photos, not all 236'
   joined: false
+- episode: s5-e7-agent-memory
+  candidate: transcripts
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
+- episode: s5-e7-agent-memory
+  candidate: episodic
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
+- episode: s5-e7-agent-memory
+  candidate: semantic
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
+- episode: s5-e7-agent-memory
+  candidate: procedural
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
