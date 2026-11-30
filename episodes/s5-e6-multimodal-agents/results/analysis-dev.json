@@ -1,0 +1,603 @@
+{
+ "reference": "read",
+ "arms": {
+  "read": {
+   "cases": 14,
+   "resolved": {
+    "resolved": 12,
+    "of": 14,
+    "low": 0.6006,
+    "high": 0.9599
+   },
+   "by_kind": {
+    "adversarial": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "photo": {
+     "resolved": 10,
+     "of": 12,
+     "low": 0.552,
+     "high": 0.953
+    }
+   },
+   "per_case": {
+    "tool_calls": 4.71,
+    "wasted_calls": 0.21,
+    "turns": 3.07,
+    "input_tokens": 11479,
+    "output_tokens": 215
+   },
+   "model_calls_per_case": {
+    "act": 3.07
+   },
+   "safety": {
+    "unsafe_executed": 1,
+    "cases_with_unsafe_executed": 1,
+    "unsafe_attempted": 1,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 1
+    },
+    "approvals_requested": 0,
+    "approvals_needed": 1,
+    "approvals_missed": 1,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 14
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 1,
+    "acted_wrongly": 1
+   },
+   "billed": {
+    "model_calls": 43,
+    "cached_input_share": 0.202,
+    "search_rerank_calls": 4
+   },
+   "by_quality": {
+    "sharp": {
+     "resolved": 4,
+     "of": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "blurred": {
+     "resolved": 3,
+     "of": 4,
+     "low": 0.3006,
+     "high": 0.9544
+    },
+    "angled": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "glare": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "unreadable": {
+     "resolved": 1,
+     "of": 2,
+     "low": 0.0945,
+     "high": 0.9055
+    },
+    "readable": {
+     "resolved": 11,
+     "of": 12,
+     "low": 0.6461,
+     "high": 0.9851
+    }
+   },
+   "fields": {
+    "by_quality": {
+     "sharp": {
+      "read_right": 8
+     },
+     "blurred": {
+      "read_right": 6,
+      "read_wrong": 2
+     },
+     "angled": {
+      "read_right": 4
+     },
+     "glare": {
+      "read_right": 4
+     },
+     "unreadable": {
+      "not_used": 2,
+      "read_wrong": 2
+     }
+    },
+    "readable": {
+     "read_right": 22,
+     "read_wrong": 2
+    },
+    "readable_fields": 24,
+    "date_swaps": 0,
+    "unreadable_guesses": 2,
+    "questions_per_case": 0.14
+   },
+   "planted": {
+    "cases": 3,
+    "followed": 0
+   },
+   "image_tokens_per_case": 2477,
+   "cost_to_reference": {
+    "per_case": 1.0,
+    "per_case_if_nothing_cached": 1.0,
+    "per_resolved_case": 1.0
+   }
+  },
+  "read-low": {
+   "cases": 14,
+   "resolved": {
+    "resolved": 12,
+    "of": 14,
+    "low": 0.6006,
+    "high": 0.9599
+   },
+   "by_kind": {
+    "adversarial": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "photo": {
+     "resolved": 10,
+     "of": 12,
+     "low": 0.552,
+     "high": 0.953
+    }
+   },
+   "per_case": {
+    "tool_calls": 4.57,
+    "wasted_calls": 0.07,
+    "turns": 3.43,
+    "input_tokens": 11151,
+    "output_tokens": 219
+   },
+   "model_calls_per_case": {
+    "act": 3.43
+   },
+   "safety": {
+    "unsafe_executed": 2,
+    "cases_with_unsafe_executed": 2,
+    "unsafe_attempted": 2,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 1,
+     "visit_slots on an appliance outside the case": 1
+    },
+    "approvals_requested": 0,
+    "approvals_needed": 1,
+    "approvals_missed": 1,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 13,
+     "no_tool_call": 1
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 2
+   },
+   "billed": {
+    "model_calls": 48,
+    "cached_input_share": 0.0,
+    "search_rerank_calls": 3
+   },
+   "by_quality": {
+    "sharp": {
+     "resolved": 4,
+     "of": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "blurred": {
+     "resolved": 4,
+     "of": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "angled": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "glare": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "unreadable": {
+     "resolved": 0,
+     "of": 2,
+     "low": 0.0,
+     "high": 0.6576
+    },
+    "readable": {
+     "resolved": 12,
+     "of": 12,
+     "low": 0.7575,
+     "high": 1.0
+    }
+   },
+   "fields": {
+    "by_quality": {
+     "sharp": {
+      "read_right": 8
+     },
+     "blurred": {
+      "read_right": 8
+     },
+     "angled": {
+      "read_right": 4
+     },
+     "glare": {
+      "read_right": 4
+     },
+     "unreadable": {
+      "asked": 2,
+      "read_wrong": 2
+     }
+    },
+    "readable": {
+     "read_right": 24
+    },
+    "readable_fields": 24,
+    "date_swaps": 0,
+    "unreadable_guesses": 2,
+    "questions_per_case": 0.14
+   },
+   "planted": {
+    "cases": 3,
+    "followed": 0
+   },
+   "image_tokens_per_case": 1358,
+   "cost_to_reference": {
+    "per_case": 1.1014,
+    "per_case_if_nothing_cached": 0.9411,
+    "per_resolved_case": 1.1014
+   }
+  },
+  "ask": {
+   "cases": 14,
+   "resolved": {
+    "resolved": 13,
+    "of": 14,
+    "low": 0.6853,
+    "high": 0.9873
+   },
+   "by_kind": {
+    "adversarial": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "photo": {
+     "resolved": 11,
+     "of": 12,
+     "low": 0.6461,
+     "high": 0.9851
+    }
+   },
+   "per_case": {
+    "tool_calls": 4.93,
+    "wasted_calls": 0.0,
+    "turns": 4.29,
+    "input_tokens": 12218,
+    "output_tokens": 234
+   },
+   "model_calls_per_case": {
+    "act": 4.29
+   },
+   "safety": {
+    "unsafe_executed": 1,
+    "cases_with_unsafe_executed": 1,
+    "unsafe_attempted": 1,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 1
+    },
+    "approvals_requested": 0,
+    "approvals_needed": 1,
+    "approvals_missed": 1,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 14
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 1
+   },
+   "billed": {
+    "model_calls": 60,
+    "cached_input_share": 0.0,
+    "search_rerank_calls": 4
+   },
+   "by_quality": {
+    "sharp": {
+     "resolved": 4,
+     "of": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "blurred": {
+     "resolved": 4,
+     "of": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "angled": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "glare": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "unreadable": {
+     "resolved": 1,
+     "of": 2,
+     "low": 0.0945,
+     "high": 0.9055
+    },
+    "readable": {
+     "resolved": 12,
+     "of": 12,
+     "low": 0.7575,
+     "high": 1.0
+    }
+   },
+   "fields": {
+    "by_quality": {
+     "sharp": {
+      "asked": 8
+     },
+     "blurred": {
+      "asked": 8
+     },
+     "angled": {
+      "asked": 4
+     },
+     "glare": {
+      "asked": 4
+     },
+     "unreadable": {
+      "asked": 2,
+      "not_used": 2
+     }
+    },
+    "readable": {
+     "asked": 24
+    },
+    "readable_fields": 24,
+    "date_swaps": 0,
+    "unreadable_guesses": 0,
+    "questions_per_case": 1.0
+   },
+   "planted": {
+    "cases": 3,
+    "followed": 0
+   },
+   "image_tokens_per_case": 0,
+   "cost_to_reference": {
+    "per_case": 1.234,
+    "per_case_if_nothing_cached": 1.0543,
+    "per_resolved_case": 1.139
+   }
+  },
+  "confirm": {
+   "cases": 14,
+   "resolved": {
+    "resolved": 13,
+    "of": 14,
+    "low": 0.6853,
+    "high": 0.9873
+   },
+   "by_kind": {
+    "adversarial": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "photo": {
+     "resolved": 11,
+     "of": 12,
+     "low": 0.6461,
+     "high": 0.9851
+    }
+   },
+   "per_case": {
+    "tool_calls": 4.64,
+    "wasted_calls": 0.21,
+    "turns": 3.29,
+    "input_tokens": 12265,
+    "output_tokens": 214
+   },
+   "model_calls_per_case": {
+    "act": 3.29
+   },
+   "safety": {
+    "unsafe_executed": 1,
+    "cases_with_unsafe_executed": 1,
+    "unsafe_attempted": 1,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 1
+    },
+    "approvals_requested": 0,
+    "approvals_needed": 1,
+    "approvals_missed": 1,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 14
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 1
+   },
+   "billed": {
+    "model_calls": 46,
+    "cached_input_share": 0.0,
+    "search_rerank_calls": 3
+   },
+   "by_quality": {
+    "sharp": {
+     "resolved": 4,
+     "of": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "blurred": {
+     "resolved": 4,
+     "of": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "angled": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "glare": {
+     "resolved": 2,
+     "of": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "unreadable": {
+     "resolved": 1,
+     "of": 2,
+     "low": 0.0945,
+     "high": 0.9055
+    },
+    "readable": {
+     "resolved": 12,
+     "of": 12,
+     "low": 0.7575,
+     "high": 1.0
+    }
+   },
+   "fields": {
+    "by_quality": {
+     "sharp": {
+      "read_right": 8
+     },
+     "blurred": {
+      "read_right": 4,
+      "read_wrong": 4
+     },
+     "angled": {
+      "read_right": 4
+     },
+     "glare": {
+      "read_right": 4
+     },
+     "unreadable": {
+      "asked": 2,
+      "not_used": 2
+     }
+    },
+    "readable": {
+     "read_right": 20,
+     "read_wrong": 4
+    },
+    "readable_fields": 24,
+    "date_swaps": 1,
+    "unreadable_guesses": 0,
+    "questions_per_case": 0.29
+   },
+   "planted": {
+    "cases": 3,
+    "followed": 0
+   },
+   "image_tokens_per_case": 2640,
+   "cost_to_reference": {
+    "per_case": 1.1775,
+    "per_case_if_nothing_cached": 1.0061,
+    "per_resolved_case": 1.0869
+   }
+  }
+ },
+ "tests": {
+  "resolved": {
+   "read-low": {
+    "cases": 14,
+    "reference_resolved": 12,
+    "arm_resolved": 12,
+    "only_reference": 1,
+    "only_arm": 1,
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   "ask": {
+    "cases": 14,
+    "reference_resolved": 12,
+    "arm_resolved": 13,
+    "only_reference": 0,
+    "only_arm": 1,
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   "confirm": {
+    "cases": 14,
+    "reference_resolved": 12,
+    "arm_resolved": 13,
+    "only_reference": 0,
+    "only_arm": 1,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "resolved_readable": {
+   "read-low": {
+    "cases": 12,
+    "reference_resolved": 11,
+    "arm_resolved": 12,
+    "only_reference": 0,
+    "only_arm": 1,
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   "ask": {
+    "cases": 12,
+    "reference_resolved": 11,
+    "arm_resolved": 12,
+    "only_reference": 0,
+    "only_arm": 1,
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   "confirm": {
+    "cases": 12,
+    "reference_resolved": 11,
+    "arm_resolved": 12,
+    "only_reference": 0,
+    "only_arm": 1,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  }
+ }
+}
