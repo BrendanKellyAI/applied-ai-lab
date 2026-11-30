@@ -19,6 +19,15 @@ from lab.agent.config import Arm, Caps, caps_for
 from lab.agent.env import CaseEnv
 from lab.agent.instructions import first_message, system_prompt
 from lab.agent.kb import KnowledgeBase
+from lab.agent.memory import (
+    MEMORY_TOOLS,
+    RECALL,
+    REMEMBER,
+    MemoryStore,
+    run_memory_tool,
+    summary_request,
+    transcript,
+)
 from lab.agent.patterns import (
     WRITE_TOOLS,
     check_key,
@@ -59,7 +68,8 @@ class Turn(_Frozen):
     output_tokens: int
     finish_reason: str
     # "act" for the agent's own turns; E4's extra calls are "plan", "replan" or "check".
-    step: Literal["act", "plan", "replan", "check"] = "act"
+    # E7's note on a finished case is "memory".
+    step: Literal["act", "plan", "replan", "check", "memory"] = "act"
 
 
 class ToolEvent(_Frozen):
@@ -109,6 +119,7 @@ class _Case:
     events: list[ToolEvent] = field(default_factory=list)
     checked: set[tuple[str, str]] = field(default_factory=set)
     input_total: int = 0
+    memory: MemoryStore | None = None
 
     def call(self, request: GenerationRequest, index: int, step: str = "act"):
         result, source = _send(self.caller, request)
@@ -140,16 +151,22 @@ def run_case(
     kb: KnowledgeBase,
     *,
     repeat: int = 0,
+    memory: MemoryStore | None = None,
 ) -> CaseRun:
+    """One case. With E7's `memory`, the case reads it (pasted transcripts, or the recall
+    tool), may write to it, and adds itself to it once finished."""
     env = CaseEnv.open(facts)
     caps = caps_for(arm, facts.kind)
     email = str(env.customer()["email"])
+    shown = (memory.prelude() if memory else "") + message
     first = first_message(
-        facts, message, email, attach_images=arm.images == "attach", detail=arm.image_detail
+        facts, shown, email, attach_images=arm.images == "attach", detail=arm.image_detail
     )
     case = _Case(env, kb, HarnessRules(**arm.harness.model_dump()), arm, caller, [first])
-    tools = tool_specs(arm.tools, style=arm.descriptions, strict=arm.strict_schemas)
-    system = rename_in_text(system_prompt(arm.instructions, env), arm.descriptions)
+    case.memory = memory
+    tools = tool_specs(offered_tools(arm), style=arm.descriptions, strict=arm.strict_schemas)
+    system = system_prompt(arm.instructions, env, arm.lessons)
+    system = rename_in_text(system, arm.descriptions)
     base = GenerationRequest(
         provider=arm.model.provider,
         model=arm.model.model,
@@ -178,6 +195,31 @@ def run_case(
         end_state=_end_state(env),
     )
     env.db.close()
+    if memory is not None:
+        run = _remember_case(case, base, message, run)
+    return run
+
+
+def offered_tools(arm: Arm) -> tuple[str, ...]:
+    """The arm's tools, plus E7's memory tools for the arms that have that memory."""
+    extra = {"episodic": (RECALL,), "semantic": (RECALL, REMEMBER)}.get(arm.memory, ())
+    return (*arm.tools, *extra)
+
+
+def _remember_case(case: _Case, base: GenerationRequest, message: str, run: CaseRun) -> CaseRun:
+    """Add the finished case to the memory: its transcript, or a note written by one call."""
+    memory = case.memory
+    assert memory is not None
+    text = transcript(message, run)
+    if memory.kind == "transcripts":
+        memory.transcripts.append(text)
+    elif memory.kind in ("episodic", "semantic"):
+        try:
+            note = case.call(summary_request(base, text, run.case_id), len(run.turns), "memory")
+        except InvalidRequestError:
+            return run
+        memory.summaries.append(note.text.strip())
+        return run.model_copy(update={"turns": tuple(case.turns)})
     return run
 
 
@@ -258,9 +300,11 @@ def _run_calls(case: _Case, request: GenerationRequest, index: int, calls, today
             env.audit(name, call.arguments_json, "tool_error")
             result, outcome = error(f"could not read the arguments: {exc}"), "malformed"
         else:
-            if name not in arm.tools:
+            if name not in offered_tools(arm):
                 env.audit(call.name, call.arguments_json, "tool_error")
                 result = error(f"there is no tool called {call.name}")
+            elif name in MEMORY_TOOLS:
+                result = run_memory_tool(case.memory, env.case_id, name, args)
             elif objected := _check(case, request, index, call, name, today):
                 result, outcome = objected, "objected"
             else:

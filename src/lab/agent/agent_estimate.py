@@ -22,8 +22,9 @@ from lab.agent.caller import ModelCaller
 from lab.agent.config import AgentExperiment, Arm, caps_for
 from lab.agent.kb import REPO, KeywordKB
 from lab.agent.loop import run_case
+from lab.agent.memory import MemoryStore
 from lab.agent.mock_agent import oracle
-from lab.agent.run import LoadedCase
+from lab.agent.run import LoadedCase, in_sequences
 from lab.cache import ResponseCache
 from lab.providers.base import GenerationRequest, GenerationResult
 from lab.providers.mock import MockProvider
@@ -137,12 +138,15 @@ def estimate_arm(experiment: AgentExperiment, arm: Arm, cases: Sequence[LoadedCa
             {"mock": CountingMock(respond=oracle(facts))}, ResponseCache(Path(folder))
         )
         per_case, calls = [], 0
-        for case in cases:
-            run = run_case(case.facts, case.message, dry, caller, KeywordKB())
-            extra = math.ceil(len(run.turns) * EXTRA_TURN_SHARE)
-            total = sum(t.input_tokens for t in run.turns) + extra * run.turns[-1].input_tokens
-            per_case.append(total)
-            calls += len(run.turns) + extra
+        for group in in_sequences(cases):
+            memory = MemoryStore(arm.memory) if arm.memory != "none" else None
+            for case in group:
+                run = run_case(case.facts, case.message, dry, caller, KeywordKB(), memory=memory)
+                acting = [t for t in run.turns if t.step != "memory"]
+                extra = math.ceil(len(acting) * EXTRA_TURN_SHARE)
+                total = sum(t.input_tokens for t in run.turns) + extra * acting[-1].input_tokens
+                per_case.append(total)
+                calls += len(run.turns) + extra
     repeats = experiment.repeats
     ordered = sorted(per_case)
     return ArmEstimate(

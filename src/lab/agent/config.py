@@ -71,6 +71,10 @@ class Arm(_Frozen):
     image_detail: Literal["high", "low"] = "high"
     knowledge_base: Literal["reference", "keyword"] = "reference"
     caps: Caps | None = None
+    # E7: what carries from one case of a customer's sequence to the next (lab.agent.memory),
+    # and a lessons file (procedural memory) appended to the instructions, by repo path.
+    memory: Literal["none", "transcripts", "episodic", "semantic"] = "none"
+    lessons: str | None = None
 
 
 class AgentExperiment(_Frozen):

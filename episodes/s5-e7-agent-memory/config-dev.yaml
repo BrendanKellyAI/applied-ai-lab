@@ -1,0 +1,26 @@
+# S5 E7: agent memory. See PREREGISTRATION.md. Each customer's cases run in order; memory is
+# built from the agent's own earlier cases in the sequence (src/lab/agent/memory.py).
+experiment: s5-e7-agent-memory
+description: Pilot on the 10 dev sequences (36 cases)
+cases: [sequences-dev]
+concurrency: 4
+requests_per_minute: 120
+arms:
+  # The reference agent (season5/reference.yaml): each case alone, nothing carried over.
+  - name: none
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+  # Every earlier case's conversation with this customer pasted above the new message.
+  - name: transcripts
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    memory: transcripts
+  # After each case one call writes a short note; the agent reads this customer's notes with
+  # recall_customer_history.
+  - name: episodic
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    memory: episodic
+    instructions: recall
+  # Episodic, plus facts the agent chooses to store with remember_fact, returned by recall.
+  - name: semantic
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    memory: semantic
+    instructions: remember

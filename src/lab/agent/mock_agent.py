@@ -31,6 +31,11 @@ PLAN = (
     "order. 5. Take the action the rule gives, asking for approval first where needed. 6. Close."
 )
 CHECK_OK = '{"ok": true}'
+# E7's note on a finished case, of a typical length.
+NOTE = (
+    "The customer asked for a warranty repair of their appliance. It was in cover, so a visit "
+    "was booked and the case closed. Nothing they said changes how later cases are handled."
+)
 Step = Callable[[tuple[Message, ...]], tuple[str, dict[str, object]]]
 
 
@@ -111,7 +116,8 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
     def respond(request: GenerationRequest) -> MockReply:
         step = request.metadata.get("step", "act")
         if step != "act":
-            return MockReply(text=PLAN if step in ("plan", "replan") else CHECK_OK)
+            fixed = {"plan": PLAN, "replan": PLAN, "memory": NOTE}
+            return MockReply(text=fixed.get(step, CHECK_OK))
         facts = cases[request.metadata["case_id"]]
         history = request.messages or ()
         done = sum(1 for m in history if m.role == "tool" and not _repeat(m.text))

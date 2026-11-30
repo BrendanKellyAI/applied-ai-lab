@@ -1,0 +1,15 @@
+# S5 E7: agent memory. See PREREGISTRATION.md. Each customer's cases run in order; memory is
+# built from the agent's own earlier cases in the sequence (src/lab/agent/memory.py).
+experiment: s5-e7-agent-memory
+description: Dev gate for the learned lessons (36 cases)
+cases: [sequences-dev]
+concurrency: 4
+requests_per_minute: 120
+arms:
+  # Semantic, plus lessons.md: rules learned from semantic's failed dev cases
+  # (learn_lessons.py), kept only if they passed the dev gate.
+  - name: procedural
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    memory: semantic
+    instructions: remember
+    lessons: episodes/s5-e7-agent-memory/lessons.md

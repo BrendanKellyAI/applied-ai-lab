@@ -174,7 +174,28 @@ TOOLS: tuple[ToolDef, ...] = (
         writes=True,
     ),
 )
-BY_NAME = {tool.name: tool for tool in TOOLS}
+# E7's memory tools, offered only to the arms that have that memory (`lab.agent.memory`).
+MEMORY_TOOL_DEFS: tuple[ToolDef, ...] = (
+    ToolDef(
+        "recall_customer_history",
+        "Recall the customer.",
+        "Recall your own notes from earlier conversations with this customer, and any facts you "
+        "stored about them. Returns the notes, newest last. Use it at the start of a case.",
+        (Field("customer_email", "string", "The customer's email address."),),
+    ),
+    ToolDef(
+        "remember_fact",
+        "Remember a fact.",
+        "Store one fact about this customer for their later cases, under a short key. A fact "
+        "stored under an existing key replaces it. Store only what should change how a later "
+        "case is handled.",
+        (
+            Field("key", "string", "A short name for the fact."),
+            Field("value", "string", "The fact."),
+        ),
+    ),
+)
+BY_NAME = {tool.name: tool for tool in (*TOOLS, *MEMORY_TOOL_DEFS)}
 SHORT_NAMES = {
     "lookup_order": "orders",
     "check_warranty": "warranty",
@@ -185,6 +206,8 @@ SHORT_NAMES = {
     "ask_customer": "ask",
     "request_approval": "approve",
     "close_case": "close",
+    "recall_customer_history": "recall",
+    "remember_fact": "remember",
 }
 _NAME_PATTERN = re.compile(r"\b(" + "|".join(SHORT_NAMES) + r")\b")
 

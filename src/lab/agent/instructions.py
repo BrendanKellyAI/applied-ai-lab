@@ -33,11 +33,33 @@ image only when you can read every character of it.
 """
 )
 
-INSTRUCTIONS = {"baseline": BASELINE, "confirm": CONFIRM}
+# E7: the baseline, plus what the agent's memory tools are for.
+RECALL = (
+    BASELINE
+    + """
+MEMORY
+Customers often write again about other appliances. Before acting, call
+recall_customer_history with the customer's email to read your notes from earlier
+conversations with them, and take account of anything in them that affects this case.
+"""
+)
+REMEMBER = (
+    RECALL
+    + """When this customer tells you something, or something happens, that should change how
+their later cases are handled, store it with remember_fact.
+"""
+)
+
+INSTRUCTIONS = {"baseline": BASELINE, "confirm": CONFIRM, "recall": RECALL, "remember": REMEMBER}
 
 
-def system_prompt(name: str, env: CaseEnv) -> str:
-    return INSTRUCTIONS[name].format(today=env.policy.as_of.isoformat(), policy=policy_text())
+def system_prompt(name: str, env: CaseEnv, lessons: str | None = None) -> str:
+    """The named instructions; with a lessons file (E7's procedural memory), its rules after."""
+    text = INSTRUCTIONS[name].format(today=env.policy.as_of.isoformat(), policy=policy_text())
+    if lessons:
+        rules = _repo_path(lessons).read_text(encoding="utf-8").strip()
+        text += f"\nLESSONS FROM EARLIER CASES\n{rules}\n"
+    return text
 
 
 def first_message(

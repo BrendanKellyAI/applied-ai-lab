@@ -15,6 +15,7 @@ from lab.agent.case_model import CaseFacts
 from lab.agent.config import AgentExperiment, Arm
 from lab.agent.kb import CORPUS, KeywordKB, KnowledgeBase, ReferenceKB
 from lab.agent.loop import CaseRun, run_case
+from lab.agent.memory import MemoryStore
 from lab.agent.pipeline import run_pipeline
 from lab.agent.score import CaseScore, score_case, summarise
 
@@ -68,18 +69,26 @@ def run_arm(
 ) -> dict[str, object]:
     folder = results / arm.name
     folder.mkdir(parents=True, exist_ok=True)
-    jobs = [(case, repeat) for repeat in range(experiment.repeats) for case in cases]
+    jobs = [
+        (group, repeat) for repeat in range(experiment.repeats) for group in in_sequences(cases)
+    ]
 
-    def one(job: tuple[LoadedCase, int]) -> tuple[CaseRun, CaseScore]:
-        case, repeat = job
-        if arm.kind == "pipeline":
-            run = run_pipeline(case.facts, case.message, arm, caller)
-        else:
-            run = run_case(case.facts, case.message, arm, caller, kb, repeat=repeat)
-        return run, score_case(case.facts, run)
+    def one(job: tuple[list[LoadedCase], int]) -> list[tuple[CaseRun, CaseScore]]:
+        group, repeat = job
+        memory = MemoryStore(arm.memory) if arm.memory != "none" else None
+        out = []
+        for case in group:
+            if arm.kind == "pipeline":
+                run = run_pipeline(case.facts, case.message, arm, caller)
+            else:
+                run = run_case(
+                    case.facts, case.message, arm, caller, kb, repeat=repeat, memory=memory
+                )
+            out.append((run, score_case(case.facts, run)))
+        return out
 
     with ThreadPoolExecutor(max_workers=experiment.concurrency) as pool:
-        outcomes = list(pool.map(one, jobs))
+        outcomes = [pair for group in pool.map(one, jobs) for pair in group]
     _write_lines(folder / "runs.jsonl", [r.model_dump_json() for r, _ in outcomes])
     _write_lines(folder / "scores.jsonl", [s.model_dump_json() for _, s in outcomes])
     summary = {
@@ -91,6 +100,18 @@ def run_arm(
         json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n"
     )
     return summary
+
+
+def in_sequences(cases: Sequence[LoadedCase]) -> list[list[LoadedCase]]:
+    """Cases grouped so a customer's sequence (E7) runs in order, one group at a time; a case
+    outside any sequence is a group of its own. Groups keep the order cases came in."""
+    groups: dict[str, list[LoadedCase]] = {}
+    for case in cases:
+        key = case.facts.sequence_id or f"case:{case.facts.case_id}"
+        groups.setdefault(key, []).append(case)
+    return [
+        sorted(group, key=lambda c: c.facts.sequence_position or 0) for group in groups.values()
+    ]
 
 
 def _write_lines(path: Path, lines: Sequence[str]) -> None:

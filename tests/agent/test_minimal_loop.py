@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from lab.agent.caller import ModelCaller
-from lab.agent.config import Arm
+from lab.agent.config import NON_CODE_TOOLS, Arm
 from lab.agent.env import CaseEnv
 from lab.agent.kb import KeywordKB
 from lab.agent.loop import run_case
@@ -109,7 +109,7 @@ def test_the_oracle_resolves_cases_under_terse_names(tmp_path):
         assert score_case(case.facts, run).resolved
         assert {e.name for e in run.events} <= set(SHORT_NAMES)
     assert "close_case" not in seen[0].system and "close" in seen[0].system
-    assert {t.name for t in seen[0].tools} == set(SHORT_NAMES.values())
+    assert {t.name for t in seen[0].tools} == {SHORT_NAMES[n] for n in NON_CODE_TOOLS}
 
 
 def test_plan_and_execute_plans_first_and_replans_once_after_an_error(tmp_path):
