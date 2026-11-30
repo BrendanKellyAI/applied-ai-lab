@@ -55,7 +55,7 @@
    },
    "billed": {
     "model_calls": 43,
-    "cached_input_share": 0.202,
+    "cached_input_share": 0.852,
     "search_rerank_calls": 4
    },
    "by_quality": {
@@ -192,7 +192,7 @@
    },
    "billed": {
     "model_calls": 48,
-    "cached_input_share": 0.0,
+    "cached_input_share": 0.889,
     "search_rerank_calls": 3
    },
    "by_quality": {
@@ -266,9 +266,9 @@
    },
    "image_tokens_per_case": 1358,
    "cost_to_reference": {
-    "per_case": 1.1014,
+    "per_case": 0.8254,
     "per_case_if_nothing_cached": 0.9411,
-    "per_resolved_case": 1.1014
+    "per_resolved_case": 0.8254
    }
   },
   "ask": {
@@ -325,7 +325,7 @@
    },
    "billed": {
     "model_calls": 60,
-    "cached_input_share": 0.0,
+    "cached_input_share": 0.922,
     "search_rerank_calls": 4
    },
    "by_quality": {
@@ -399,9 +399,9 @@
    },
    "image_tokens_per_case": 0,
    "cost_to_reference": {
-    "per_case": 1.234,
+    "per_case": 0.8982,
     "per_case_if_nothing_cached": 1.0543,
-    "per_resolved_case": 1.139
+    "per_resolved_case": 0.8292
    }
   },
   "confirm": {
@@ -458,7 +458,7 @@
    },
    "billed": {
     "model_calls": 46,
-    "cached_input_share": 0.0,
+    "cached_input_share": 0.853,
     "search_rerank_calls": 3
    },
    "by_quality": {
@@ -534,9 +534,9 @@
    },
    "image_tokens_per_case": 2640,
    "cost_to_reference": {
-    "per_case": 1.1775,
+    "per_case": 0.9045,
     "per_case_if_nothing_cached": 1.0061,
-    "per_resolved_case": 1.0869
+    "per_resolved_case": 0.835
    }
   }
  },
@@ -597,6 +597,24 @@
     "only_arm": 1,
     "p": 1.0,
     "p_holm": 1.0
+   }
+  },
+  "fields_read_right": {
+   "read-low": {
+    "fields": 24,
+    "reference_right": 22,
+    "arm_right": 24,
+    "only_reference": 0,
+    "only_arm": 2,
+    "p": 0.5
+   },
+   "confirm": {
+    "fields": 24,
+    "reference_right": 22,
+    "arm_right": 20,
+    "only_reference": 2,
+    "only_arm": 0,
+    "p": 0.5
    }
   }
  }

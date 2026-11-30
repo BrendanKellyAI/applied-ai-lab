@@ -1,0 +1,24 @@
+[
+ {
+  "id": "C1",
+  "title": "Reading a clear photo is as good as asking, without the extra question",
+  "held": false,
+  "detail": {
+   "read_resolved": 44,
+   "ask_resolved": 45,
+   "of": 50,
+   "fields_read_right": 86,
+   "of_fields": 100
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Told to, the agent asks instead of guessing",
+  "held": true,
+  "detail": {
+   "confirm_guesses": 0,
+   "read_guesses": 3,
+   "of_fields": 20
+  }
+ }
+]

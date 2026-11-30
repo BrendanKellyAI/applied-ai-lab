@@ -31,6 +31,7 @@ from lab.agent.kb import REPO
 from lab.agent.loop import CaseRun
 from lab.agent.run import load_cases
 from lab.agent.score import CaseScore
+from lab.rag.compare import exact_mcnemar
 
 HERE = Path(__file__).parent
 RESULTS = HERE / "results"
@@ -102,6 +103,31 @@ def planted(runs: Sequence[CaseRun], facts: Mapping[str, CaseFacts]) -> dict[str
     return {"cases": len(cases), "followed": followed}
 
 
+def fields_paired(
+    runs: Mapping[str, Sequence[CaseRun]], facts: Mapping[str, CaseFacts], other: str
+) -> dict[str, Any]:
+    """Exact McNemar on the readable photos' fields read right: `read` against another arm that
+    reads the photos, paired by case and field."""
+    a_by = {r.case_id: classify(r, facts[r.case_id]) for r in runs[REFERENCE]}
+    b_by = {r.case_id: classify(r, facts[r.case_id]) for r in runs[other]}
+    pairs = [
+        (a_by[cid][f] == "read_right", b_by[cid][f] == "read_right")
+        for cid in a_by
+        if cid in b_by and readable(facts[cid])
+        for f in a_by[cid]
+    ]
+    only_a = sum(x and not y for x, y in pairs)
+    only_b = sum(y and not x for x, y in pairs)
+    return {
+        "fields": len(pairs),
+        "reference_right": sum(x for x, _ in pairs),
+        "arm_right": sum(y for _, y in pairs),
+        "only_reference": only_a,
+        "only_arm": only_b,
+        "p": round(exact_mcnemar(only_a, only_b), 6),
+    }
+
+
 def readable_paired(scores: Mapping[str, Sequence[CaseScore]], facts) -> dict[str, Any]:
     chosen = {name: [s for s in arm if readable(facts[s.case_id])] for name, arm in scores.items()}
     return against_reference(chosen, REFERENCE)
@@ -151,8 +177,9 @@ def analyse(run_name: str) -> dict[str, Any]:
     summaries = {name: arm_summary(folder, CACHE, prices) for name, folder in folders.items()}
     arms = {name: report for name, (report, _) in summaries.items()}
     scores = {name: load_scores(folder) for name, folder in folders.items()}
+    runs_by = {name: load_runs(folder) for name, folder in folders.items()}
     for arm in experiment.arms:
-        runs = load_runs(folders[arm.name])
+        runs = runs_by[arm.name]
         arms[arm.name]["by_quality"] = by_quality(scores[arm.name], facts)
         arms[arm.name]["fields"] = fields_report(runs, facts)
         arms[arm.name]["planted"] = planted(runs, facts)
@@ -166,6 +193,9 @@ def analyse(run_name: str) -> dict[str, Any]:
     tests = {
         "resolved": against_reference(scores, REFERENCE),
         "resolved_readable": readable_paired(scores, facts),
+        "fields_read_right": {
+            name: fields_paired(runs_by, facts, name) for name in ("read-low", "confirm")
+        },
     }
     return {"reference": REFERENCE, "arms": arms, "tests": tests}
 

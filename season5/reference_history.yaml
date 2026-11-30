@@ -46,3 +46,21 @@
   reference_after: agent
   pass_mark: 'not a candidate: E5 scores questions over the S2 library, not warranty cases'
   joined: false
+- episode: s5-e6-multimodal-agents
+  candidate: read-low
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E6 runs only the 60 test cases with photos, not all 236'
+  joined: false
+- episode: s5-e6-multimodal-agents
+  candidate: ask
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E6 runs only the 60 test cases with photos, not all 236'
+  joined: false
+- episode: s5-e6-multimodal-agents
+  candidate: confirm
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E6 runs only the 60 test cases with photos, not all 236'
+  joined: false

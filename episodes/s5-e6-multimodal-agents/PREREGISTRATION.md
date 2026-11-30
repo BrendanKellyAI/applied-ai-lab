@@ -86,3 +86,16 @@ unreadable cases it guessed no field. Nothing is changed for this: the arms, the
 claims and their marks stand as committed. Two clarifications to the measures, made while
 checking the classifier: a value of "unknown" is not a use of the field, and a wrong purchase
 date that is the true one with day and month swapped is also reported as a swap.
+
+## Amendment 2, 30 November 2026 (after the runs)
+
+`read` did not run from the cache. `lab agent run` was started from the worktree, and its
+default `--cache-dir .cache` named the worktree's own (empty) cache, not the main checkout's,
+so every arm, `read` included, was called afresh, in the pilot and on test. `read` is
+therefore a second run of the reference agent on these cases, made the same day as the other
+arms, not a replay of E1's: it resolved 53 of the 60 where E1's run resolved 55, and read 86
+of 100 readable fields right where E1's read 85. The claims are computed on this run, as
+committed. The extra calls stayed inside the approved budget. The new cache entries were then
+copied into the main checkout's cache, so the runs replay from there. A field paired test
+(exact McNemar, `read` against `read-low` and against `confirm`, Holm adjusted across the two)
+is added to the measures reported without a pass mark.
