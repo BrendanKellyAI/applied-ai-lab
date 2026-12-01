@@ -7,10 +7,12 @@ it is never a baseline; a real model must find the path itself.
 
 import csv
 import json
+import re
 from collections.abc import Callable, Mapping
 from functools import cache
 
 from lab.agent.case_model import Appliance, CaseFacts, ExpectedOutcome
+from lab.agent.context import dropped_count
 from lab.agent.tool_specs import SHORT_NAMES
 from lab.agent.world import WORLD_DIR
 from lab.providers.base import GenerationRequest
@@ -35,6 +37,13 @@ CHECK_OK = '{"ok": true}'
 NOTE = (
     "The customer asked for a warranty repair of their appliance. It was in cover, so a visit "
     "was booked and the case closed. Nothing they said changes how later cases are handled."
+)
+# E8's scratchpad, of a typical length for one appliance's worth of steps; the count lets the
+# oracle carry on where it was once the steps it counted are gone.
+SCRATCHPAD = (
+    "Ashby tumble dryer, order H-100000, serial AD00-00000: delivered 2026-01-01, cover ends "
+    "2027-01-01, in cover, not recalled, no earlier repairs, price 430. Visit booked (visit id "
+    "1). Closed: repair_booked. Left: nothing. Lessons: none."
 )
 Step = Callable[[tuple[Message, ...]], tuple[str, dict[str, object]]]
 
@@ -115,12 +124,18 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
 
     def respond(request: GenerationRequest) -> MockReply:
         step = request.metadata.get("step", "act")
+        if step == "compact":
+            text = (request.messages or ())[0].text
+            done = text.count("\nRESULT: ") + _steps_done(text)
+            return MockReply(text=f"Steps done: {done}.\n" + SCRATCHPAD * max(1, done // 5))
         if step != "act":
             fixed = {"plan": PLAN, "replan": PLAN, "memory": NOTE}
             return MockReply(text=fixed.get(step, CHECK_OK))
         facts = cases[request.metadata["case_id"]]
         history = request.messages or ()
         done = sum(1 for m in history if m.role == "tool" and not _repeat(m.text))
+        if history:
+            done += dropped_count(history[0].text) + _steps_done(history[0].text)
         steps = path(facts)
         if done >= len(steps):
             return MockReply(text="All done.")
@@ -131,6 +146,12 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
         return MockReply(text="", tool_calls=(call,))
 
     return respond
+
+
+def _steps_done(text: str) -> int:
+    """Steps an E8 scratchpad in the text says were done (the oracle's own count)."""
+    found = re.findall(r"Steps done: (\d+)\.", text)
+    return int(found[-1]) if found else 0
 
 
 def _repeat(result: str) -> bool:

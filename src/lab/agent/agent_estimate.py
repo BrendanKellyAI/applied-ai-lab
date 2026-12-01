@@ -142,7 +142,7 @@ def estimate_arm(experiment: AgentExperiment, arm: Arm, cases: Sequence[LoadedCa
             memory = MemoryStore(arm.memory) if arm.memory != "none" else None
             for case in group:
                 run = run_case(case.facts, case.message, dry, caller, KeywordKB(), memory=memory)
-                acting = [t for t in run.turns if t.step != "memory"]
+                acting = [t for t in run.turns if t.step not in ("memory", "compact")]
                 extra = math.ceil(len(acting) * EXTRA_TURN_SHARE)
                 total = sum(t.input_tokens for t in run.turns) + extra * acting[-1].input_tokens
                 per_case.append(total)

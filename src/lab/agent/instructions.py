@@ -53,9 +53,18 @@ their later cases are handled, store it with remember_fact.
 INSTRUCTIONS = {"baseline": BASELINE, "confirm": CONFIRM, "recall": RECALL, "remember": REMEMBER}
 
 
-def system_prompt(name: str, env: CaseEnv, lessons: str | None = None) -> str:
-    """The named instructions; with a lessons file (E7's procedural memory), its rules after."""
-    text = INSTRUCTIONS[name].format(today=env.policy.as_of.isoformat(), policy=policy_text())
+def system_prompt(
+    name: str,
+    env: CaseEnv,
+    lessons: str | None = None,
+    reference: Literal["prompt", "on_demand"] = "prompt",
+) -> str:
+    """The named instructions; with a lessons file (E7's procedural memory), its rules after.
+    With E8's on-demand reference, the policy is its rules and an index of the other sections."""
+    from lab.agent.context import on_demand_policy
+
+    policy = on_demand_policy() if reference == "on_demand" else policy_text()
+    text = INSTRUCTIONS[name].format(today=env.policy.as_of.isoformat(), policy=policy)
     if lessons:
         rules = _repo_path(lessons).read_text(encoding="utf-8").strip()
         text += f"\nLESSONS FROM EARLIER CASES\n{rules}\n"

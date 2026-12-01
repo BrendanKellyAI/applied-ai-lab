@@ -75,6 +75,12 @@ class Arm(_Frozen):
     # and a lessons file (procedural memory) appended to the instructions, by repo path.
     memory: Literal["none", "transcripts", "episodic", "semantic"] = "none"
     lessons: str | None = None
+    # E8: what the agent keeps of its own history within a long case (lab.agent.context), the
+    # budget in rough tokens for the history after the customer's message, and whether the
+    # policy is in the instructions or read section by section with read_reference.
+    context: Literal["full", "truncate", "compact"] = "full"
+    history_budget: int = Field(default=6000, gt=0)
+    reference: Literal["prompt", "on_demand"] = "prompt"
 
 
 class AgentExperiment(_Frozen):

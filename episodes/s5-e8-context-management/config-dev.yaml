@@ -1,0 +1,29 @@
+# S5 E8: context management for long tasks. See PREREGISTRATION.md. Each long case is one
+# customer writing about four to six appliances (src/lab/agent/context.py).
+experiment: s5-e8-context-management
+description: Pilot on the 10 long dev cases
+cases: [long-dev]
+concurrency: 8
+requests_per_minute: 120
+arms:
+  # The reference agent (season5/reference.yaml) with the long-case caps: every turn sent again.
+  - name: full
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+  # Past the budget, the oldest steps are dropped; the agent is told how many.
+  - name: truncate
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    context: truncate
+    history_budget: 1500
+  # Past the same budget, one call rewrites the history into a scratchpad (facts, ids, what is
+  # left, lessons); the history becomes the customer's message and the scratchpad.
+  - name: compact
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    context: compact
+    history_budget: 1500
+  # As compact, with only the policy's rules in the instructions; the other sections are read
+  # with read_reference when needed.
+  - name: compact-ref
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    context: compact
+    history_budget: 1500
+    reference: on_demand

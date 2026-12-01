@@ -195,7 +195,18 @@ MEMORY_TOOL_DEFS: tuple[ToolDef, ...] = (
         ),
     ),
 )
-BY_NAME = {tool.name: tool for tool in (*TOOLS, *MEMORY_TOOL_DEFS)}
+# E8's on-demand policy reference, offered only to the arm that has the rules alone in its
+# instructions (`lab.agent.context`).
+REFERENCE_TOOL_DEFS: tuple[ToolDef, ...] = (
+    ToolDef(
+        "read_reference",
+        "Read the policy.",
+        "Read one section of Halvard Home's warranty policy, by its name from the list in your "
+        "instructions. Returns the section's text: the numbers and details the rules use.",
+        (Field("section", "string", "The section's name, such as cover or goodwill."),),
+    ),
+)
+BY_NAME = {tool.name: tool for tool in (*TOOLS, *MEMORY_TOOL_DEFS, *REFERENCE_TOOL_DEFS)}
 SHORT_NAMES = {
     "lookup_order": "orders",
     "check_warranty": "warranty",
@@ -208,6 +219,7 @@ SHORT_NAMES = {
     "close_case": "close",
     "recall_customer_history": "recall",
     "remember_fact": "remember",
+    "read_reference": "reference",
 }
 _NAME_PATTERN = re.compile(r"\b(" + "|".join(SHORT_NAMES) + r")\b")
 

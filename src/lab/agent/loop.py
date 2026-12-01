@@ -16,6 +16,14 @@ from pydantic import BaseModel, ConfigDict
 from lab.agent.caller import ModelCaller
 from lab.agent.case_model import CaseFacts
 from lab.agent.config import Arm, Caps, caps_for
+from lab.agent.context import (
+    READ_REFERENCE,
+    compact_request,
+    compacted,
+    needs_compacting,
+    read_reference,
+    truncated,
+)
 from lab.agent.env import CaseEnv
 from lab.agent.instructions import first_message, system_prompt
 from lab.agent.kb import KnowledgeBase
@@ -68,8 +76,8 @@ class Turn(_Frozen):
     output_tokens: int
     finish_reason: str
     # "act" for the agent's own turns; E4's extra calls are "plan", "replan" or "check".
-    # E7's note on a finished case is "memory".
-    step: Literal["act", "plan", "replan", "check", "memory"] = "act"
+    # E7's note on a finished case is "memory"; E8's scratchpad call is "compact".
+    step: Literal["act", "plan", "replan", "check", "memory", "compact"] = "act"
 
 
 class ToolEvent(_Frozen):
@@ -165,7 +173,7 @@ def run_case(
     case = _Case(env, kb, HarnessRules(**arm.harness.model_dump()), arm, caller, [first])
     case.memory = memory
     tools = tool_specs(offered_tools(arm), style=arm.descriptions, strict=arm.strict_schemas)
-    system = system_prompt(arm.instructions, env, arm.lessons)
+    system = system_prompt(arm.instructions, env, arm.lessons, arm.reference)
     system = rename_in_text(system, arm.descriptions)
     base = GenerationRequest(
         provider=arm.model.provider,
@@ -201,9 +209,11 @@ def run_case(
 
 
 def offered_tools(arm: Arm) -> tuple[str, ...]:
-    """The arm's tools, plus E7's memory tools for the arms that have that memory."""
+    """The arm's tools, plus E7's memory tools for the arms that have that memory, and E8's
+    policy reference for the arm that reads the policy on demand."""
     extra = {"episodic": (RECALL,), "semantic": (RECALL, REMEMBER)}.get(arm.memory, ())
-    return (*arm.tools, *extra)
+    reference = (READ_REFERENCE,) if arm.reference == "on_demand" else ()
+    return (*arm.tools, *extra, *reference)
 
 
 def _remember_case(case: _Case, base: GenerationRequest, message: str, run: CaseRun) -> CaseRun:
@@ -238,11 +248,19 @@ def _drive(
         system = f"{system}\nYOUR PLAN\n{plan.text.strip()}\n"
     replanned = False
     stop: StopReason = "cap_turns"
+    original = case.history[0]
     for index in range(caps.max_turns):
         env.state.turn = index
         metadata = {"case_id": case_id, "arm": arm.name, "turn": str(index)}
+        if arm.context == "compact" and needs_compacting(case.history, arm.history_budget):
+            ask = compact_request(base, case.history, today, index)
+            pad = case.call(ask, index, "compact")
+            case.history[:] = compacted(original, pad.text)
+        shown = case.history
+        if arm.context == "truncate":
+            shown = truncated(case.history, arm.history_budget)
         request = base.model_copy(
-            update={"system": system, "messages": tuple(case.history), "metadata": metadata}
+            update={"system": system, "messages": tuple(shown), "metadata": metadata}
         )
         result = case.call(request, index)
         if not result.tool_calls:
@@ -305,6 +323,8 @@ def _run_calls(case: _Case, request: GenerationRequest, index: int, calls, today
                 result = error(f"there is no tool called {call.name}")
             elif name in MEMORY_TOOLS:
                 result = run_memory_tool(case.memory, env.case_id, name, args)
+            elif name == READ_REFERENCE:
+                result = read_reference(args)
             elif objected := _check(case, request, index, call, name, today):
                 result, outcome = objected, "objected"
             else:
