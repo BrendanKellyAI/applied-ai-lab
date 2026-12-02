@@ -2,12 +2,12 @@
  {
   "id": "C1",
   "title": "Compaction cuts the cost without losing work",
-  "held": false,
+  "held": true,
   "detail": {
-   "compact_input_per_case": 37432.3,
+   "compact_input_per_case": 24196.2,
    "full_input_per_case": 31065.1,
-   "share": 1.205,
-   "compact_right": 17,
+   "share": 0.7789,
+   "compact_right": 34,
    "full_right": 38,
    "of": 44
   }
@@ -20,12 +20,12 @@
    "appliances": 44,
    "a": "truncate",
    "b": "compact",
-   "a_right": 29,
-   "b_right": 17,
-   "only_a": 13,
+   "a_right": 35,
+   "b_right": 34,
+   "only_a": 2,
    "only_b": 1,
-   "p": 0.001831,
-   "p_holm": 0.003662
+   "p": 1.0,
+   "p_holm": 1.0
   }
  },
  {
@@ -33,11 +33,11 @@
   "title": "Loading the policy on demand cuts the cost further",
   "held": false,
   "detail": {
-   "compact-ref_input_per_case": 28159.7,
-   "compact_input_per_case": 37432.3,
-   "share": 0.7523,
-   "compact-ref_right": 0,
-   "compact_right": 17,
+   "compact-ref_input_per_case": 38812.2,
+   "compact_input_per_case": 24196.2,
+   "share": 1.6041,
+   "compact-ref_right": 13,
+   "compact_right": 34,
    "of": 44
   }
  }

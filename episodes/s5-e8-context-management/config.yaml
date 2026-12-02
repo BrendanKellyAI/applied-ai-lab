@@ -13,17 +13,17 @@ arms:
   - name: truncate
     model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
     context: truncate
-    history_budget: 1500
+    history_budget: 1800
   # Past the same budget, one call rewrites the history into a scratchpad (facts, ids, what is
   # left, lessons); the history becomes the customer's message and the scratchpad.
   - name: compact
     model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
     context: compact
-    history_budget: 1500
+    history_budget: 1800
   # As compact, with only the policy's rules in the instructions; the other sections are read
   # with read_reference when needed.
   - name: compact-ref
     model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
     context: compact
-    history_budget: 1500
+    history_budget: 1800
     reference: on_demand

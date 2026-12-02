@@ -38,7 +38,7 @@ MAIN_CHECKOUT = REPO.parents[2] if REPO.parent.name == "worktrees" else REPO
 CACHE = MAIN_CHECKOUT / ".cache"
 ARMS = ("full", "truncate", "compact", "compact-ref")
 REFERENCE = "full"
-HISTORY_BUDGET = 1500
+HISTORY_BUDGET = 1800
 C1_TOKEN_SHARE = 0.8
 C3_TOKEN_SHARE = 0.85
 MARGIN = 7

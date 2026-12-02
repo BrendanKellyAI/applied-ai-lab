@@ -177,5 +177,5 @@ def test_configs_load_with_four_arms_and_one_budget() -> None:
         experiment = load_experiment(EPISODE / name)
         arms = {a.name: a for a in experiment.arms}
         assert list(arms) == ["full", "truncate", "compact", "compact-ref"]
-        assert {a.history_budget for a in experiment.arms if a.context != "full"} == {1500}
+        assert {a.history_budget for a in experiment.arms if a.context != "full"} == {1800}
         assert arms["compact-ref"].reference == "on_demand"

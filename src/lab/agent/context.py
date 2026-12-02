@@ -25,7 +25,12 @@ from lab.providers.messages import Message, user
 READ_REFERENCE = "read_reference"
 CHARS_PER_TOKEN = 4
 COMPACT_OUTPUT_TOKENS = 900
-SCRATCHPAD_HEADING = "YOUR SCRATCHPAD (your notes on this case so far; earlier steps were removed)"
+# Amendment 1 (2 December 2026): the pilot's agent repeated every lookup after a compaction, so
+# the heading now says the steps in the scratchpad are done.
+SCRATCHPAD_HEADING = (
+    "YOUR SCRATCHPAD (your notes on this case so far; earlier steps were removed. The lookups, "
+    "checks and actions in it are done: do not repeat them; carry on with what is left to do.)"
+)
 DROPPED_NOTE = "[{n} earlier tool calls and their results were removed to save space.]"
 _DROPPED = re.compile(r"\[(\d+) earlier tool calls and their results were removed")
 # The sections shown in full in the on-demand instructions; the rest are read with the tool.

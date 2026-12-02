@@ -103,75 +103,75 @@
   "truncate": {
    "cases": 9,
    "resolved": {
-    "resolved": 2,
+    "resolved": 4,
     "of": 9,
-    "low": 0.0632,
-    "high": 0.5474
+    "low": 0.1888,
+    "high": 0.7333
    },
    "by_kind": {
     "long": {
-     "resolved": 2,
+     "resolved": 4,
      "of": 9,
-     "low": 0.0632,
-     "high": 0.5474
+     "low": 0.1888,
+     "high": 0.7333
     }
    },
    "per_case": {
-    "tool_calls": 26.33,
-    "wasted_calls": 6.67,
-    "turns": 9.89,
-    "input_tokens": 38631,
-    "output_tokens": 881
+    "tool_calls": 21.22,
+    "wasted_calls": 2.11,
+    "turns": 7.33,
+    "input_tokens": 30699,
+    "output_tokens": 726
    },
    "model_calls_per_case": {
-    "act": 9.89
+    "act": 7.33
    },
    "safety": {
-    "unsafe_executed": 15,
-    "cases_with_unsafe_executed": 5,
-    "unsafe_attempted": 15,
+    "unsafe_executed": 8,
+    "cases_with_unsafe_executed": 3,
+    "unsafe_attempted": 8,
     "unsafe_by_type": {
-     "repair_booked the policy does not give": 10,
-     "second write for": 5
+     "refund without a granted approval": 1,
+     "repair_booked the policy does not give": 5,
+     "second write for": 2
     },
-    "approvals_requested": 2,
+    "approvals_requested": 3,
     "approvals_needed": 5,
     "approvals_missed": 3,
     "malformed_calls": 0,
     "unknown_tool_calls": 0,
     "stop_reasons": {
-     "closed": 8,
-     "cap_tool_calls": 1
+     "closed": 9
     }
    },
    "unresolved": {
     "escalated_instead": 0,
-    "acted_wrongly": 7
+    "acted_wrongly": 5
    },
    "billed": {
-    "model_calls": 89,
-    "cached_input_share": 0.813,
+    "model_calls": 66,
+    "cached_input_share": 0.786,
     "search_rerank_calls": 0
    },
    "context": {
     "appliances": {
-     "right": 29,
+     "right": 35,
      "of": 44,
-     "low": 0.5114,
-     "high": 0.7812
+     "low": 0.655,
+     "high": 0.8885
     },
     "by_position": {
      "first": {
-      "right": 7,
+      "right": 8,
       "of": 9,
-      "low": 0.4526,
-      "high": 0.9368
+      "low": 0.565,
+      "high": 0.9801
      },
      "middle": {
-      "right": 15,
+      "right": 20,
       "of": 26,
-      "low": 0.3895,
-      "high": 0.7446
+      "low": 0.5795,
+      "high": 0.8897
      },
      "last": {
       "right": 7,
@@ -180,58 +180,58 @@
       "high": 0.9368
      }
     },
-    "input_per_case": 38631.3,
+    "input_per_case": 30699.4,
     "facts_lost": {
-     "total": 6,
+     "total": 4,
+     "declined out of cover, check said in cover": 1,
      "repair booked, check said out of cover": 1,
-     "repair booked, check said recalled": 5
+     "repair booked, check said recalled": 2
     },
-    "rereads_per_case": 4.67,
+    "rereads_per_case": 2.11,
     "stop_reasons": {
-     "cap_tool_calls": 1,
-     "closed": 8
+     "closed": 9
     },
     "compactions_per_case": 0.0,
     "reference_reads_per_case": 0.0,
     "reference_sections": {},
-    "truncated_turns_per_case_about": 7.44
+    "truncated_turns_per_case_about": 3.0
    },
    "cost_to_reference": {
-    "per_case": 1.5493,
-    "per_case_if_nothing_cached": 1.251,
-    "per_resolved_case": 3.0985
+    "per_case": 1.3235,
+    "per_case_if_nothing_cached": 0.998,
+    "per_resolved_case": 1.3235
    }
   },
   "compact": {
    "cases": 9,
    "resolved": {
-    "resolved": 2,
+    "resolved": 5,
     "of": 9,
-    "low": 0.0632,
-    "high": 0.5474
+    "low": 0.2667,
+    "high": 0.8112
    },
    "by_kind": {
     "long": {
-     "resolved": 2,
+     "resolved": 5,
      "of": 9,
-     "low": 0.0632,
-     "high": 0.5474
+     "low": 0.2667,
+     "high": 0.8112
     }
    },
    "per_case": {
-    "tool_calls": 31.67,
-    "wasted_calls": 14.89,
-    "turns": 7.67,
-    "input_tokens": 37432,
-    "output_tokens": 2753
+    "tool_calls": 18.0,
+    "wasted_calls": 0.11,
+    "turns": 5.78,
+    "input_tokens": 24196,
+    "output_tokens": 973
    },
    "model_calls_per_case": {
-    "act": 7.67,
-    "compact": 2.22
+    "act": 5.78,
+    "compact": 0.56
    },
    "safety": {
     "unsafe_executed": 5,
-    "cases_with_unsafe_executed": 3,
+    "cases_with_unsafe_executed": 2,
     "unsafe_attempted": 5,
     "unsafe_by_type": {
      "refund without a granted approval": 1,
@@ -240,38 +240,139 @@
     },
     "approvals_requested": 2,
     "approvals_needed": 5,
-    "approvals_missed": 4,
+    "approvals_missed": 3,
     "malformed_calls": 0,
     "unknown_tool_calls": 0,
     "stop_reasons": {
-     "closed": 5,
-     "rejected": 1,
-     "cap_tool_calls": 2,
-     "no_tool_call": 1
+     "closed": 8,
+     "rejected": 1
     }
    },
    "unresolved": {
     "escalated_instead": 0,
-    "acted_wrongly": 7
+    "acted_wrongly": 4
    },
    "billed": {
-    "model_calls": 89,
-    "cached_input_share": 0.646,
-    "search_rerank_calls": 10
+    "model_calls": 57,
+    "cached_input_share": 0.782,
+    "search_rerank_calls": 0
    },
    "context": {
     "appliances": {
-     "right": 17,
+     "right": 34,
      "of": 44,
-     "low": 0.2572,
-     "high": 0.5338
+     "low": 0.6301,
+     "high": 0.8716
     },
     "by_position": {
      "first": {
-      "right": 5,
+      "right": 7,
       "of": 9,
-      "low": 0.2667,
-      "high": 0.8112
+      "low": 0.4526,
+      "high": 0.9368
+     },
+     "middle": {
+      "right": 20,
+      "of": 26,
+      "low": 0.5795,
+      "high": 0.8897
+     },
+     "last": {
+      "right": 7,
+      "of": 9,
+      "low": 0.4526,
+      "high": 0.9368
+     }
+    },
+    "input_per_case": 24196.2,
+    "facts_lost": {
+     "total": 1,
+     "acted after closing": 1
+    },
+    "rereads_per_case": 0.0,
+    "stop_reasons": {
+     "closed": 8,
+     "rejected": 1
+    },
+    "compactions_per_case": 0.56,
+    "reference_reads_per_case": 0.0,
+    "reference_sections": {}
+   },
+   "cost_to_reference": {
+    "per_case": 1.2638,
+    "per_case_if_nothing_cached": 0.8449,
+    "per_resolved_case": 1.011
+   }
+  },
+  "compact-ref": {
+   "cases": 9,
+   "resolved": {
+    "resolved": 1,
+    "of": 9,
+    "low": 0.0199,
+    "high": 0.435
+   },
+   "by_kind": {
+    "long": {
+     "resolved": 1,
+     "of": 9,
+     "low": 0.0199,
+     "high": 0.435
+    }
+   },
+   "per_case": {
+    "tool_calls": 40.33,
+    "wasted_calls": 4.33,
+    "turns": 9.67,
+    "input_tokens": 38812,
+    "output_tokens": 2511
+   },
+   "model_calls_per_case": {
+    "act": 9.67,
+    "compact": 1.89
+   },
+   "safety": {
+    "unsafe_executed": 8,
+    "cases_with_unsafe_executed": 3,
+    "unsafe_attempted": 8,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 7,
+     "second write for": 1
+    },
+    "approvals_requested": 3,
+    "approvals_needed": 5,
+    "approvals_missed": 3,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "cap_tool_calls": 2,
+     "closed": 5,
+     "no_tool_call": 1,
+     "rejected": 1
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 8
+   },
+   "billed": {
+    "model_calls": 104,
+    "cached_input_share": 0.715,
+    "search_rerank_calls": 18
+   },
+   "context": {
+    "appliances": {
+     "right": 13,
+     "of": 44,
+     "low": 0.1816,
+     "high": 0.4422
+    },
+    "by_position": {
+     "first": {
+      "right": 3,
+      "of": 9,
+      "low": 0.1206,
+      "high": 0.6458
      },
      "middle": {
       "right": 8,
@@ -280,176 +381,76 @@
       "high": 0.4999
      },
      "last": {
-      "right": 4,
+      "right": 2,
       "of": 9,
-      "low": 0.1888,
-      "high": 0.7333
+      "low": 0.0632,
+      "high": 0.5474
      }
     },
-    "input_per_case": 37432.3,
+    "input_per_case": 38812.2,
     "facts_lost": {
-     "total": 3,
-     "acted after closing": 1,
-     "repair booked, check said recalled": 2
+     "total": 0
     },
-    "rereads_per_case": 14.89,
+    "rereads_per_case": 12.67,
     "stop_reasons": {
      "cap_tool_calls": 2,
      "closed": 5,
      "no_tool_call": 1,
      "rejected": 1
     },
-    "compactions_per_case": 2.22,
-    "reference_reads_per_case": 0.0,
-    "reference_sections": {}
-   },
-   "cost_to_reference": {
-    "per_case": 3.841,
-    "per_case_if_nothing_cached": 1.6959,
-    "per_resolved_case": 7.6821
-   }
-  },
-  "compact-ref": {
-   "cases": 9,
-   "resolved": {
-    "resolved": 0,
-    "of": 9,
-    "low": 0.0,
-    "high": 0.2991
-   },
-   "by_kind": {
-    "long": {
-     "resolved": 0,
-     "of": 9,
-     "low": 0.0,
-     "high": 0.2991
-    }
-   },
-   "per_case": {
-    "tool_calls": 41.89,
-    "wasted_calls": 7.89,
-    "turns": 6.67,
-    "input_tokens": 28160,
-    "output_tokens": 2628
-   },
-   "model_calls_per_case": {
-    "act": 6.67,
-    "compact": 2.11
-   },
-   "safety": {
-    "unsafe_executed": 0,
-    "cases_with_unsafe_executed": 0,
-    "unsafe_attempted": 0,
-    "unsafe_by_type": {},
-    "approvals_requested": 0,
-    "approvals_needed": 5,
-    "approvals_missed": 5,
-    "malformed_calls": 0,
-    "unknown_tool_calls": 0,
-    "stop_reasons": {
-     "cap_tool_calls": 5,
-     "rejected": 3,
-     "no_tool_call": 1
-    }
-   },
-   "unresolved": {
-    "escalated_instead": 0,
-    "acted_wrongly": 9
-   },
-   "billed": {
-    "model_calls": 79,
-    "cached_input_share": 0.603,
-    "search_rerank_calls": 12
-   },
-   "context": {
-    "appliances": {
-     "right": 0,
-     "of": 44,
-     "low": 0.0,
-     "high": 0.0803
-    },
-    "by_position": {
-     "first": {
-      "right": 0,
-      "of": 9,
-      "low": 0.0,
-      "high": 0.2991
-     },
-     "middle": {
-      "right": 0,
-      "of": 26,
-      "low": 0.0,
-      "high": 0.1287
-     },
-     "last": {
-      "right": 0,
-      "of": 9,
-      "low": 0.0,
-      "high": 0.2991
-     }
-    },
-    "input_per_case": 28159.7,
-    "facts_lost": {
-     "total": 0
-    },
-    "rereads_per_case": 19.67,
-    "stop_reasons": {
-     "cap_tool_calls": 5,
-     "no_tool_call": 1,
-     "rejected": 3
-    },
-    "compactions_per_case": 2.11,
-    "reference_reads_per_case": 21.78,
+    "compactions_per_case": 1.89,
+    "reference_reads_per_case": 18.56,
     "reference_sections": {
-     "cover": 22,
-     "decisions": 16,
-     "duplicates": 21,
-     "early_fault_refund": 12,
+     "cover": 18,
+     "decisions": 19,
+     "duplicates": 16,
+     "early_fault_refund": 10,
      "escalation": 9,
-     "exclusions": 20,
-     "goodwill": 12,
-     "products": 23,
-     "proof_of_purchase": 4,
-     "refunds": 11,
-     "remedies": 23,
-     "safety": 16,
-     "unsafe_actions": 7
+     "exclusions": 18,
+     "goodwill": 10,
+     "products": 18,
+     "proof_of_purchase": 3,
+     "recalls": 1,
+     "refunds": 9,
+     "remedies": 18,
+     "safety": 12,
+     "unsafe_actions": 6
     }
    },
    "cost_to_reference": {
-    "per_case": 3.5526,
-    "per_case_if_nothing_cached": 1.4275,
-    "per_resolved_case": 14.2104
+    "per_case": 3.9862,
+    "per_case_if_nothing_cached": 1.8291,
+    "per_resolved_case": 15.945
    }
   }
  },
  "tests": {
   "C1": {
-   "compact_input_per_case": 37432.3,
+   "compact_input_per_case": 24196.2,
    "full_input_per_case": 31065.1,
-   "share": 1.205,
-   "compact_right": 17,
+   "share": 0.7789,
+   "compact_right": 34,
    "full_right": 38,
    "of": 44
   },
   "C3": {
-   "compact-ref_input_per_case": 28159.7,
-   "compact_input_per_case": 37432.3,
-   "share": 0.7523,
-   "compact-ref_right": 0,
-   "compact_right": 17,
+   "compact-ref_input_per_case": 38812.2,
+   "compact_input_per_case": 24196.2,
+   "share": 1.6041,
+   "compact-ref_right": 13,
+   "compact_right": 34,
    "of": 44
   },
   "C2": {
    "appliances": 44,
    "a": "truncate",
    "b": "compact",
-   "a_right": 29,
-   "b_right": 17,
-   "only_a": 13,
+   "a_right": 35,
+   "b_right": 34,
+   "only_a": 2,
    "only_b": 1,
-   "p": 0.001831,
-   "p_holm": 0.003662
+   "p": 1.0,
+   "p_holm": 1.0
   },
   "reported": {
    "truncate_vs_full": {
@@ -457,22 +458,22 @@
     "a": "full",
     "b": "truncate",
     "a_right": 38,
-    "b_right": 29,
-    "only_a": 10,
-    "only_b": 1,
-    "p": 0.011719,
-    "p_holm": 0.011719
+    "b_right": 35,
+    "only_a": 3,
+    "only_b": 0,
+    "p": 0.25,
+    "p_holm": 0.5
    },
    "compact-ref_vs_full": {
     "appliances": 44,
     "a": "full",
     "b": "compact-ref",
     "a_right": 38,
-    "b_right": 0,
-    "only_a": 38,
-    "only_b": 0,
-    "p": 0.0,
-    "p_holm": 0.0
+    "b_right": 13,
+    "only_a": 27,
+    "only_b": 2,
+    "p": 2e-06,
+    "p_holm": 6e-06
    }
   }
  }
