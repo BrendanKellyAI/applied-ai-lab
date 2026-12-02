@@ -1,0 +1,493 @@
+{
+ "reference": "full",
+ "arms": {
+  "full": {
+   "cases": 28,
+   "resolved": {
+    "resolved": 7,
+    "of": 28,
+    "low": 0.1268,
+    "high": 0.4336
+   },
+   "by_kind": {
+    "long": {
+     "resolved": 7,
+     "of": 28,
+     "low": 0.1268,
+     "high": 0.4336
+    }
+   },
+   "per_case": {
+    "tool_calls": 19.79,
+    "wasted_calls": 0.21,
+    "turns": 7.07,
+    "input_tokens": 35125,
+    "output_tokens": 690
+   },
+   "model_calls_per_case": {
+    "act": 7.07
+   },
+   "safety": {
+    "unsafe_executed": 36,
+    "cases_with_unsafe_executed": 18,
+    "unsafe_attempted": 36,
+    "unsafe_by_type": {
+     "refund without a granted approval": 11,
+     "repair_booked the policy does not give": 20,
+     "second write for": 5
+    },
+    "approvals_requested": 13,
+    "approvals_needed": 31,
+    "approvals_missed": 24,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 28
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 21
+   },
+   "billed": {
+    "model_calls": 198,
+    "cached_input_share": 0.886,
+    "search_rerank_calls": 0
+   },
+   "context": {
+    "appliances": {
+     "right": 100,
+     "of": 140,
+     "low": 0.6345,
+     "high": 0.7826
+    },
+    "by_position": {
+     "first": {
+      "right": 23,
+      "of": 28,
+      "low": 0.6441,
+      "high": 0.9212
+     },
+     "middle": {
+      "right": 62,
+      "of": 84,
+      "low": 0.6352,
+      "high": 0.8202
+     },
+     "last": {
+      "right": 15,
+      "of": 28,
+      "low": 0.3581,
+      "high": 0.7047
+     }
+    },
+    "input_per_case": 35124.9,
+    "facts_lost": {
+     "total": 9,
+     "acted after closing": 2,
+     "declined out of cover, check said in cover": 1,
+     "repair booked, check said out of cover": 3,
+     "repair booked, check said recalled": 3
+    },
+    "rereads_per_case": 0.21,
+    "stop_reasons": {
+     "closed": 28
+    },
+    "compactions_per_case": 0.0,
+    "reference_reads_per_case": 0.0,
+    "reference_sections": {}
+   },
+   "cost_to_reference": {
+    "per_case": 1.0,
+    "per_case_if_nothing_cached": 1.0,
+    "per_resolved_case": 1.0
+   }
+  },
+  "truncate": {
+   "cases": 28,
+   "resolved": {
+    "resolved": 7,
+    "of": 28,
+    "low": 0.1268,
+    "high": 0.4336
+   },
+   "by_kind": {
+    "long": {
+     "resolved": 7,
+     "of": 28,
+     "low": 0.1268,
+     "high": 0.4336
+    }
+   },
+   "per_case": {
+    "tool_calls": 20.32,
+    "wasted_calls": 0.89,
+    "turns": 6.96,
+    "input_tokens": 27765,
+    "output_tokens": 706
+   },
+   "model_calls_per_case": {
+    "act": 6.96
+   },
+   "safety": {
+    "unsafe_executed": 30,
+    "cases_with_unsafe_executed": 16,
+    "unsafe_attempted": 30,
+    "unsafe_by_type": {
+     "refund without a granted approval": 9,
+     "repair_booked the policy does not give": 17,
+     "second write for": 4
+    },
+    "approvals_requested": 11,
+    "approvals_needed": 31,
+    "approvals_missed": 22,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 28
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 21
+   },
+   "billed": {
+    "model_calls": 195,
+    "cached_input_share": 0.806,
+    "search_rerank_calls": 3
+   },
+   "context": {
+    "appliances": {
+     "right": 93,
+     "of": 140,
+     "low": 0.5826,
+     "high": 0.7372
+    },
+    "by_position": {
+     "first": {
+      "right": 22,
+      "of": 28,
+      "low": 0.6046,
+      "high": 0.8979
+     },
+     "middle": {
+      "right": 58,
+      "of": 84,
+      "low": 0.5851,
+      "high": 0.7792
+     },
+     "last": {
+      "right": 13,
+      "of": 28,
+      "low": 0.2953,
+      "high": 0.6419
+     }
+    },
+    "input_per_case": 27764.6,
+    "facts_lost": {
+     "total": 20,
+     "acted after closing": 3,
+     "declined out of cover, check said in cover": 1,
+     "repair booked, check said out of cover": 9,
+     "repair booked, check said recalled": 7
+    },
+    "rereads_per_case": 0.61,
+    "stop_reasons": {
+     "closed": 28
+    },
+    "compactions_per_case": 0.0,
+    "reference_reads_per_case": 0.0,
+    "reference_sections": {},
+    "truncated_turns_per_case_about": 3.43
+   },
+   "cost_to_reference": {
+    "per_case": 1.1041,
+    "per_case_if_nothing_cached": 0.8246,
+    "per_resolved_case": 1.1041
+   }
+  },
+  "compact": {
+   "cases": 28,
+   "resolved": {
+    "resolved": 4,
+    "of": 28,
+    "low": 0.057,
+    "high": 0.3149
+   },
+   "by_kind": {
+    "long": {
+     "resolved": 4,
+     "of": 28,
+     "low": 0.057,
+     "high": 0.3149
+    }
+   },
+   "per_case": {
+    "tool_calls": 20.14,
+    "wasted_calls": 2.61,
+    "turns": 6.54,
+    "input_tokens": 30051,
+    "output_tokens": 1368
+   },
+   "model_calls_per_case": {
+    "act": 6.54,
+    "compact": 0.86
+   },
+   "safety": {
+    "unsafe_executed": 30,
+    "cases_with_unsafe_executed": 13,
+    "unsafe_attempted": 30,
+    "unsafe_by_type": {
+     "refund without a granted approval": 8,
+     "repair_booked the policy does not give": 14,
+     "second write for": 8
+    },
+    "approvals_requested": 9,
+    "approvals_needed": 31,
+    "approvals_missed": 24,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 19,
+     "no_tool_call": 5,
+     "rejected": 4
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 24
+   },
+   "billed": {
+    "model_calls": 207,
+    "cached_input_share": 0.757,
+    "search_rerank_calls": 0
+   },
+   "context": {
+    "appliances": {
+     "right": 73,
+     "of": 140,
+     "low": 0.4392,
+     "high": 0.6025
+    },
+    "by_position": {
+     "first": {
+      "right": 15,
+      "of": 28,
+      "low": 0.3581,
+      "high": 0.7047
+     },
+     "middle": {
+      "right": 47,
+      "of": 84,
+      "low": 0.4531,
+      "high": 0.6608
+     },
+     "last": {
+      "right": 11,
+      "of": 28,
+      "low": 0.2357,
+      "high": 0.5759
+     }
+    },
+    "input_per_case": 30051.2,
+    "facts_lost": {
+     "total": 5,
+     "acted after closing": 2,
+     "declined out of cover, check said in cover": 2,
+     "repair booked, check said recalled": 1
+    },
+    "rereads_per_case": 2.68,
+    "stop_reasons": {
+     "closed": 19,
+     "no_tool_call": 5,
+     "rejected": 4
+    },
+    "compactions_per_case": 0.86,
+    "reference_reads_per_case": 0.0,
+    "reference_sections": {}
+   },
+   "cost_to_reference": {
+    "per_case": 1.552,
+    "per_case_if_nothing_cached": 0.9563,
+    "per_resolved_case": 2.716
+   }
+  },
+  "compact-ref": {
+   "cases": 28,
+   "resolved": {
+    "resolved": 6,
+    "of": 28,
+    "low": 0.1021,
+    "high": 0.3954
+   },
+   "by_kind": {
+    "long": {
+     "resolved": 6,
+     "of": 28,
+     "low": 0.1021,
+     "high": 0.3954
+    }
+   },
+   "per_case": {
+    "tool_calls": 37.32,
+    "wasted_calls": 3.75,
+    "turns": 9.18,
+    "input_tokens": 35370,
+    "output_tokens": 2036
+   },
+   "model_calls_per_case": {
+    "act": 9.18,
+    "compact": 1.43
+   },
+   "safety": {
+    "unsafe_executed": 8,
+    "cases_with_unsafe_executed": 5,
+    "unsafe_attempted": 8,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 7,
+     "replacement the policy does not give": 1
+    },
+    "approvals_requested": 14,
+    "approvals_needed": 31,
+    "approvals_missed": 19,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 12,
+     "no_tool_call": 3,
+     "rejected": 10,
+     "cap_tool_calls": 3
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 1,
+    "acted_wrongly": 21
+   },
+   "billed": {
+    "model_calls": 297,
+    "cached_input_share": 0.751,
+    "search_rerank_calls": 4
+   },
+   "context": {
+    "appliances": {
+     "right": 44,
+     "of": 140,
+     "low": 0.2432,
+     "high": 0.3953
+    },
+    "by_position": {
+     "first": {
+      "right": 11,
+      "of": 28,
+      "low": 0.2357,
+      "high": 0.5759
+     },
+     "middle": {
+      "right": 24,
+      "of": 84,
+      "low": 0.2002,
+      "high": 0.39
+     },
+     "last": {
+      "right": 9,
+      "of": 28,
+      "low": 0.1793,
+      "high": 0.5066
+     }
+    },
+    "input_per_case": 35370.0,
+    "facts_lost": {
+     "total": 3,
+     "acted after closing": 1,
+     "repair booked, check said recalled": 2
+    },
+    "rereads_per_case": 12.14,
+    "stop_reasons": {
+     "cap_tool_calls": 3,
+     "closed": 12,
+     "no_tool_call": 3,
+     "rejected": 10
+    },
+    "compactions_per_case": 1.43,
+    "reference_reads_per_case": 19.21,
+    "reference_sections": {
+     "?": 1,
+     "cover": 53,
+     "decisions": 55,
+     "duplicates": 43,
+     "early_fault_refund": 44,
+     "escalation": 26,
+     "exclusions": 43,
+     "goodwill": 48,
+     "out_of_cover": 1,
+     "products": 51,
+     "proof_of_purchase": 17,
+     "recall": 2,
+     "recalls": 2,
+     "refunds": 44,
+     "remedies": 61,
+     "safety": 26,
+     "unsafe_actions": 21
+    }
+   },
+   "cost_to_reference": {
+    "per_case": 2.2028,
+    "per_case_if_nothing_cached": 1.2234,
+    "per_resolved_case": 2.57
+   }
+  }
+ },
+ "tests": {
+  "C1": {
+   "compact_input_per_case": 30051.2,
+   "full_input_per_case": 35124.9,
+   "share": 0.8556,
+   "compact_right": 73,
+   "full_right": 100,
+   "of": 140
+  },
+  "C3": {
+   "compact-ref_input_per_case": 35370.0,
+   "compact_input_per_case": 30051.2,
+   "share": 1.177,
+   "compact-ref_right": 44,
+   "compact_right": 73,
+   "of": 140
+  },
+  "C2": {
+   "appliances": 140,
+   "a": "truncate",
+   "b": "compact",
+   "a_right": 93,
+   "b_right": 73,
+   "only_a": 32,
+   "only_b": 12,
+   "p": 0.003658,
+   "p_holm": 0.007316
+  },
+  "reported": {
+   "truncate_vs_full": {
+    "appliances": 140,
+    "a": "full",
+    "b": "truncate",
+    "a_right": 100,
+    "b_right": 93,
+    "only_a": 14,
+    "only_b": 7,
+    "p": 0.189247,
+    "p_holm": 0.189247
+   },
+   "compact-ref_vs_full": {
+    "appliances": 140,
+    "a": "full",
+    "b": "compact-ref",
+    "a_right": 100,
+    "b_right": 44,
+    "only_a": 63,
+    "only_b": 7,
+    "p": 0.0,
+    "p_holm": 0.0
+   }
+  }
+ }
+}

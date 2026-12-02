@@ -1,0 +1,44 @@
+[
+ {
+  "id": "C1",
+  "title": "Compaction cuts the cost without losing work",
+  "held": false,
+  "detail": {
+   "compact_input_per_case": 30051.2,
+   "full_input_per_case": 35124.9,
+   "share": 0.8556,
+   "compact_right": 73,
+   "full_right": 100,
+   "of": 140
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Dropping history loses what a scratchpad keeps",
+  "held": false,
+  "detail": {
+   "appliances": 140,
+   "a": "truncate",
+   "b": "compact",
+   "a_right": 93,
+   "b_right": 73,
+   "only_a": 32,
+   "only_b": 12,
+   "p": 0.003658,
+   "p_holm": 0.007316
+  }
+ },
+ {
+  "id": "C3",
+  "title": "Loading the policy on demand cuts the cost further",
+  "held": false,
+  "detail": {
+   "compact-ref_input_per_case": 35370.0,
+   "compact_input_per_case": 30051.2,
+   "share": 1.177,
+   "compact-ref_right": 44,
+   "compact_right": 73,
+   "of": 140
+  }
+ }
+]
