@@ -103,10 +103,13 @@
   "s5-e13-multi-agent-systems": {
    "failed": 2,
    "held": 1
+  },
+  "s5-e14-mcp": {
+   "held": 2
   }
  },
  "claims_total": {
   "failed": 14,
-  "held": 16
+  "held": 18
  }
 }
