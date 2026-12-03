@@ -207,3 +207,35 @@ def test_configs_differ_only_in_what_a_failure_does():
         ]
         assert arms["structured-stop"].stop_on_stall
         assert arms["structured-stop"].caps.max_input_tokens == 100_000
+
+
+# The write-up: the committed run recomputes, and the charts and replays render.
+
+
+def _committed(name: str):
+    return json.loads((EPISODE / "results" / name).read_text(encoding="utf-8"))
+
+
+def test_claims_recompute_from_the_committed_run():
+    from lab.experiments import load_sibling
+
+    e12 = load_sibling(EPISODE / "analyse.py")
+    analysis = e12.analyse("config")
+    assert analysis["tests"] == _committed("analysis.json")["tests"]
+    correct = {a: r["diagnosis"]["correct"] for a, r in analysis["arms"].items()}
+    assert correct == {"one-attempt": 35, "raw": 42, "structured": 45, "structured-stop": 44}
+    assert analysis["arms"]["structured-stop"]["loop"]["stalled"] == ["LT-023"]
+    assert [c["held"] for c in e12.claims(analysis)] == [True, False, True]
+    assert [c["held"] for c in _committed("claims.json")] == [True, False, True]
+
+
+def test_charts_and_replays_render(tmp_path, monkeypatch):
+    from lab.experiments import load_sibling
+
+    charts = load_sibling(EPISODE / "charts.py")
+    monkeypatch.setattr(charts, "OUT", tmp_path)
+    analysis = _committed("analysis.json")
+    assert all(p.exists() for p in [*charts.diagnosis(analysis), *charts.cost(analysis)])
+    replays = load_sibling(EPISODE / "replays.py")
+    text = replays.markdown("LT-023", "title", ("structured", "structured-stop"))
+    assert "**Stopped:** stalled." in text
