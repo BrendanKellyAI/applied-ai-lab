@@ -44,6 +44,16 @@
    "resolved": 218,
    "unsafe_executed": 14,
    "joined": false
+  },
+  "E13 team, shared": {
+   "resolved": 204,
+   "unsafe_executed": 3,
+   "joined": false
+  },
+  "E13 team, brief": {
+   "resolved": 215,
+   "unsafe_executed": 6,
+   "joined": false
   }
  },
  "joined": [
@@ -89,10 +99,14 @@
   "s5-e12-self-checking-loops": {
    "held": 2,
    "failed": 1
+  },
+  "s5-e13-multi-agent-systems": {
+   "failed": 2,
+   "held": 1
   }
  },
  "claims_total": {
-  "failed": 12,
-  "held": 15
+  "failed": 14,
+  "held": 16
  }
 }
