@@ -108,6 +108,10 @@ class Arm(_Frozen):
     finish_test: Literal["off", "measure", "raw", "structured"] = "off"
     max_analyses: int | None = Field(default=None, gt=0)
     stop_on_stall: bool = False
+    # E13: one agent ("none"), or a triage agent handing the case to specialists with their own
+    # instructions and tools (lab.agent.team); at a handoff the next agent reads the whole
+    # conversation ("shared") or only the note it was handed ("brief").
+    team: Literal["none", "shared", "brief"] = "none"
 
 
 class AgentExperiment(_Frozen):

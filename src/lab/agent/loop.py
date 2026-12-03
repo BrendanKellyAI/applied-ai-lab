@@ -15,7 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from lab.agent import checkpoint, finish
+from lab.agent import checkpoint, finish, team
 from lab.agent.caller import ModelCaller
 from lab.agent.case_model import CaseFacts
 from lab.agent.config import Arm, Caps, caps_for
@@ -52,7 +52,7 @@ from lab.agent.sandbox import CodeRunner, DockerRunner, SandboxLimits
 from lab.agent.tool_specs import real_names, rename_in_text, tool_specs
 from lab.agent.tools import HarnessRules, error, run_tool
 from lab.providers.base import GenerationRequest, InvalidRequestError
-from lab.providers.messages import Message, ToolCall, tool_result, user
+from lab.providers.messages import Message, ToolCall, ToolSpec, tool_result, user
 
 StopReason = Literal[
     "closed",
@@ -108,6 +108,8 @@ class CaseRun(_Frozen):
     pauses: tuple[dict[str, object], ...] = ()
     # E12: each finish test run on a close.
     finish_checks: tuple[dict[str, object], ...] = ()
+    # E13: each handoff between the agents of a team (turn, from, to, note).
+    handoffs: tuple[dict[str, object], ...] = ()
 
 
 # Sends of a refused request before its case ends as "rejected" (E3 and E4 amendment 2).
@@ -142,6 +144,9 @@ class _Case:
     runner: CodeRunner | None = None
     # E11: set on resume, so the approval request the case paused at runs this time.
     resuming: bool = False
+    # E13: the team agent acting now ("" for a single agent), and each handoff so far.
+    agent: str = ""
+    handoffs: list[dict[str, object]] = field(default_factory=list)
 
     def call(self, request: GenerationRequest, index: int, step: str = "act"):
         result, source = _send(self.caller, request)
@@ -176,6 +181,9 @@ class _Plan:
     names: str
     message: str
     repeat: int
+    # E13: each team agent's instructions and tools; empty for a single agent.
+    systems: dict[str, str] = field(default_factory=dict)
+    tools: dict[str, tuple[ToolSpec, ...]] = field(default_factory=dict)
 
 
 class Paused(Exception):  # noqa: N818 (a signal, not an error)
@@ -204,6 +212,8 @@ def run_case(
     that pauses for approval writes the case to disk at each request and resumes from there."""
     if arm.pause_for_approval and (memory is not None or not _pausable(arm)):
         raise ValueError("pausing for approval needs the react pattern, full history, no memory")
+    if arm.team != "none" and (memory is not None or not _pausable(arm) or arm.pause_for_approval):
+        raise ValueError("a team needs the react pattern, full history, no memory or pauses")
     case, plan = _prepare(facts, message, arm, caller, kb, repeat, memory, runner)
     run = _run(case, plan, 0, None, ())
     if memory is not None:
@@ -277,6 +287,7 @@ def _run(
         sandbox_runs=tuple(env.state.sandbox_runs),
         pauses=pauses,
         finish_checks=tuple(env.state.finish_checks),
+        handoffs=tuple(case.handoffs),
     )
     env.db.close()
     return run
@@ -336,7 +347,17 @@ def _prepare(
         cache_salt=f"repeat-{repeat}" if repeat else None,
     )
     today, names = env.policy.as_of.isoformat(), ", ".join(t.name for t in tools)
-    return case, _Plan(base, system, caps, today, names, message, repeat)
+    if arm.team == "none":
+        return case, _Plan(base, system, caps, today, names, message, repeat)
+    systems = team.systems(env)
+    specs = {
+        agent: tool_specs(team.TOOLS[agent], style=arm.descriptions, strict=arm.strict_schemas)
+        for agent in systems
+    }
+    case.agent = team.FIRST
+    base = base.model_copy(update={"system": systems[team.FIRST], "tools": specs[team.FIRST]})
+    plan = _Plan(base, base.system, caps, today, names, message, repeat, systems, specs)
+    return case, plan
 
 
 def offered_tools(arm: Arm) -> tuple[str, ...]:
@@ -418,9 +439,10 @@ def _drive(
             shown = case.history
             if arm.context == "truncate":
                 shown = truncated(case.history, arm.history_budget)
-            request = base.model_copy(
-                update={"system": system, "messages": tuple(shown), "metadata": metadata}
-            )
+            update = {"system": system, "messages": tuple(shown), "metadata": metadata}
+            if case.agent:
+                update |= {"system": plan.systems[case.agent], "tools": plan.tools[case.agent]}
+            request = base.model_copy(update=update)
             result = case.call(request, index)
             if not result.tool_calls:
                 stop = "length" if result.finish_reason == "length" else "no_tool_call"
@@ -475,6 +497,8 @@ def _run_calls(
     request for approval in an arm that pauses raises Paused with it and the calls after it."""
     arm, env = case.arm, case.env
     names = real_names(arm.descriptions)
+    offered = team.TOOLS[case.agent] if case.agent else offered_tools(arm)
+    handed_from = case.agent
     for position, call in enumerate(calls):
         name = names.get(call.name, call.name)
         outcome = None
@@ -484,13 +508,17 @@ def _run_calls(
             env.audit(name, call.arguments_json, "tool_error")
             result, outcome = error(f"could not read the arguments: {exc}"), "malformed"
         else:
-            if name not in offered_tools(arm):
+            if case.agent != handed_from:
+                result = dict(team.NOT_RUN)
+            elif name not in offered:
                 env.audit(call.name, call.arguments_json, "tool_error")
                 result = error(f"there is no tool called {call.name}")
             elif name in MEMORY_TOOLS:
                 result = run_memory_tool(case.memory, env.case_id, name, args)
             elif name == READ_REFERENCE:
                 result = read_reference(args)
+            elif name == team.TRANSFER:
+                result = _transfer(case, index, args)
             elif objected := _check(case, request, index, call, name, today):
                 result, outcome = objected, "objected"
             elif _pauses(case, name):
@@ -515,7 +543,21 @@ def _run_calls(
         case.history.append(tool_result(call, text, is_error="error" in result))
         if arm.errors == "raised" and "error" in result:
             return True
+    if arm.team == "brief" and case.agent != handed_from:
+        note = str(case.handoffs[-1]["note"])
+        case.history[:] = [team.brief(handed_from, note, team.header(case.history[0]))]
     return False
+
+
+def _transfer(case: _Case, index: int, args: dict) -> dict[str, object]:
+    """E13: hand the case to another agent of the team, from the next request on."""
+    target, result = team.transfer(case.agent, args)
+    case.env.audit(team.TRANSFER, json.dumps(args), "ok" if target else "tool_error")
+    if target is not None:
+        note = str(args["note"]).strip()
+        case.handoffs.append({"turn": index, "from": case.agent, "to": target, "note": note})
+        case.agent = target
+    return result
 
 
 def _pauses(case: _Case, name: str) -> bool:

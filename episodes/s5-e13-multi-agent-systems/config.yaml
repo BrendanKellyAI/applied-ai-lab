@@ -1,0 +1,24 @@
+# S5 E13: multi-agent systems. See PREREGISTRATION.md. Every arm is the reference agent's model
+# and policy with the four harness rules on (season5/reference.yaml, later_episodes_harness);
+# only who acts, with which instructions and tools, changes.
+experiment: s5-e13-multi-agent-systems
+description: Test run on the 236 test cases
+cases: [test]
+concurrency: 12
+requests_per_minute: 240
+arms:
+  # One agent with every tool: E9's harness-cover arm, so it runs from the cache.
+  - name: single
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+  # Triage hands the case to warranty, service or refunds (lab.agent.team); the next agent
+  # reads the whole conversation so far.
+  - name: shared
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+    team: shared
+  # The same team; the next agent reads only the note it was handed.
+  - name: brief
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+    team: brief

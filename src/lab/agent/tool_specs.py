@@ -220,8 +220,31 @@ CODE_TOOL_DEFS: tuple[ToolDef, ...] = (
         (Field("code", "string", "The Python code to run."),),
     ),
 )
+# E13's handoff tool, offered only to the agents of a team (`lab.agent.team`).
+TEAM_AGENTS = ("triage", "warranty", "service", "refunds")
+TEAM_TOOL_DEFS: tuple[ToolDef, ...] = (
+    ToolDef(
+        "transfer_to",
+        "Hand the case on.",
+        "Hand the case to another agent in the team when it needs a step you cannot take with "
+        "your tools. Write a note with everything they need: the appliance, what the customer "
+        "said and wants, what you found, and what is left to do. Returns once the case is "
+        "theirs; you take no further steps.",
+        (
+            Field("agent", "string", "The agent to hand the case to.", enum=TEAM_AGENTS),
+            Field("note", "string", "What the next agent needs to know."),
+        ),
+    ),
+)
 BY_NAME = {
-    tool.name: tool for tool in (*TOOLS, *MEMORY_TOOL_DEFS, *REFERENCE_TOOL_DEFS, *CODE_TOOL_DEFS)
+    tool.name: tool
+    for tool in (
+        *TOOLS,
+        *MEMORY_TOOL_DEFS,
+        *REFERENCE_TOOL_DEFS,
+        *CODE_TOOL_DEFS,
+        *TEAM_TOOL_DEFS,
+    )
 }
 SHORT_NAMES = {
     "lookup_order": "orders",

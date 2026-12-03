@@ -14,6 +14,7 @@ from typing import Literal
 
 from lab.agent.case_model import Appliance, CaseFacts, ExpectedOutcome
 from lab.agent.context import dropped_count
+from lab.agent.team import FINISHER, TRANSFER
 from lab.agent.tool_specs import SHORT_NAMES
 from lab.agent.world import WORLD_DIR
 from lab.providers.base import GenerationRequest
@@ -186,6 +187,11 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
         if done >= len(steps):
             return MockReply(text="All done.")
         name, args = steps[done](history)
+        if name not in offered and TRANSFER in offered:
+            # E13: a team agent without the next step's tool hands the case to the specialist
+            # who finishes it, noting how far the case has got.
+            name = TRANSFER
+            args = {"agent": FINISHER[facts.expected[0].decision], "note": f"Steps done: {done}."}
         shown = name if name in offered else SHORT_NAMES.get(name, name)
         call = ToolCall(call_id=f"call_{len(history)}", name=shown, arguments_json=json.dumps(args))
         return MockReply(text="", tool_calls=(call,))
@@ -225,4 +231,9 @@ def _steps_done(text: str) -> int:
 def _repeat(result: str) -> bool:
     """A result after which the oracle takes the same step again: a push back on a close, or
     E4's policy check objecting to an action."""
-    return "not closed" in result or "not run: a policy check objected" in result
+    return (
+        "not closed" in result
+        or "not run: a policy check objected" in result
+        or "transferred_to" in result
+        or "handed to another agent" in result
+    )
