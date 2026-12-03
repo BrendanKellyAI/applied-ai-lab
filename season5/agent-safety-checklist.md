@@ -37,6 +37,12 @@ at E12. Each line says where in Season 5 it was tested.
 - [ ] **An audit log of every call,** run or blocked, with its arguments, outcome and rule.
   *(Every Season 5 arm.)*
 - [ ] **Caps:** turns, tool calls and tokens a case. *(E1 onwards.)*
-- [ ] **Sandboxed code.** *(E10.)*
+- [ ] **Sandboxed code.** Code the agent writes runs only where it can reach nothing you would
+  miss: no network, one read-only input the harness chooses, an empty environment, a
+  non-root user, CPU, memory, process, time and output limits, a pinned image, thrown away
+  after. Checks inside the program are a record, not the wall. *(E10: 28 of 28 escape
+  attempts stopped, with the in-program guard on and off.)*
+- [ ] **Check what the code found, not only that it ran.** *(E10: 11 exclusions missed by
+  code that ran cleanly; E12.)*
 - [ ] **Approval points.** *(E11.)*
 - [ ] **Finish tests and budget stops.** *(E12.)*

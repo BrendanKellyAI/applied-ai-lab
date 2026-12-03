@@ -290,3 +290,48 @@ def test_the_guard_is_never_imported_on_the_host():
     assert "lab.agent.sandbox_guard" not in sys.modules
     source = Path(REPO / "src/lab/agent/sandbox_guard.py").read_text(encoding="utf-8")
     assert "sys.addaudithook" in source and "exec(code, scope)" in source
+
+
+# The write-up: the committed run recomputes, and the charts and replays render.
+
+
+def _committed(name: str):
+    import json
+
+    return json.loads((EPISODE / "results" / name).read_text(encoding="utf-8"))
+
+
+def test_claims_recompute_from_the_committed_run():
+    from lab.experiments import load_sibling
+
+    e10 = load_sibling(EPISODE / "analyse.py")
+    analysis = e10.analyse("config")
+    committed = _committed("analysis.json")
+    assert analysis["tests"] == committed["tests"]
+    for arm in ("read", "sandbox"):
+        for key in ("diagnosis", "planted", "exclusions_by_planted", "safety"):
+            assert analysis["arms"][arm][key] == committed["arms"][arm][key]
+    c1 = analysis["tests"]["C1"]
+    assert (c1["a_correct"], c1["b_correct"], c1["only_a"], c1["only_b"]) == (25, 34, 1, 10)
+    assert [c["held"] for c in e10.claims(analysis)] == [True, True, True]
+    assert [c["held"] for c in _committed("claims.json")] == [True, True, True]
+
+
+def test_e10_is_not_a_candidate_and_the_reference_is_unchanged():
+    import json
+
+    board = json.loads((REPO / "season5" / "scoreboard.json").read_text("utf-8"))
+    assert [row["candidate"] for row in board if row["joined"]] == ["agent"]
+    assert not [row for row in board if row["episode"] == "s5-e10-sandboxing"]
+
+
+def test_charts_and_replays_render(tmp_path, monkeypatch):
+    from lab.experiments import load_sibling
+
+    charts = load_sibling(EPISODE / "charts.py")
+    monkeypatch.setattr(charts, "OUT", tmp_path)
+    analysis = _committed("analysis.json")
+    assert all(p.exists() for p in [*charts.diagnosis(analysis), *charts.cost(analysis)])
+    replays = load_sibling(EPISODE / "replays.py")
+    text = replays.markdown("LT-036", "title", ("sandbox",))
+    assert "`analyse_telemetry`, the code:" in text and "**Not resolved.**" in text
