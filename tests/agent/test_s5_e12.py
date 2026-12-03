@@ -164,10 +164,11 @@ def test_the_same_failure_twice_stalls_the_case(tmp_path):
     assert len([c for c in run.finish_checks if not c["passed"]]) == 2
 
 
-def test_one_attempt_allows_one_analysis():
+def test_an_analysis_limit_refuses_the_next_analysis():
     case, truth = _case(exclusion=True)
     env = _analysed(case, _result(truth))
-    refused = finish.before_tool(env, _arm("one-attempt"), "analyse_telemetry", {"code": "x"})
+    once = _arm("one-attempt", max_analyses=1)
+    refused = finish.before_tool(env, once, "analyse_telemetry", {"code": "x"})
     assert "only 1 analysis" in refused["error"]
     assert finish.before_tool(env, _arm("raw"), "analyse_telemetry", {"code": "x"}) is None
 
@@ -197,7 +198,7 @@ def test_configs_differ_only_in_what_a_failure_does():
         for arm in arms.values():
             assert arm.harness == Harness(**reference["later_episodes_harness"])
             assert arm.instructions == "telemetry_check" and arm.sandbox == e10.sandbox
-        assert arms["one-attempt"].max_analyses == 1
+        assert all(a.max_analyses is None for a in arms.values())  # amendment 1
         assert [a.finish_test for a in arms.values()] == [
             "measure",
             "raw",

@@ -7,7 +7,8 @@ cases: [telemetry-test]
 concurrency: 8
 requests_per_minute: 120
 arms:
-  # One analysis a case; the finish test runs and is recorded, but nothing is refused.
+  # No feedback: the finish test runs and is recorded, but the close goes ahead. (Amendment 1:
+  # a limit of one analysis was dropped after the pilot.)
   - name: one-attempt
     model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
     instructions: telemetry_check
@@ -15,7 +16,6 @@ arms:
     caps: {max_turns: 16, max_tool_calls: 24, max_input_tokens: 300000}
     sandbox: {image: "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016", cpus: 1.0, memory_mb: 256, pids: 64, timeout_s: 20}
     finish_test: measure
-    max_analyses: 1
   # Retries; a close that fails the finish test is refused with the bare assertion.
   - name: raw
     model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}

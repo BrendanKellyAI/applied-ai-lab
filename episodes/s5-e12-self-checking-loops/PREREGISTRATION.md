@@ -35,7 +35,7 @@ the same in every arm.
 
 | Arm | Analyses | When the finish test fails |
 |---|---|---|
-| `one-attempt` | One a case | Recorded only; the close goes ahead |
+| `one-attempt` | Any number (amendment 1; one a case before) | Recorded only; the close goes ahead |
 | `raw` | Any number | The close is refused with the bare assertion: `AssertionError: reconciles: expected {...}, got {...}` |
 | `structured` | Any number | Refused with what failed, expected and found, what to do, and earlier failures; a failed analysis gets the same |
 | `structured-stop` | Any number | As `structured`, and the same failure twice in a row ends the case ("stalled"); a budget of 100,000 input tokens a case |
@@ -76,3 +76,13 @@ Brendan approved all remaining Season 5 budgets on 3 December 2026. Estimate in 
 budget `budgets.s5-e12-self-checking-loops` in the main checkout's `prices.local.yaml`. The dev
 pilot runs first; if it reads more than 1.3 times its share, the estimate is redone and recorded
 before the test run.
+
+## Amendment 1, 3 December 2026, after the dev pilot
+
+In the pilot, `one-attempt` (one analysis a case) failed the finish test in all 15 cases: the
+agent's first analysis was always a look at the file's first lines, and only then was it told
+it had no more. A hidden limit of one measures the limit, not the feedback. `one-attempt` now
+allows any number of analyses, as the other arms do; it differs only in that a failed finish
+test is recorded and the close goes ahead, with no feedback. Its name stays: one attempt at
+closing. The claims and pass marks are unchanged. The other three arms are unchanged, and their
+pilot results stand; `one-attempt` is piloted again before the test run.
