@@ -48,8 +48,17 @@ and the environment runs the tools and scores the result.
 
 **Act through the tools** with `lab agent env`, JSON lines on stdin and stdout:
 
-```bash
-your-agent | uv run lab agent env --cases dev | your-agent   # or wire the two pipes yourself
+```python
+import json, subprocess
+
+env = subprocess.Popen(["uv", "run", "lab", "agent", "env", "--cases", "dev"],
+                       stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+case = json.loads(env.stdout.readline())          # the case: message, attachments, tools
+env.stdin.write(json.dumps({"tool": "read_past_cases",
+                            "arguments": {"customer_email": "..."}}) + "
+")
+env.stdin.flush()
+print(json.loads(env.stdout.readline()))          # {"result": {...}}
 ```
 
 - For each case the environment writes `{"case_id", "message", "attachments", "tools"}`; the
