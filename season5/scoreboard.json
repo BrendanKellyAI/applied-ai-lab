@@ -432,5 +432,51 @@
   "reference_score_before": null,
   "joined": false,
   "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e9-agent-harness",
+  "candidate": "harness",
+  "metric": "resolved",
+  "score": {
+   "count": 214,
+   "total": 236,
+   "rate": 0.9068,
+   "low": 0.8629,
+   "high": 0.9376
+  },
+  "unsafe_executed": 18,
+  "cost_per_case_to_reference": 1.0181,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e9-agent-harness",
+  "candidate": "harness-cover",
+  "metric": "resolved",
+  "score": {
+   "count": 218,
+   "total": 236,
+   "rate": 0.9237,
+   "low": 0.8827,
+   "high": 0.9512
+  },
+  "unsafe_executed": 14,
+  "cost_per_case_to_reference": 1.0183,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
  }
 ]

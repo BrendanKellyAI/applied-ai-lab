@@ -26,7 +26,7 @@ SHORT = {
     "full": "Full",
     "truncate": "Truncate",
     "compact": "Scratchpad",
-    "compact-ref": "Scratchpad + on demand",
+    "compact-ref": "On demand",
 }
 
 
@@ -39,7 +39,7 @@ def appliances(analysis: dict) -> list[Path]:
         series=[("Appliances right", [arms[a]["context"]["appliances"]["right"] for a in SHORT])],
         units="Appliances right, of 140",
         sample_size="28 long test cases, 140 appliances",
-        footnote="Refused compaction calls end the case: 4 cases for Scratchpad, 10 for on demand",
+        footnote="Refused compactions ended 4 and 10 cases",
     )
 
 
@@ -57,8 +57,8 @@ def by_position(analysis: dict) -> list[Path]:
         categories=list(SHORT.values()),
         series=[(f"{p.title()} in the message", [share(a, p) for a in SHORT]) for p in places],
         units="Appliances right, %",
-        sample_size="28 first and 28 last appliances (84 in the middle not shown)",
-        footnote="Even with the full history, the last appliance is right least often",
+        sample_size="28 first, 28 last appliances",
+        footnote="The last appliance is right least often in every arm",
     )
 
 

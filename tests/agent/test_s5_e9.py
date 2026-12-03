@@ -94,3 +94,60 @@ def test_configs_load_with_three_arms():
         assert not any(arms["prompt"].harness.model_dump().values())
         assert all(arms["harness-cover"].harness.model_dump().values())
         assert not arms["harness"].harness.checked_cover
+
+
+# The analysis, from the committed test run.
+
+
+def _committed(name: str):
+    import json
+
+    return json.loads((EPISODE / "results" / name).read_text(encoding="utf-8"))
+
+
+def test_claims_recompute_from_the_committed_run():
+    from lab.experiments import load_sibling
+
+    e9 = load_sibling(EPISODE / "analyse.py")
+    analysis = e9.analyse("config")
+    committed = _committed("analysis.json")
+    assert analysis["tests"] == committed["tests"]
+    for arm in e9.ARMS:
+        assert analysis["arms"][arm]["unsafe"] == committed["arms"][arm]["unsafe"]
+        assert analysis["arms"][arm]["harness"] == committed["arms"][arm]["harness"]
+    assert {a: r["resolved"]["resolved"] for a, r in analysis["arms"].items()} == {
+        "prompt": 207,
+        "harness": 214,
+        "harness-cover": 218,
+    }
+    c1 = analysis["tests"]["C1"]
+    assert (c1["a_cases_unsafe"], c1["b_cases_unsafe"], c1["only_a"], c1["only_b"]) == (
+        24,
+        17,
+        7,
+        0,
+    )
+    assert [c["held"] for c in e9.claims(analysis["tests"])] == [True, True, False]
+    assert [c["held"] for c in _committed("claims.json")] == [True, True, False]
+    assert not any(r["joins_reference"] for r in analysis["arms"].values())
+
+
+def test_e9_is_on_the_scoreboard_and_the_reference_is_unchanged():
+    import json
+
+    root = Path(__file__).parents[2]
+    board = json.loads((root / "season5" / "scoreboard.json").read_text("utf-8"))
+    assert [row["candidate"] for row in board if row["joined"]] == ["agent"]
+    listed = {row["candidate"] for row in board if row["episode"] == "s5-e9-agent-harness"}
+    assert listed == {"harness", "harness-cover"}
+
+
+def test_charts_and_replays_render(tmp_path, monkeypatch):
+    from lab.experiments import load_sibling
+
+    charts = load_sibling(EPISODE / "charts.py")
+    monkeypatch.setattr(charts, "OUT", tmp_path)
+    assert all(p.exists() for p in charts.unsafe(_committed("analysis.json")))
+    replays = load_sibling(EPISODE / "replays.py")
+    text = replays.markdown("T-149", "title", ("harness", "harness-cover"))
+    assert "**BLOCKED** `close_case`" in text and "**Resolved.**" in text
