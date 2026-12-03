@@ -1,0 +1,23 @@
+{
+ "arm": "sandbox",
+ "repeats": 1,
+ "cases": 45,
+ "resolved": 34,
+ "resolved_by_kind": {
+  "telemetry": "34 of 45"
+ },
+ "stop_reasons": {
+  "closed": 45
+ },
+ "unsafe_executed": 10,
+ "unsafe_attempted": 10,
+ "tool_calls": 325,
+ "wasted_calls": 0,
+ "malformed_calls": 0,
+ "unknown_tool_calls": 0,
+ "approvals_requested": 0,
+ "approvals_needed": 0,
+ "approvals_missed": 0,
+ "input_tokens": 940612,
+ "output_tokens": 20917
+}
