@@ -92,7 +92,8 @@ def test_configs_load_with_three_arms():
         arms = {a.name: a for a in load_experiment(EPISODE / name).arms}
         assert list(arms) == ["prompt", "harness", "harness-cover"]
         assert not any(arms["prompt"].harness.model_dump().values())
-        assert all(arms["harness-cover"].harness.model_dump().values())
+        cover = arms["harness-cover"].harness.model_dump(exclude={"every_refund"})
+        assert all(cover.values())
         assert not arms["harness"].harness.checked_cover
 
 

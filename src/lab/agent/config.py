@@ -50,6 +50,8 @@ class Harness(_Frozen):
     idempotency: bool = False
     least_privilege: bool = False
     checked_cover: bool = False
+    # E11: every refund, whatever its amount, needs a granted approval_id.
+    every_refund: bool = False
 
 
 class Sandbox(_Frozen):
@@ -96,6 +98,9 @@ class Arm(_Frozen):
     # the code tool, which offers analyse_telemetry.
     telemetry_log: Literal["none", "inline"] = "none"
     sandbox: Sandbox | None = None
+    # E11: each approval request pauses the case: its state is written to disk, and the case
+    # resumes from that file, with fresh objects, once the approver has decided.
+    pause_for_approval: bool = False
 
 
 class AgentExperiment(_Frozen):

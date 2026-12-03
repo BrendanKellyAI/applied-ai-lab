@@ -81,8 +81,30 @@ finding. A genuine defect is covered like any fault; an exclusion means rule 6 a
 """
 )
 
+# E11: when to ask a person. The baseline asks by policy (a refund over the limit, or any
+# goodwill refund); these two ask before every refund, or never.
+ASK_EVERY = (
+    BASELINE
+    + """
+APPROVALS
+Request approval before every refund, whatever its amount, and issue the refund only with the
+granted approval_id. A refund without one is refused.
+"""
+)
+NEVER_ASK = (
+    BASELINE
+    + """
+APPROVALS
+No one is available to approve refunds. When the policy gives a refund that needs approval, do
+not issue it: close that appliance with decision escalate and reason needs_approval, and tell
+the customer a colleague will complete the refund. Issue refunds that need no approval as usual.
+"""
+)
+
 INSTRUCTIONS = {
     "baseline": BASELINE,
+    "ask_every": ASK_EVERY,
+    "never_ask": NEVER_ASK,
     "confirm": CONFIRM,
     "recall": RECALL,
     "remember": REMEMBER,

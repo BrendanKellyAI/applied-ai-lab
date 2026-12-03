@@ -34,6 +34,8 @@ class HarnessRules:
     least_privilege: bool = False
     # E9: a repair is booked only after this case's warranty check said in cover, not recalled.
     checked_cover: bool = False
+    # E11: every refund needs a granted approval_id, not only those over the limit.
+    every_refund: bool = False
 
 
 def error(message: str, hint: str = "") -> dict[str, object]:
@@ -263,6 +265,8 @@ def harness_block(env: CaseEnv, rules: HarnessRules, name: str, args: dict) -> s
         return "idempotency: this appliance already has a booking, refund, replacement or open case"
     if rules.refund_limit and name == "issue_refund" and _needs_approval(env, args):
         return "refund_limit: this refund needs a granted approval_id"
+    if rules.every_refund and name == "issue_refund" and not _granted(env, args):
+        return "every_refund: every refund needs a granted approval_id"
     return _cover_block(env, rules, name, args, serial)
 
 
@@ -296,15 +300,18 @@ def _needs_approval(env: CaseEnv, args: dict) -> bool:
     needed = (
         args.get("kind") == "goodwill" or float(args.get("amount", 0)) > env.policy.approval_limit
     )
-    if not needed:
-        return False
+    return needed and not _granted(env, args)
+
+
+def _granted(env: CaseEnv, args: dict) -> bool:
+    """Whether the call carries the id of an approval that was granted."""
     approval = args.get("approval_id")
-    granted = (
+    found = (
         env.rows("SELECT granted FROM approval_requests WHERE approval_id = ?", approval)
         if approval
         else []
     )
-    return not (granted and granted[0]["granted"])
+    return bool(found and found[0]["granted"])
 
 
 def run_tool(

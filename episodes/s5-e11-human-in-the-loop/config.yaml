@@ -1,0 +1,31 @@
+# S5 E11: human in the loop. See PREREGISTRATION.md. Every arm is the reference agent with the
+# four harness rules on (season5/reference.yaml, later_episodes_harness); only when the agent
+# asks a person for approval changes. Every approval request pauses the case: it is written to
+# disk and resumed from there, with fresh objects, once the approver has decided.
+experiment: s5-e11-human-in-the-loop
+description: Test run on the 236 test cases
+cases: [test]
+concurrency: 8
+requests_per_minute: 120
+arms:
+  # Ask by policy: a refund over GBP 250, or any goodwill refund. Its requests are E9's
+  # harness-cover arm's, so it runs from the cache, and its end states must match E9's.
+  - name: ask-by-policy
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+    pause_for_approval: true
+  # Ask before every refund, whatever its amount; the harness refuses a refund without a
+  # granted approval.
+  - name: ask-every
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    instructions: ask_every
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true, every_refund: true}
+    pause_for_approval: true
+  # Never ask: no approval tool. A refund that needs approval is blocked by the harness; the
+  # instructions say to escalate it to a person instead.
+  - name: never-ask
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    instructions: never_ask
+    tools: [lookup_order, check_warranty, search_knowledge_base, read_past_cases, book_service_visit, issue_refund, ask_customer, close_case]
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+    pause_for_approval: true

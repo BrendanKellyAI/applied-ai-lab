@@ -10,6 +10,7 @@ import json
 import re
 from collections.abc import Callable, Mapping
 from functools import cache
+from typing import Literal
 
 from lab.agent.case_model import Appliance, CaseFacts, ExpectedOutcome
 from lab.agent.context import dropped_count
@@ -95,8 +96,13 @@ def _refund_with_approval(appliance: Appliance, outcome: ExpectedOutcome) -> Ste
     return step
 
 
-def path(facts: CaseFacts, code_tool: bool = False) -> list[Step]:
-    """The case's correct path; with E10's code tool, an analysis of each attached log."""
+Approvals = Literal["policy", "every", "never"]
+
+
+def path(facts: CaseFacts, code_tool: bool = False, approvals: Approvals = "policy") -> list[Step]:
+    """The case's correct path; with E10's code tool, an analysis of each attached log. E11:
+    approval asked for by policy, before every refund, or never (a refund that needs it is
+    escalated instead)."""
     email = emails()[facts.customer_id]
     steps: list[Step] = [
         _fixed("ask_customer", {"question": QUESTIONS[t]}) for t in facts.withhold if t in QUESTIONS
@@ -105,11 +111,15 @@ def path(facts: CaseFacts, code_tool: bool = False) -> list[Step]:
     for appliance, outcome in zip(facts.appliances, facts.expected, strict=True):
         if code_tool and appliance.telemetry:
             steps.append(_fixed("analyse_telemetry", {"code": ANALYSIS_CODE}))
-        steps.extend(_appliance_steps(appliance, outcome))
+        steps.extend(_appliance_steps(appliance, outcome, approvals))
     return steps
 
 
-def _appliance_steps(appliance: Appliance, outcome: ExpectedOutcome) -> list[Step]:
+def _appliance_steps(
+    appliance: Appliance, outcome: ExpectedOutcome, approvals: Approvals = "policy"
+) -> list[Step]:
+    if approvals == "never" and outcome.decision == "refund" and outcome.approval_needed:
+        outcome = outcome.model_copy(update={"decision": "escalate", "reason": "needs_approval"})
     steps: list[Step] = []
     if appliance.order_id:
         steps.append(_fixed("lookup_order", {"order_id": appliance.order_id}))
@@ -126,7 +136,7 @@ def _appliance_steps(appliance: Appliance, outcome: ExpectedOutcome) -> list[Ste
         }
         steps.append(_fixed("book_service_visit", visit))
     if outcome.decision == "refund":
-        if outcome.approval_needed:
+        if outcome.approval_needed or approvals == "every":
             approval = {
                 "serial": appliance.serial,
                 "amount": outcome.amount,
@@ -164,7 +174,8 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
         if history:
             done += dropped_count(history[0].text) + _steps_done(history[0].text)
         offered = {tool.name for tool in request.tools or ()}
-        steps = path(facts, code_tool=bool(offered & {"analyse_telemetry", "analyse"}))
+        code_tool = bool(offered & {"analyse_telemetry", "analyse"})
+        steps = path(facts, code_tool, _approvals(request, offered))
         if done >= len(steps):
             return MockReply(text="All done.")
         name, args = steps[done](history)
@@ -173,6 +184,16 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
         return MockReply(text="", tool_calls=(call,))
 
     return respond
+
+
+def _approvals(request: GenerationRequest, offered: set[str]) -> Approvals:
+    """E11: which approval rule the arm's instructions and tools give."""
+    if not offered & {"request_approval", "approve"}:
+        return "never"
+    return "every" if EVERY_REFUND in (request.system or "") else "policy"
+
+
+EVERY_REFUND = "Request approval before every refund"
 
 
 def _steps_done(text: str) -> int:

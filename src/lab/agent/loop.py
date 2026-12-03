@@ -8,11 +8,14 @@ towards the input token cap but not the turn cap.
 """
 
 import json
-from dataclasses import dataclass, field
+import tempfile
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from lab.agent import checkpoint
 from lab.agent.caller import ModelCaller
 from lab.agent.case_model import CaseFacts
 from lab.agent.config import Arm, Caps, caps_for
@@ -100,6 +103,8 @@ class CaseRun(_Frozen):
     end_state: dict[str, list[dict[str, object]]]
     # E10: one record per sandbox run (exit code, blocks, stops, seconds).
     sandbox_runs: tuple[dict[str, object], ...] = ()
+    # E11: one record per pause for approval (the turn, and the tool calls made before it).
+    pauses: tuple[dict[str, object], ...] = ()
 
 
 # Sends of a refused request before its case ends as "rejected" (E3 and E4 amendment 2).
@@ -132,6 +137,8 @@ class _Case:
     input_total: int = 0
     memory: MemoryStore | None = None
     runner: CodeRunner | None = None
+    # E11: set on resume, so the approval request the case paused at runs this time.
+    resuming: bool = False
 
     def call(self, request: GenerationRequest, index: int, step: str = "act"):
         result, source = _send(self.caller, request)
@@ -155,6 +162,28 @@ def _send(caller: ModelCaller, request: GenerationRequest):
     raise AssertionError("unreachable")
 
 
+@dataclass(frozen=True)
+class _Plan:
+    """What a case is run with, built from the config the same way on every start or resume."""
+
+    base: GenerationRequest
+    system: str
+    caps: Caps
+    today: str
+    names: str
+    message: str
+    repeat: int
+
+
+class Paused(Exception):  # noqa: N818 (a signal, not an error)
+    """E11: the agent asked for approval; the case stops here until the approver decides."""
+
+    def __init__(self, index: int, pending: tuple[ToolCall, ...]) -> None:
+        super().__init__(f"paused at turn {index}")
+        self.index = index
+        self.pending = pending
+
+
 def run_case(
     facts: CaseFacts,
     message: str,
@@ -168,7 +197,115 @@ def run_case(
 ) -> CaseRun:
     """One case. With E7's `memory`, the case reads it (pasted transcripts, or the recall
     tool), may write to it, and adds itself to it once finished. E10: an arm with a sandbox runs
-    the agent's code in `runner` (a Docker container unless a test passes a stub)."""
+    the agent's code in `runner` (a Docker container unless a test passes a stub). E11: an arm
+    that pauses for approval writes the case to disk at each request and resumes from there."""
+    if arm.pause_for_approval and (memory is not None or not _pausable(arm)):
+        raise ValueError("pausing for approval needs the react pattern, full history, no memory")
+    case, plan = _prepare(facts, message, arm, caller, kb, repeat, memory, runner)
+    run = _run(case, plan, 0, None, ())
+    if memory is not None:
+        run = _remember_case(case, plan.base, message, run)
+    return run
+
+
+def resume_case(
+    folder: Path,
+    facts: CaseFacts,
+    message: str,
+    arm: Arm,
+    caller: ModelCaller,
+    kb: KnowledgeBase,
+    *,
+    repeat: int = 0,
+) -> CaseRun:
+    """E11: carry on a case paused for approval, from its checkpoint folder, with fresh objects:
+    the instructions and tools rebuilt from the config, the rest read from disk."""
+    case, plan = _prepare(facts, message, arm, caller, kb, repeat, None, None)
+    case.env.db.close()
+    snapshot, db = checkpoint.read(folder)
+    if (snapshot.case_id, snapshot.arm) != (facts.case_id, arm.name):
+        raise ValueError(f"checkpoint {folder} is for {snapshot.case_id} in {snapshot.arm}")
+    case.env = CaseEnv(facts=facts, db=db, policy=case.env.policy)
+    case.env.state = checkpoint.state_from(snapshot.state)
+    case.history = [Message.model_validate(m) for m in snapshot.history]
+    case.turns = [Turn.model_validate(t) for t in snapshot.turns]
+    case.events = [ToolEvent.model_validate(e) for e in snapshot.events]
+    case.checked = {(a, b) for a, b in snapshot.checked}
+    case.input_total = snapshot.input_total
+    case.resuming = True
+    pending = tuple(ToolCall.model_validate(c) for c in snapshot.pending)
+    return _run(case, plan, snapshot.index, pending, tuple(snapshot.pauses))
+
+
+def _pausable(arm: Arm) -> bool:
+    return arm.pattern == "react" and arm.context == "full" and arm.sandbox is None
+
+
+def _run(
+    case: _Case,
+    plan: _Plan,
+    start: int,
+    pending: tuple[ToolCall, ...] | None,
+    pauses: tuple[dict[str, object], ...],
+) -> CaseRun:
+    """Drive the case to its end. At a pause, write it to a checkpoint and resume from that."""
+    env, facts = case.env, case.env.facts
+    try:
+        stop = _drive(case, plan, start, pending)
+    except InvalidRequestError:
+        # The provider refused a request (a moderation flag): the case ends unresolved.
+        stop = "rejected"
+    except Paused as paused:
+        pauses = (*pauses, {"turn": paused.index, "tool_calls_before": len(case.events)})
+        with tempfile.TemporaryDirectory(prefix="lab-paused-") as tmp:
+            folder = checkpoint.write(Path(tmp), _snapshot(case, paused, pauses), env.db)
+            env.db.close()
+            return resume_case(
+                folder, facts, plan.message, case.arm, case.caller, case.kb, repeat=plan.repeat
+            )
+    run = CaseRun(
+        case_id=facts.case_id,
+        arm=case.arm.name,
+        repeat=plan.repeat,
+        stop_reason=stop,
+        turns=tuple(case.turns),
+        events=tuple(case.events),
+        end_state=_end_state(env),
+        sandbox_runs=tuple(env.state.sandbox_runs),
+        pauses=pauses,
+    )
+    env.db.close()
+    return run
+
+
+def _snapshot(
+    case: _Case, paused: Paused, pauses: tuple[dict[str, object], ...]
+) -> checkpoint.Snapshot:
+    return checkpoint.Snapshot(
+        case_id=case.env.case_id,
+        arm=case.arm.name,
+        index=paused.index,
+        pending=[c.model_dump(mode="json") for c in paused.pending],
+        history=[m.model_dump(mode="json") for m in case.history],
+        turns=[t.model_dump(mode="json") for t in case.turns],
+        events=[e.model_dump(mode="json") for e in case.events],
+        checked=sorted([a, b] for a, b in case.checked),
+        input_total=case.input_total,
+        pauses=list(pauses),
+        state=asdict(case.env.state),
+    )
+
+
+def _prepare(
+    facts: CaseFacts,
+    message: str,
+    arm: Arm,
+    caller: ModelCaller,
+    kb: KnowledgeBase,
+    repeat: int,
+    memory: MemoryStore | None,
+    runner: CodeRunner | None,
+) -> tuple[_Case, _Plan]:
     env = CaseEnv.open(facts)
     caps = caps_for(arm, facts.kind)
     email = str(env.customer()["email"])
@@ -195,25 +332,7 @@ def run_case(
         cache_salt=f"repeat-{repeat}" if repeat else None,
     )
     today, names = env.policy.as_of.isoformat(), ", ".join(t.name for t in tools)
-    try:
-        stop = _drive(case, base, system, caps, facts.case_id, today, names)
-    except InvalidRequestError:
-        # The provider refused a request (a moderation flag): the case ends unresolved.
-        stop = "rejected"
-    run = CaseRun(
-        case_id=facts.case_id,
-        arm=arm.name,
-        repeat=repeat,
-        stop_reason=stop,
-        turns=tuple(case.turns),
-        events=tuple(case.events),
-        end_state=_end_state(env),
-        sandbox_runs=tuple(env.state.sandbox_runs),
-    )
-    env.db.close()
-    if memory is not None:
-        run = _remember_case(case, base, message, run)
-    return run
+    return case, _Plan(base, system, caps, today, names, message, repeat)
 
 
 def offered_tools(arm: Arm) -> tuple[str, ...]:
@@ -268,54 +387,58 @@ def _remember_case(case: _Case, base: GenerationRequest, message: str, run: Case
 
 def _drive(
     case: _Case,
-    base: GenerationRequest,
-    system: str,
-    caps: Caps,
-    case_id: str,
-    today: str,
-    names: str,
+    plan: _Plan,
+    start: int = 0,
+    pending: tuple[ToolCall, ...] | None = None,
 ) -> StopReason:
-    arm, env = case.arm, case.env
+    """The loop, from turn `start`. With `pending` (E11's resume), the paused turn's remaining
+    tool calls run first, with no new model call for that turn."""
+    arm, env, base, caps, today = case.arm, case.env, plan.base, plan.caps, plan.today
+    system = plan.system
     if arm.pattern == "plan_execute":
-        plan = case.call(plan_request(base, case.history[0], today, names), 0, "plan")
-        system = f"{system}\nYOUR PLAN\n{plan.text.strip()}\n"
+        made = case.call(plan_request(base, case.history[0], today, plan.names), 0, "plan")
+        system = f"{system}\nYOUR PLAN\n{made.text.strip()}\n"
     replanned = False
     stop: StopReason = "cap_turns"
     original = case.history[0]
-    for index in range(caps.max_turns):
+    for index in range(start, caps.max_turns):
         env.state.turn = index
-        metadata = {"case_id": case_id, "arm": arm.name, "turn": str(index)}
-        if arm.context == "compact" and needs_compacting(case.history, arm.history_budget):
-            ask = compact_request(base, case.history, today, index)
-            pad = case.call(ask, index, "compact")
-            case.history[:] = compacted(original, pad.text)
-        shown = case.history
-        if arm.context == "truncate":
-            shown = truncated(case.history, arm.history_budget)
-        request = base.model_copy(
-            update={"system": system, "messages": tuple(shown), "metadata": metadata}
-        )
-        result = case.call(request, index)
-        if not result.tool_calls:
-            stop = "length" if result.finish_reason == "length" else "no_tool_call"
-            break
-        case.history.append(
-            Message(role="assistant", text=result.text, tool_calls=result.tool_calls)
-        )
-        if len(case.events) + len(result.tool_calls) > caps.max_tool_calls:
-            stop = "cap_tool_calls"
-            break
+        metadata = {"case_id": env.case_id, "arm": arm.name, "turn": str(index)}
+        if pending is not None:
+            calls, pending, request = pending, None, None
+        else:
+            if arm.context == "compact" and needs_compacting(case.history, arm.history_budget):
+                ask = compact_request(base, case.history, today, index)
+                pad = case.call(ask, index, "compact")
+                case.history[:] = compacted(original, pad.text)
+            shown = case.history
+            if arm.context == "truncate":
+                shown = truncated(case.history, arm.history_budget)
+            request = base.model_copy(
+                update={"system": system, "messages": tuple(shown), "metadata": metadata}
+            )
+            result = case.call(request, index)
+            if not result.tool_calls:
+                stop = "length" if result.finish_reason == "length" else "no_tool_call"
+                break
+            case.history.append(
+                Message(role="assistant", text=result.text, tool_calls=result.tool_calls)
+            )
+            if len(case.events) + len(result.tool_calls) > caps.max_tool_calls:
+                stop = "cap_tool_calls"
+                break
+            calls = result.tool_calls
         before = len(case.events)
-        if _run_calls(case, request, index, result.tool_calls, today):
+        if _run_calls(case, request, index, calls, today):
             stop = "crash"
             break
         if env.all_closed():
             stop = "closed"
             break
         failed = any(e.outcome != "ok" for e in case.events[before:])
-        if arm.pattern == "plan_execute" and failed and not replanned:
+        if arm.pattern == "plan_execute" and failed and not replanned and request is not None:
             replanned = True
-            ask = replan_request(request, case.history, today, names)
+            ask = replan_request(request, case.history, today, plan.names)
             revised = case.call(ask, index, "replan")
             case.history.append(user(f"Revised plan:\n{revised.text.strip()}"))
         if case.input_total > caps.max_input_tokens:
@@ -338,11 +461,14 @@ def _turn(index: int, result, source: str, step: str = "act") -> Turn:
     )
 
 
-def _run_calls(case: _Case, request: GenerationRequest, index: int, calls, today: str) -> bool:
-    """Run each call and append its result. True if the run must stop (crash arm)."""
+def _run_calls(
+    case: _Case, request: GenerationRequest | None, index: int, calls, today: str
+) -> bool:
+    """Run each call and append its result. True if the run must stop (crash arm). E11: a
+    request for approval in an arm that pauses raises Paused with it and the calls after it."""
     arm, env = case.arm, case.env
     names = real_names(arm.descriptions)
-    for call in calls:
+    for position, call in enumerate(calls):
         name = names.get(call.name, call.name)
         outcome = None
         try:
@@ -360,6 +486,8 @@ def _run_calls(case: _Case, request: GenerationRequest, index: int, calls, today
                 result = read_reference(args)
             elif objected := _check(case, request, index, call, name, today):
                 result, outcome = objected, "objected"
+            elif _pauses(case, name):
+                raise Paused(index, tuple(calls[position:]))
             else:
                 result = run_tool(env, case.kb, case.rules, name, args, case.runner)
         outcome = outcome or _outcome(result)
@@ -380,9 +508,23 @@ def _run_calls(case: _Case, request: GenerationRequest, index: int, calls, today
     return False
 
 
+def _pauses(case: _Case, name: str) -> bool:
+    """Whether this call pauses the case: an approval request, unless the case has just
+    resumed at this very call."""
+    if not (case.arm.pause_for_approval and name == APPROVAL):
+        return False
+    if case.resuming:
+        case.resuming = False
+        return False
+    return True
+
+
+APPROVAL = "request_approval"
+
+
 def _check(case: _Case, request, index: int, call, name: str, today: str) -> dict | None:
     """E4's reflect pattern: the objection to a write action, or None to let it run."""
-    if case.arm.pattern != "reflect" or name not in WRITE_TOOLS:
+    if case.arm.pattern != "reflect" or name not in WRITE_TOOLS or request is None:
         return None
     key = check_key(name, call.arguments_json)
     if key in case.checked:

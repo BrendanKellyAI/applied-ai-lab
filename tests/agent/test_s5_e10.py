@@ -14,7 +14,7 @@ import pytest
 import yaml
 
 from lab.agent.caller import ModelCaller
-from lab.agent.config import Arm, ModelSettings, load_experiment
+from lab.agent.config import Arm, Harness, ModelSettings, load_experiment
 from lab.agent.env import CaseEnv
 from lab.agent.instructions import TELEMETRY, system_prompt, telemetry_guide
 from lab.agent.kb import REPO, KeywordKB
@@ -233,7 +233,7 @@ def test_both_arms_run_with_the_later_episodes_harness_and_the_same_prompt():
         arms = {a.name: a for a in load_experiment(EPISODE / name).arms}
         assert list(arms) == ["read", "sandbox"]
         for arm in arms.values():
-            assert arm.harness.model_dump() == reference["later_episodes_harness"]
+            assert arm.harness == Harness(**reference["later_episodes_harness"])
             assert arm.instructions == "telemetry" and arm.caps is not None
             assert arm.caps.max_input_tokens == 300_000
         assert arms["read"].telemetry_log == "inline" and arms["read"].sandbox is None
