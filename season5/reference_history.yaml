@@ -88,3 +88,21 @@
   reference_after: agent
   pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
   joined: false
+- episode: s5-e8-context-management
+  candidate: truncate
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E8 runs the 28 long cases, not the 236 test cases'
+  joined: false
+- episode: s5-e8-context-management
+  candidate: compact
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E8 runs the 28 long cases, not the 236 test cases'
+  joined: false
+- episode: s5-e8-context-management
+  candidate: compact-ref
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E8 runs the 28 long cases, not the 236 test cases'
+  joined: false

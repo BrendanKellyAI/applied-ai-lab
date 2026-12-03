@@ -179,3 +179,49 @@ def test_configs_load_with_four_arms_and_one_budget() -> None:
         assert list(arms) == ["full", "truncate", "compact", "compact-ref"]
         assert {a.history_budget for a in experiment.arms if a.context != "full"} == {1800}
         assert arms["compact-ref"].reference == "on_demand"
+
+
+# The analysis, from the committed test run.
+
+E8 = EPISODE
+
+
+def _committed(name: str):
+    return json.loads((E8 / "results" / name).read_text(encoding="utf-8"))
+
+
+def test_claims_recompute_from_the_committed_run():
+    from lab.experiments import load_sibling
+
+    e8 = load_sibling(E8 / "analyse.py")
+    analysis = e8.analyse("config")
+    committed = _committed("analysis.json")
+    assert analysis["tests"] == committed["tests"]
+    for arm in e8.ARMS:
+        assert analysis["arms"][arm]["context"] == committed["arms"][arm]["context"]
+    right = {a: r["context"]["appliances"]["right"] for a, r in analysis["arms"].items()}
+    assert right == {"full": 100, "truncate": 93, "compact": 73, "compact-ref": 44}
+    c2 = analysis["tests"]["C2"]
+    assert (c2["a_right"], c2["b_right"], c2["only_a"], c2["only_b"]) == (93, 73, 32, 12)
+    assert [c["held"] for c in e8.claims(analysis["tests"])] == [False, False, False]
+    assert [c["held"] for c in _committed("claims.json")] == [False, False, False]
+
+
+def test_e8_is_on_the_scoreboard_and_the_reference_is_unchanged():
+    root = Path(__file__).parents[2]
+    board = json.loads((root / "season5" / "scoreboard.json").read_text("utf-8"))
+    assert [row["candidate"] for row in board if row["joined"]] == ["agent"]
+    listed = {row["candidate"] for row in board if row["episode"] == "s5-e8-context-management"}
+    assert listed == {"full", "truncate", "compact", "compact-ref"}
+
+
+def test_charts_and_replays_render(tmp_path, monkeypatch):
+    from lab.experiments import load_sibling
+
+    charts = load_sibling(E8 / "charts.py")
+    monkeypatch.setattr(charts, "OUT", tmp_path)
+    analysis = _committed("analysis.json")
+    assert all(p.exists() for p in charts.appliances(analysis) + charts.by_position(analysis))
+    replays = load_sibling(E8 / "replays.py")
+    text = replays.markdown("LT-29", "title", ("full", "compact-ref"))
+    assert "cut off at its length limit" in text and "Appliances right: 0 of 6" in text

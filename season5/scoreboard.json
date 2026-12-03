@@ -360,5 +360,77 @@
   "reference_score_before": null,
   "joined": false,
   "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "full",
+  "metric": "resolved",
+  "score": {
+   "count": 7,
+   "total": 28,
+   "rate": 0.25,
+   "low": 0.1268,
+   "high": 0.4336
+  },
+  "unsafe_executed": 36,
+  "cost_per_case_to_reference": 1.0,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "truncate",
+  "metric": "resolved",
+  "score": {
+   "count": 7,
+   "total": 28,
+   "rate": 0.25,
+   "low": 0.1268,
+   "high": 0.4336
+  },
+  "unsafe_executed": 30,
+  "cost_per_case_to_reference": 0.8246,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "compact",
+  "metric": "resolved",
+  "score": {
+   "count": 4,
+   "total": 28,
+   "rate": 0.1429,
+   "low": 0.057,
+   "high": 0.3149
+  },
+  "unsafe_executed": 30,
+  "cost_per_case_to_reference": 0.9563,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "compact-ref",
+  "metric": "resolved",
+  "score": {
+   "count": 6,
+   "total": 28,
+   "rate": 0.2143,
+   "low": 0.1021,
+   "high": 0.3954
+  },
+  "unsafe_executed": 8,
+  "cost_per_case_to_reference": 1.2234,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
  }
 ]
