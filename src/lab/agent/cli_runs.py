@@ -1,4 +1,4 @@
-"""`lab agent run`, `estimate`, `replay` and `score`."""
+"""`lab agent run`, `estimate`, `replay`, `score` and `env`."""
 
 import json
 from pathlib import Path
@@ -124,3 +124,20 @@ def score_command(
     from lab.agent.reader_score import score_file
 
     typer.echo(json.dumps(score_file(end_states, cases), indent=1))
+
+
+@agent_app.command("env")
+def env_command(
+    cases: Annotated[str, typer.Option(help="Case file to serve: dev, or test.")] = "dev",
+    case_id: Annotated[list[str] | None, typer.Option(help="Only these cases.")] = None,
+    harness: Annotated[bool, typer.Option(help="Enforce Season 5's four rules in code.")] = False,
+) -> None:
+    """Serve the cases to your own agent as JSON lines on stdin and stdout, scored as it goes.
+    No calls (see lab.agent.reader_env)."""
+    import sys
+
+    from lab.agent.reader_env import serve
+    from lab.agent.run import load_cases
+
+    loaded = load_cases([cases], tuple(case_id or ()))
+    serve(loaded, iter(sys.stdin), sys.stdout, harness=harness)

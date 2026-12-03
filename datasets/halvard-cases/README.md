@@ -40,3 +40,31 @@ with no model calls. A test checks the rebuild matches the committed files byte 
 | `long-test`, `long-dev` | 30, 10 (four to six appliances each) | E8 |
 
 Case kinds, tags and the expected end state format are in `src/lab/agent/case_model.py`.
+
+## Run your own agent on the cases
+
+Your agent can be in any language. Nothing here calls a model: your agent makes its own calls,
+and the environment runs the tools and scores the result.
+
+**Act through the tools** with `lab agent env`, JSON lines on stdin and stdout:
+
+```bash
+your-agent | uv run lab agent env --cases dev | your-agent   # or wire the two pipes yourself
+```
+
+- For each case the environment writes `{"case_id", "message", "attachments", "tools"}`; the
+  tools are the nine the reference agent has, with their JSON schemas.
+- Your agent writes one line per tool call, `{"tool": "check_warranty", "arguments": {...}}`,
+  and reads `{"result": {...}}` back.
+- The case ends when every appliance is closed with `close_case`, or when your agent writes
+  `{"done": true}`. The environment writes the case's score: resolved, what was wrong, and any
+  unsafe action executed. After the last case it writes a summary.
+- `--case-id D-001` serves one case; `--harness` enforces Season 5's four rules in code, as every
+  arm did from E10. Search uses the keyword knowledge base, so it makes no calls either.
+
+**Or just give decisions** with `lab agent score`: one JSON line per case,
+`{"case_id": "D-001", "outcomes": [{"serial": "...", "decision": "...", "reason": "...",
+"amount": null}]}`, then `uv run lab agent score answers.jsonl --cases dev`. This checks
+decisions, reasons and amounts only; the bookings, refunds and approvals need the environment.
+
+Use the dev cases while you build. The test cases are for one final run.
