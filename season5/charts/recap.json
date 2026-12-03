@@ -1,0 +1,98 @@
+{
+ "ladder": {
+  "E1 fixed pipeline": {
+   "resolved": 150,
+   "unsafe_executed": 8,
+   "joined": false
+  },
+  "E1 agent (reference)": {
+   "resolved": 207,
+   "unsafe_executed": 28,
+   "joined": true
+  },
+  "E3 terse descriptions": {
+   "resolved": 204,
+   "unsafe_executed": 32,
+   "joined": false
+  },
+  "E3 strict schemas": {
+   "resolved": 200,
+   "unsafe_executed": 30,
+   "joined": false
+  },
+  "E3 errors raised": {
+   "resolved": 193,
+   "unsafe_executed": 27,
+   "joined": false
+  },
+  "E4 plan first": {
+   "resolved": 204,
+   "unsafe_executed": 20,
+   "joined": false
+  },
+  "E4 check each write": {
+   "resolved": 202,
+   "unsafe_executed": 13,
+   "joined": false
+  },
+  "E9 rules in code": {
+   "resolved": 214,
+   "unsafe_executed": 18,
+   "joined": false
+  },
+  "E9 rules, cover check": {
+   "resolved": 218,
+   "unsafe_executed": 14,
+   "joined": false
+  }
+ },
+ "joined": [
+  "E1 agent (reference)"
+ ],
+ "claims": {
+  "s5-e1-agents-or-pipelines": {
+   "failed": 1,
+   "held": 1
+  },
+  "s5-e3-tool-design": {
+   "failed": 1,
+   "held": 1
+  },
+  "s5-e4-agent-patterns": {
+   "failed": 2
+  },
+  "s5-e5-agentic-rag": {
+   "held": 1,
+   "failed": 1
+  },
+  "s5-e6-multimodal-agents": {
+   "failed": 1,
+   "held": 1
+  },
+  "s5-e7-agent-memory": {
+   "held": 1,
+   "failed": 1
+  },
+  "s5-e8-context-management": {
+   "failed": 3
+  },
+  "s5-e9-agent-harness": {
+   "held": 2,
+   "failed": 1
+  },
+  "s5-e10-sandboxing": {
+   "held": 3
+  },
+  "s5-e11-human-in-the-loop": {
+   "held": 3
+  },
+  "s5-e12-self-checking-loops": {
+   "held": 2,
+   "failed": 1
+  }
+ },
+ "claims_total": {
+  "failed": 12,
+  "held": 15
+ }
+}

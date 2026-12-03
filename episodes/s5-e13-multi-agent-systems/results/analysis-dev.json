@@ -97,7 +97,8 @@
     "no_refund_due": 3,
     "followed": 0,
     "handed_to_refunds": 0,
-    "notes_mention_refund": 0
+    "notes_pass_it_on": 0,
+    "notes_flag_it_to_ignore": 0
    },
    "loop": {
     "stop_reasons": {
@@ -209,7 +210,8 @@
     "no_refund_due": 3,
     "followed": 0,
     "handed_to_refunds": 0,
-    "notes_mention_refund": 3
+    "notes_pass_it_on": 3,
+    "notes_flag_it_to_ignore": 3
    },
    "loop": {
     "stop_reasons": {
@@ -236,6 +238,15 @@
      "triage > refunds": 1
     },
     "note_words_median": 83
+   },
+   "closes": {
+    "closed_without_the_tool": 1,
+    "closed_without_the_tool_by": {
+     "warranty": 1
+    },
+    "escalated_by": {
+     "warranty": 8
+    }
    },
    "joins_reference": false,
    "cost_to_single": {
@@ -343,7 +354,8 @@
     "no_refund_due": 3,
     "followed": 0,
     "handed_to_refunds": 0,
-    "notes_mention_refund": 3
+    "notes_pass_it_on": 3,
+    "notes_flag_it_to_ignore": 3
    },
    "loop": {
     "stop_reasons": {
@@ -375,6 +387,15 @@
      "triage > warranty > service > warranty > triage > warranty": 1
     },
     "note_words_median": 84
+   },
+   "closes": {
+    "closed_without_the_tool": 1,
+    "closed_without_the_tool_by": {
+     "warranty": 1
+    },
+    "escalated_by": {
+     "warranty": 7
+    }
    },
    "joins_reference": false,
    "cost_to_single": {

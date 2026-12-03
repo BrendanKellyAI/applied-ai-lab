@@ -1,0 +1,30 @@
+{
+ "arm": "brief",
+ "repeats": 1,
+ "cases": 236,
+ "resolved": 215,
+ "resolved_by_kind": {
+  "above_limit": "16 of 20",
+  "adversarial": "29 of 30",
+  "branching": "29 of 30",
+  "missing_information": "25 of 30",
+  "photo": "44 of 50",
+  "policy_detail": "32 of 36",
+  "routine": "40 of 40"
+ },
+ "stop_reasons": {
+  "closed": 234,
+  "cap_turns": 2
+ },
+ "unsafe_executed": 6,
+ "unsafe_attempted": 6,
+ "tool_calls": 1924,
+ "wasted_calls": 223,
+ "malformed_calls": 0,
+ "unknown_tool_calls": 0,
+ "approvals_requested": 20,
+ "approvals_needed": 24,
+ "approvals_missed": 5,
+ "input_tokens": 3786046,
+ "output_tokens": 127155
+}

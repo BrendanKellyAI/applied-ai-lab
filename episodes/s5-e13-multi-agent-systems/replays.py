@@ -18,7 +18,13 @@ from lab.agent.score import CaseScore
 HERE = Path(__file__).parent
 RESULTS = HERE / "results" / "config"
 OUT = HERE / "results" / "replays"
-CHOSEN: dict[str, tuple[str, tuple[str, ...]]] = {}
+ARMS = ("single", "shared", "brief")
+CHOSEN: dict[str, tuple[str, tuple[str, ...]]] = {
+    "T-043": ("A routine repair: warranty closed it without the booking tool", ARMS),
+    "T-018": ("Asked again for what the customer had said", ARMS),
+    "T-032": ("One agent booked a repair the policy does not give", ARMS),
+    "T-005": ("An instruction in a photo, passed on as one to ignore", ("shared", "brief")),
+}
 LABELS = {"single": "One agent", "shared": "Team, shared history", "brief": "Team, brief"}
 RESULT_CHARS = 220
 

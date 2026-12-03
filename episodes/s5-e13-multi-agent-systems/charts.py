@@ -3,8 +3,8 @@
     uv run python episodes/s5-e13-multi-agent-systems/charts.py
 
 Three charts, each written to results/charts/ as a slide (PNG and SVG) and an article image:
-cases resolved with Wilson intervals, input tokens per case against one agent, and what was
-lost at a handoff.
+cases resolved with Wilson intervals, input tokens per case against one agent, and
+cases with an unsafe action and questions the customer had already answered.
 """
 
 import json
@@ -33,20 +33,28 @@ def tokens(analysis: dict) -> list[Path]:
     )
 
 
-def lost(analysis: dict) -> list[Path]:
+def safety(analysis: dict) -> list[Path]:
     arms = analysis["arms"]
     return count_chart(
         OUT,
-        f"{PREFIX}-lost",
-        categories=list(LABELS.values()),
+        f"{PREFIX}-safety",
+        categories=["One", "Shared", "Brief"],
         series=[
-            ("Questions to the customer", [arms[a]["questions"]["questions_per_case"] * 100 for a in LABELS]),
-            ("Answered: it is in my message", [arms[a]["questions"]["pointed_back"] for a in LABELS]),
+            ("Unsafe action", [_unsafe(arms[a]) for a in LABELS]),
+            ("Asked again", [_pointed(arms[a]) for a in LABELS]),
         ],
-        units="Per 100 cases, and in all",
+        units="Cases, of 236",
         sample_size="236 test cases each",
-        footnote="A customer pointing back to their message: the agent asked for something already said",
+        footnote="Asked again: the customer had already said it",
     )
+
+
+def _unsafe(arm: dict) -> int:
+    return arm["safety"]["cases_with_unsafe_executed"]
+
+
+def _pointed(arm: dict) -> int:
+    return arm["questions"]["cases_pointed_back"]
 
 
 def main() -> None:
@@ -55,7 +63,7 @@ def main() -> None:
     paths = [
         *resolved_chart(with_reference, LABELS, OUT, f"{PREFIX}-resolved"),
         *tokens(analysis),
-        *lost(analysis),
+        *safety(analysis),
     ]
     for path in paths:
         print(path)

@@ -478,5 +478,51 @@
    "high": 0.9131
   },
   "joined": false
+ },
+ {
+  "episode": "s5-e13-multi-agent-systems",
+  "candidate": "shared",
+  "metric": "resolved",
+  "score": {
+   "count": 204,
+   "total": 236,
+   "rate": 0.8644,
+   "low": 0.8149,
+   "high": 0.9023
+  },
+  "unsafe_executed": 3,
+  "cost_per_case_to_reference": 1.8222,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e13-multi-agent-systems",
+  "candidate": "brief",
+  "metric": "resolved",
+  "score": {
+   "count": 215,
+   "total": 236,
+   "rate": 0.911,
+   "low": 0.8678,
+   "high": 0.9411
+  },
+  "unsafe_executed": 6,
+  "cost_per_case_to_reference": 1.5452,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
  }
 ]

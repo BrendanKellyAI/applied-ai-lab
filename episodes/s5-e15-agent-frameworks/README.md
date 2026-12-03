@@ -28,7 +28,7 @@ docstrings. Each part was built for one episode and tested there.
 | Finish test and stops | E12 | 230 (`finish.py`) | Correct diagnoses 35 to 45 of 45 |
 | Memory between cases | E7 | 212 (`memory.py`, `lessons.py`) | 40 against 30 of 50 memory cases |
 | Context for long cases | E8 | 191 (`context.py`) | None beat keeping the whole history |
-| Handoffs between agents | E13 | 146 (`team.py`) and about 30 of the loop | See E13 |
+| Handoffs between agents | E13 | 146 (`team.py`) and about 30 of the loop | A team resolved 204 or 215 against one agent's 218, at 1.5 times the tokens |
 | Cache, replay and audit | all | 210 (`cache.py`, `caller.py`) and the audit log | Every run replayable at no cost |
 
 The loop, with every episode's options, is 602 lines (`loop.py`). Most of it is the plumbing

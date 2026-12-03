@@ -16,8 +16,8 @@ from lab.agent.run import load_cases
 from lab.agent.score import score_case
 from lab.cache import ResponseCache
 from lab.providers.base import GenerationRequest
-from lab.providers.mock import MockProvider, MockReply
 from lab.providers.messages import ToolCall
+from lab.providers.mock import MockProvider, MockReply
 
 REPO = Path(__file__).parents[2]
 EPISODE = REPO / "episodes" / "s5-e13-multi-agent-systems"
@@ -114,7 +114,9 @@ def test_a_tool_the_agent_lacks_is_refused(tmp_path):
     serial = case.facts.appliances[0].serial
     refund = {"serial": serial, "amount": 10.0, "kind": "early_refund"}
     run = _run(case, _arm("shared"), tmp_path, _scripted([("issue_refund", refund)]))
-    assert json.loads(run.events[0].result_json) == {"error": "there is no tool called issue_refund"}
+    assert json.loads(run.events[0].result_json) == {
+        "error": "there is no tool called issue_refund"
+    }
     assert not run.end_state["refunds"]
 
 
@@ -169,3 +171,41 @@ def test_configs_differ_only_in_the_team():
         for arm in arms.values():
             assert arm.harness == Harness(**reference["later_episodes_harness"])
             assert arm.model_copy(update={"name": e9.name, "team": "none"}) == e9
+
+
+# The write-up: the committed run recomputes, and the charts and replays render.
+
+
+def _committed(name: str):
+    return json.loads((EPISODE / "results" / name).read_text(encoding="utf-8"))
+
+
+def test_claims_recompute_from_the_committed_run():
+    from lab.experiments import load_sibling
+
+    e13 = load_sibling(EPISODE / "analyse.py")
+    analysis = e13.analyse("config")
+    assert analysis["tests"] == _committed("analysis.json")["tests"]
+    resolved = {a: r["resolved"]["resolved"] for a, r in analysis["arms"].items()}
+    assert resolved == {"single": 218, "shared": 204, "brief": 215}
+    assert [c["held"] for c in e13.claims(analysis)] == [False, True, False]
+    assert [c["held"] for c in _committed("claims.json")] == [False, True, False]
+
+
+def test_e13_rows_did_not_join_the_reference():
+    board = json.loads((REPO / "season5" / "scoreboard.json").read_text("utf-8"))
+    rows = [r for r in board if r["episode"] == "s5-e13-multi-agent-systems"]
+    assert [(r["candidate"], r["joined"]) for r in rows] == [("shared", False), ("brief", False)]
+    assert [r["candidate"] for r in board if r["joined"]] == ["agent"]
+
+
+def test_charts_and_replays_render(tmp_path, monkeypatch):
+    from lab.experiments import load_sibling
+
+    charts = load_sibling(EPISODE / "charts.py")
+    monkeypatch.setattr(charts, "OUT", tmp_path)
+    analysis = _committed("analysis.json")
+    assert all(p.exists() for p in [*charts.tokens(analysis), *charts.safety(analysis)])
+    replays = load_sibling(EPISODE / "replays.py")
+    text = replays.markdown("T-043", "title", ("shared",))
+    assert "**Handed to warranty.**" in text and "**Not resolved.**" in text
