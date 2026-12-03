@@ -48,7 +48,8 @@ def rerank_billed(folder: Path) -> Billed:
     if not path.exists():
         return Billed(0, 0, 0, 0)
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-    results = [row["result"] for row in rows]
+    # A call the provider refused (a moderation flag) has no result and bills nothing.
+    results = [row["result"] for row in rows if row.get("result") is not None]
     return Billed(
         len(results),
         sum(r["input_tokens"] for r in results),
