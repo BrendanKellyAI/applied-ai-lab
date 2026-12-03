@@ -38,6 +38,8 @@ class CaseState:
     questions: list[tuple[str, str]] = field(default_factory=list)
     pushed_back: bool = False
     turn: int = 0
+    # E9's checked_cover rule: the last successful warranty check for each serial.
+    checks: dict[str, dict[str, object]] = field(default_factory=dict)
 
 
 @dataclass

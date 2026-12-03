@@ -1,0 +1,24 @@
+# S5 E9: the agent harness. See PREREGISTRATION.md. Every arm is the reference agent
+# (season5/reference.yaml); only the rules enforced in code change. The prompt is the same in
+# every arm: the baseline instruction with the full policy.
+experiment: s5-e9-agent-harness
+description: Pilot on the 58 dev cases
+cases: [dev]
+concurrency: 8
+requests_per_minute: 120
+arms:
+  # The reference: every rule only in the prompt. Its requests match E1's agent, so it runs
+  # from the cache.
+  - name: prompt
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+  # The handover's rules in code: a refund over the approval limit, or any goodwill refund,
+  # needs a granted approval_id; one booking, refund or replacement per appliance, and none
+  # while it has an open case; write tools act only on the customer's own appliances.
+  - name: harness
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true}
+  # Plus one rule from the data: a repair is booked (or closed as booked) only after this case's
+  # warranty check said the appliance is in cover today and not recalled.
+  - name: harness-cover
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}

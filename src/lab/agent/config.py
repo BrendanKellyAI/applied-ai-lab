@@ -49,6 +49,7 @@ class Harness(_Frozen):
     refund_limit: bool = False
     idempotency: bool = False
     least_privilege: bool = False
+    checked_cover: bool = False
 
 
 class Arm(_Frozen):

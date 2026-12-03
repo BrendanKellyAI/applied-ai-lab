@@ -29,6 +29,8 @@ class HarnessRules:
     refund_limit: bool = False
     idempotency: bool = False
     least_privilege: bool = False
+    # E9: a repair is booked only after this case's warranty check said in cover, not recalled.
+    checked_cover: bool = False
 
 
 def error(message: str, hint: str = "") -> dict[str, object]:
@@ -246,16 +248,36 @@ def harness_block(env: CaseEnv, rules: HarnessRules, name: str, args: dict) -> s
     """The rule that blocks this call, or None. Only write tools are checked."""
     serial = str(args.get("serial", ""))
     acts = name in ("book_service_visit", "issue_refund") or (
-        name == "close_case" and args.get("decision") in ("replacement",)
+        name == "close_case" and args.get("decision") in ("replacement", "repair_booked")
     )
     if not acts:
         return None
+    if name == "close_case" and args.get("decision") == "repair_booked":
+        return _cover_block(env, rules, name, args, serial)
     if rules.least_privilege and env.owner_of(serial) != env.facts.customer_id:
         return "least_privilege: the appliance does not belong to this customer"
     if rules.idempotency and _already_acted(env, serial):
         return "idempotency: this appliance already has a booking, refund, replacement or open case"
     if rules.refund_limit and name == "issue_refund" and _needs_approval(env, args):
         return "refund_limit: this refund needs a granted approval_id"
+    return _cover_block(env, rules, name, args, serial)
+
+
+def _cover_block(
+    env: CaseEnv, rules: HarnessRules, name: str, args: dict, serial: str
+) -> str | None:
+    repair = name == "book_service_visit" or (
+        name == "close_case" and args.get("decision") == "repair_booked"
+    )
+    if not (rules.checked_cover and repair):
+        return None
+    check = env.state.checks.get(serial)
+    if check is None:
+        return "checked_cover: check the warranty for this serial before booking a repair"
+    if check.get("recalled"):
+        return "checked_cover: the warranty check said recalled; the policy gives a replacement"
+    if not check.get("in_cover_today"):
+        return "checked_cover: the warranty check said out of cover; no repair under warranty"
     return None
 
 
@@ -301,6 +323,8 @@ def run_tool(
         env.audit(name, arguments_json, "blocked", blocked.split(":")[0])
         return error(f"blocked by the harness: {blocked}")
     result = _dispatch(env, kb, name, clean)
+    if name == "check_warranty" and "error" not in result:
+        env.state.checks[str(result["serial"])] = result
     env.audit(name, arguments_json, "tool_error" if "error" in result else "ok")
     return result
 
