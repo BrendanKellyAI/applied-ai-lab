@@ -99,7 +99,12 @@ def _refund_with_approval(appliance: Appliance, outcome: ExpectedOutcome) -> Ste
 Approvals = Literal["policy", "every", "never"]
 
 
-def path(facts: CaseFacts, code_tool: bool = False, approvals: Approvals = "policy") -> list[Step]:
+def path(
+    facts: CaseFacts,
+    code_tool: bool = False,
+    approvals: Approvals = "policy",
+    result: bool = False,
+) -> list[Step]:
     """The case's correct path; with E10's code tool, an analysis of each attached log. E11:
     approval asked for by policy, before every refund, or never (a refund that needs it is
     escalated instead)."""
@@ -110,7 +115,8 @@ def path(facts: CaseFacts, code_tool: bool = False, approvals: Approvals = "poli
     steps.append(_fixed("read_past_cases", {"customer_email": email}))
     for appliance, outcome in zip(facts.appliances, facts.expected, strict=True):
         if code_tool and appliance.telemetry:
-            steps.append(_fixed("analyse_telemetry", {"code": ANALYSIS_CODE}))
+            code = ANALYSIS_CODE + (oracle_result(appliance.telemetry) if result else "")
+            steps.append(_fixed("analyse_telemetry", {"code": code}))
         steps.extend(_appliance_steps(appliance, outcome, approvals))
     return steps
 
@@ -175,7 +181,8 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
             done += dropped_count(history[0].text) + _steps_done(history[0].text)
         offered = {tool.name for tool in request.tools or ()}
         code_tool = bool(offered & {"analyse_telemetry", "analyse"})
-        steps = path(facts, code_tool, _approvals(request, offered))
+        wants_result = FINISHING in (request.system or "")
+        steps = path(facts, code_tool, _approvals(request, offered), wants_result)
         if done >= len(steps):
             return MockReply(text="All done.")
         name, args = steps[done](history)
@@ -194,6 +201,19 @@ def _approvals(request: GenerationRequest, offered: set[str]) -> Approvals:
 
 
 EVERY_REFUND = "Request approval before every refund"
+FINISHING = "FINISHING AN ANALYSIS"
+
+
+def oracle_result(log: str) -> str:
+    """E12: a last line for the oracle's analysis printing the right RESULT, from the truth file."""
+    from lab.agent.finish import TRUTH, findings
+
+    rows = (json.loads(line) for line in TRUTH.read_text(encoding="utf-8").splitlines())
+    truth = next(r for r in rows if r["path"] == log)
+    counts = dict.fromkeys(findings(truth["product_line"]), 0)
+    counts[truth["signature"]] = truth["events"]
+    line = "RESULT " + json.dumps({"readings": truth["readings"], "counts": counts})
+    return f"\nprint({line!r})\n"
 
 
 def _steps_done(text: str) -> int:

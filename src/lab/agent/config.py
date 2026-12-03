@@ -101,6 +101,13 @@ class Arm(_Frozen):
     # E11: each approval request pauses the case: its state is written to disk, and the case
     # resumes from that file, with fresh objects, once the approver has decided.
     pause_for_approval: bool = False
+    # E12: the finish test on closing an appliance with a log (lab.agent.finish): off; run and
+    # recorded only; enforced, with the bare assertion as feedback; or enforced, with what
+    # failed, what was expected and earlier failures. Also how many analyses a case may run,
+    # and whether the same failure twice in a row stops the case.
+    finish_test: Literal["off", "measure", "raw", "structured"] = "off"
+    max_analyses: int | None = Field(default=None, gt=0)
+    stop_on_stall: bool = False
 
 
 class AgentExperiment(_Frozen):

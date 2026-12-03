@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from lab.agent.env import CaseEnv
+from lab.agent.finish import result_line
 from lab.agent.kb import REPO, KnowledgeBase
 from lab.agent.people import approve, customer_reply, push_back
 from lab.agent.policy import cover_end
@@ -361,7 +362,12 @@ def analyse_telemetry(env: CaseEnv, runner: CodeRunner | None, code: str) -> dic
     if len(code) > CODE_LIMIT:
         return error(f"the code is over {CODE_LIMIT} characters", "write a shorter analysis")
     result = runner(code, REPO / logs[0])
-    env.state.sandbox_runs.append(result.record())
+    record = result.record()
+    # E12: the last RESULT line the analysis printed, for the finish test.
+    line = result_line(result.stdout)
+    if line is not None:
+        record["result_line"] = line
+    env.state.sandbox_runs.append(record)
     return result.for_model()
 
 

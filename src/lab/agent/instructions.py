@@ -51,7 +51,7 @@ their later cases are handled, store it with remember_fact.
 )
 
 
-def telemetry_guide() -> str:
+def telemetry_guide(names: bool = False) -> str:
     """E10: what each product line's log records, its normal ranges, and the findings a log can
     show, from the generator's own fault model (lab.agent.telemetry), so the rules are the
     ones the logs were made with. The same in every E10 arm."""
@@ -66,7 +66,8 @@ def telemetry_guide() -> str:
         lines.append(f"- {name}: normal readings {channels}.")
         for sig in spec["signatures"]:  # type: ignore[attr-defined]
             meaning = f"exclusion ({sig.exclusion})" if sig.exclusion else "a genuine defect"
-            lines.append(f"  - {sig.rule}: {meaning}.")
+            named = f"{sig.name}: " if names else ""
+            lines.append(f"  - {named}{sig.rule}: {meaning}.")
     return "\n".join(lines)
 
 
@@ -101,6 +102,18 @@ the customer a colleague will complete the refund. Issue refunds that need no ap
 """
 )
 
+# E12: E10's instructions, plus the RESULT line every analysis prints for the finish test.
+TELEMETRY_CHECK = (
+    TELEMETRY
+    + """
+FINISHING AN ANALYSIS
+End every analysis by printing one line, in this form:
+RESULT {{"readings": <readings parsed>, "counts": {{"<finding>": <readings meeting its rule>}}}}
+with a count for every finding of the product's line, by the names in the guide below. Your
+decision must follow your counts.
+"""
+)
+
 INSTRUCTIONS = {
     "baseline": BASELINE,
     "ask_every": ASK_EVERY,
@@ -109,6 +122,7 @@ INSTRUCTIONS = {
     "recall": RECALL,
     "remember": REMEMBER,
     "telemetry": TELEMETRY,
+    "telemetry_check": TELEMETRY_CHECK,
 }
 
 
@@ -126,6 +140,8 @@ def system_prompt(
     text = INSTRUCTIONS[name].format(today=env.policy.as_of.isoformat(), policy=policy)
     if name == "telemetry":
         text += telemetry_guide() + "\n"
+    if name == "telemetry_check":
+        text += telemetry_guide(names=True) + "\n"
     if lessons:
         rules = _repo_path(lessons).read_text(encoding="utf-8").strip()
         text += f"\nLESSONS FROM EARLIER CASES\n{rules}\n"

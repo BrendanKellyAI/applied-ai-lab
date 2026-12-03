@@ -42,6 +42,10 @@ class CaseState:
     checks: dict[str, dict[str, object]] = field(default_factory=dict)
     # E10: one record per sandbox run (exit code, blocks, stops, seconds).
     sandbox_runs: list[dict[str, object]] = field(default_factory=list)
+    # E12: each finish test on a close, and each failure's fingerprint in order ("" for a
+    # step that worked), for stall detection.
+    finish_checks: list[dict[str, object]] = field(default_factory=list)
+    failures: list[str] = field(default_factory=list)
 
 
 @dataclass

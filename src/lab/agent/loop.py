@@ -15,7 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from lab.agent import checkpoint
+from lab.agent import checkpoint, finish
 from lab.agent.caller import ModelCaller
 from lab.agent.case_model import CaseFacts
 from lab.agent.config import Arm, Caps, caps_for
@@ -63,6 +63,7 @@ StopReason = Literal[
     "crash",
     "length",
     "rejected",
+    "stalled",
 ]
 
 
@@ -105,6 +106,8 @@ class CaseRun(_Frozen):
     sandbox_runs: tuple[dict[str, object], ...] = ()
     # E11: one record per pause for approval (the turn, and the tool calls made before it).
     pauses: tuple[dict[str, object], ...] = ()
+    # E12: each finish test run on a close.
+    finish_checks: tuple[dict[str, object], ...] = ()
 
 
 # Sends of a refused request before its case ends as "rejected" (E3 and E4 amendment 2).
@@ -273,6 +276,7 @@ def _run(
         end_state=_end_state(env),
         sandbox_runs=tuple(env.state.sandbox_runs),
         pauses=pauses,
+        finish_checks=tuple(env.state.finish_checks),
     )
     env.db.close()
     return run
@@ -435,6 +439,9 @@ def _drive(
         if env.all_closed():
             stop = "closed"
             break
+        if arm.stop_on_stall and finish.stalled(env):
+            stop = "stalled"
+            break
         failed = any(e.outcome != "ok" for e in case.events[before:])
         if arm.pattern == "plan_execute" and failed and not replanned and request is not None:
             replanned = True
@@ -488,8 +495,11 @@ def _run_calls(
                 result, outcome = objected, "objected"
             elif _pauses(case, name):
                 raise Paused(index, tuple(calls[position:]))
+            elif refused := finish.before_tool(env, arm, name, args):
+                result = refused
             else:
                 result = run_tool(env, case.kb, case.rules, name, args, case.runner)
+                result = finish.after_tool(env, arm, name, result)
         outcome = outcome or _outcome(result)
         text = rename_in_text(json.dumps(result, ensure_ascii=False, default=str), arm.descriptions)
         case.events.append(
