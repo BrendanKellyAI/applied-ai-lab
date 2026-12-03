@@ -50,7 +50,7 @@ describes, not what we tested; "not checked" means the pages read did not cover 
 | Handoffs | You build them (E13) | Not checked (subagents in its Deep Agents) | `handoffs=[...]`, or agents as tools | Workflow agents and routing | AgentCore runs any of these frameworks |
 | Finish test | You write it (E12) | You write it | You write it (output guardrails) | You write it (callbacks) | You write it |
 | Tracing | Your audit log and replays | LangSmith (a separate service) | Trace viewer in OpenAI's dashboard | Logging, metrics and traces | AgentCore: OpenTelemetry to CloudWatch |
-| MCP | E14 | Not checked | Yes | MCP tools; an agent as an MCP server | Yes |
+| MCP | E14: two servers, official SDK, about 180 lines | Not checked | Yes | MCP tools; an agent as an MCP server | Yes |
 
 The managed platforms are Anthropic's Claude Managed Agents (in beta) and Amazon Bedrock
 AgentCore. A managed platform runs the loop, the sandbox and the state for you: you give up

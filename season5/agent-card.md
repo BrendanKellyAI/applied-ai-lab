@@ -5,7 +5,7 @@ team for each, and the final scoreboard, on one page. Each rule carries the evid
 Halvard Home's warranty cases. Halvard is invented; its numbers are one worked case, not a rule
 for your task.
 
-**Status: 3 December 2026.** E1 to E13 and E15 are in; E14 (MCP) is to come.
+**Status: 3 December 2026.** E1 to E15 are in.
 
 ## The season in one line
 
@@ -29,7 +29,7 @@ it: rules enforced in code, a sandbox, a finish test, approvals where the policy
 | E11 | Ask a human before actions that cost money or cannot be undone, and only then. Every approval removed comes back as an escalation. | By policy 218, never asking 199 with three times the human time | When our agent stops for a human, where does it wait, and could it pick up tomorrow? |
 | E12 | Define done as a test code can run, before the first action that writes. Feed back what failed, stop when the same failure repeats, cap the spend. | Diagnoses 35 to 45 of 45; resolved unmoved, the check came after the booking | How does our agent know it has finished, and what stops it when it has not? |
 | E13 | Use one agent until you can name a reason to split. Specialists pay only when jobs and permissions really differ; then hand over a brief and a protocol. | One agent 218, teams 204 and 215, at 1.5 times the tokens; unsafe cases 13, 3, 6 | Why is this several agents and not one, and what does each handoff lose? |
-| E14 | _To come._ | | |
+| E14 | Wrap a tool once in MCP when more than one agent or client needs it, and give each client only the servers it needs. | Over MCP, 928 of 928 requests and 236 of 236 cases identical to calling the tools directly | Which of our systems can an agent reach through MCP, and who decided which servers each client gets? |
 | E15 | Build the loop yourself until you know what you need; adopt a framework for the parts you would otherwise rebuild. The rules, the sandbox's limits and the finish test stay yours. | No framework run; documentation read 3 December 2026 | Which parts did we write, which did the framework give us, and could we replay yesterday's worst case? |
 
 ## Before an agent gets a tool that changes something
