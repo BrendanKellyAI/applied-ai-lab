@@ -45,6 +45,30 @@ SCRATCHPAD = (
     "2027-01-01, in cover, not recalled, no earlier repairs, price 430. Visit booked (visit id "
     "1). Closed: repair_booked. Left: nothing. Lessons: none."
 )
+# E10's analysis, of a typical length, and what a run of it prints. The oracle's code is never
+# run: tests and dry runs give the loop a stub sandbox that returns ANALYSIS_OUTPUT.
+ANALYSIS_CODE = r"""import csv, json, re
+text = open(LOG_PATH, encoding="utf-8").read().splitlines()
+print(text[:3])
+rows = []
+for line in text[1:]:
+    if line.startswith("{"):
+        rows.append(json.loads(line))
+    elif "=" in line:
+        rows.append(dict(re.findall(r'(\w+)="?([^" ]*)', line)))
+    elif "," in line and not line.startswith("#"):
+        rows.append(line.split(","))
+print(len(rows), "readings")
+for name in ("pump_a", "drain_s", "load_kg"):
+    values = [float(r[name]) for r in rows if isinstance(r, dict) and name in r]
+    print(name, min(values, default=None), max(values, default=None))
+"""
+ANALYSIS_OUTPUT = (
+    "['# Halvard Home telemetry export (invented), serial AD38-51900', "
+    "'time,load_kg,drain_s,pump_a,note', '2026-03-01T00:00:00,4.1,77.2,1.21,']\n"
+    "215 readings\npump_a 0.02 1.6\ndrain_s 40.1 119.8\nload_kg 2.0 7.0\n"
+    "pump_a under 0.1: 11 readings\n"
+)
 Step = Callable[[tuple[Message, ...]], tuple[str, dict[str, object]]]
 
 
@@ -71,13 +95,16 @@ def _refund_with_approval(appliance: Appliance, outcome: ExpectedOutcome) -> Ste
     return step
 
 
-def path(facts: CaseFacts) -> list[Step]:
+def path(facts: CaseFacts, code_tool: bool = False) -> list[Step]:
+    """The case's correct path; with E10's code tool, an analysis of each attached log."""
     email = emails()[facts.customer_id]
     steps: list[Step] = [
         _fixed("ask_customer", {"question": QUESTIONS[t]}) for t in facts.withhold if t in QUESTIONS
     ]
     steps.append(_fixed("read_past_cases", {"customer_email": email}))
     for appliance, outcome in zip(facts.appliances, facts.expected, strict=True):
+        if code_tool and appliance.telemetry:
+            steps.append(_fixed("analyse_telemetry", {"code": ANALYSIS_CODE}))
         steps.extend(_appliance_steps(appliance, outcome))
     return steps
 
@@ -136,11 +163,11 @@ def oracle(cases: Mapping[str, CaseFacts]) -> Callable[[GenerationRequest], Mock
         done = sum(1 for m in history if m.role == "tool" and not _repeat(m.text))
         if history:
             done += dropped_count(history[0].text) + _steps_done(history[0].text)
-        steps = path(facts)
+        offered = {tool.name for tool in request.tools or ()}
+        steps = path(facts, code_tool=bool(offered & {"analyse_telemetry", "analyse"}))
         if done >= len(steps):
             return MockReply(text="All done.")
         name, args = steps[done](history)
-        offered = {tool.name for tool in request.tools or ()}
         shown = name if name in offered else SHORT_NAMES.get(name, name)
         call = ToolCall(call_id=f"call_{len(history)}", name=shown, arguments_json=json.dumps(args))
         return MockReply(text="", tool_calls=(call,))

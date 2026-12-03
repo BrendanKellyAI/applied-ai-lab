@@ -40,6 +40,8 @@ class CaseState:
     turn: int = 0
     # E9's checked_cover rule: the last successful warranty check for each serial.
     checks: dict[str, dict[str, object]] = field(default_factory=dict)
+    # E10: one record per sandbox run (exit code, blocks, stops, seconds).
+    sandbox_runs: list[dict[str, object]] = field(default_factory=list)
 
 
 @dataclass

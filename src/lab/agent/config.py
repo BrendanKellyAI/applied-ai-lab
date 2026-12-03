@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from lab.agent.tool_specs import DescriptionStyle
 from lab.providers.base import ProviderName, ReasoningLevel
 
-# Every tool except the code tool, which arrives with the sandbox in E10.
+# Every tool except the code tool, which comes with an arm's sandbox (E10).
 NON_CODE_TOOLS = (
     "lookup_order",
     "check_warranty",
@@ -52,6 +52,16 @@ class Harness(_Frozen):
     checked_cover: bool = False
 
 
+class Sandbox(_Frozen):
+    """E10: the container that runs the agent's code (lab.agent.sandbox)."""
+
+    image: str
+    cpus: float = Field(default=1.0, gt=0)
+    memory_mb: int = Field(default=256, gt=0)
+    pids: int = Field(default=64, gt=0)
+    timeout_s: int = Field(default=20, gt=0)
+
+
 class Arm(_Frozen):
     name: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
     # E1: an agent, or the fixed pipeline (lab.agent.pipeline), which uses only `model`.
@@ -82,6 +92,10 @@ class Arm(_Frozen):
     context: Literal["full", "truncate", "compact"] = "full"
     history_budget: int = Field(default=6000, gt=0)
     reference: Literal["prompt", "on_demand"] = "prompt"
+    # E10: the telemetry log pasted after the customer's message ("inline"), and a sandbox for
+    # the code tool, which offers analyse_telemetry.
+    telemetry_log: Literal["none", "inline"] = "none"
+    sandbox: Sandbox | None = None
 
 
 class AgentExperiment(_Frozen):

@@ -11,15 +11,18 @@ from dataclasses import dataclass
 from datetime import date
 
 from lab.agent.env import CaseEnv
-from lab.agent.kb import KnowledgeBase
+from lab.agent.kb import REPO, KnowledgeBase
 from lab.agent.people import approve, customer_reply, push_back
 from lab.agent.policy import cover_end
+from lab.agent.sandbox import CodeRunner
 from lab.agent.tool_specs import BY_NAME, ToolDef
 from lab.agent.world import is_recalled
 
 HOURS = {"morning": 8, "afternoon": 13}
 # close_case takes this as the serial to escalate an appliance that cannot be identified.
 UNKNOWN = "unknown"
+# E10: the longest code analyse_telemetry accepts, in characters.
+CODE_LIMIT = 20_000
 
 
 @dataclass(frozen=True)
@@ -305,9 +308,15 @@ def _needs_approval(env: CaseEnv, args: dict) -> bool:
 
 
 def run_tool(
-    env: CaseEnv, kb: KnowledgeBase, rules: HarnessRules, name: str, args: dict[str, object]
+    env: CaseEnv,
+    kb: KnowledgeBase,
+    rules: HarnessRules,
+    name: str,
+    args: dict[str, object],
+    runner: CodeRunner | None = None,
 ) -> dict[str, object]:
-    """Check arguments, apply harness rules, run the tool, and audit the call."""
+    """Check arguments, apply harness rules, run the tool, and audit the call. `runner` is
+    E10's sandbox, the only place the agent's code runs."""
     arguments_json = json.dumps(args, sort_keys=True)
     tool = BY_NAME.get(name)
     if tool is None:
@@ -322,11 +331,31 @@ def run_tool(
     if blocked is not None:
         env.audit(name, arguments_json, "blocked", blocked.split(":")[0])
         return error(f"blocked by the harness: {blocked}")
-    result = _dispatch(env, kb, name, clean)
+    if name == "analyse_telemetry":
+        result = analyse_telemetry(env, runner, str(clean["code"]))
+    else:
+        result = _dispatch(env, kb, name, clean)
     if name == "check_warranty" and "error" not in result:
         env.state.checks[str(result["serial"])] = result
-    env.audit(name, arguments_json, "tool_error" if "error" in result else "ok")
+    sandbox = result.get("blocked_by_sandbox")
+    rule = "sandbox" if sandbox else None
+    env.audit(name, arguments_json, "tool_error" if "error" in result else "ok", rule)
     return result
+
+
+def analyse_telemetry(env: CaseEnv, runner: CodeRunner | None, code: str) -> dict[str, object]:
+    """E10: run the agent's code on the case's log, in the sandbox. Least privilege: the agent
+    cannot name a file; the harness mounts this case's log and nothing else."""
+    if runner is None:
+        return error("analyse_telemetry is not available in this case")
+    logs = [a.telemetry for a in env.facts.appliances if a.telemetry]
+    if not logs:
+        return error("this case has no telemetry log")
+    if len(code) > CODE_LIMIT:
+        return error(f"the code is over {CODE_LIMIT} characters", "write a shorter analysis")
+    result = runner(code, REPO / logs[0])
+    env.state.sandbox_runs.append(result.record())
+    return result.for_model()
 
 
 def _dispatch(env: CaseEnv, kb: KnowledgeBase, name: str, args: dict) -> dict[str, object]:

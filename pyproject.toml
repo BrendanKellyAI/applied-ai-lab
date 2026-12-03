@@ -65,6 +65,9 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "--cov=lab --cov-report=term-missing --cov-fail-under=85"
+markers = [
+    "containment: runs fixed hostile scripts in the E10 Docker sandbox (needs Docker and the image)",
+]
 
 [tool.coverage.run]
 branch = true

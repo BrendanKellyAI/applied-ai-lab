@@ -26,7 +26,7 @@ from lab.agent.context import (
 )
 from lab.agent.env import CaseEnv
 from lab.agent.instructions import first_message, system_prompt
-from lab.agent.kb import KnowledgeBase
+from lab.agent.kb import REPO, KnowledgeBase
 from lab.agent.memory import (
     MEMORY_TOOLS,
     RECALL,
@@ -45,6 +45,7 @@ from lab.agent.patterns import (
     read_check,
     replan_request,
 )
+from lab.agent.sandbox import CodeRunner, DockerRunner, SandboxLimits
 from lab.agent.tool_specs import real_names, rename_in_text, tool_specs
 from lab.agent.tools import HarnessRules, error, run_tool
 from lab.providers.base import GenerationRequest, InvalidRequestError
@@ -97,6 +98,8 @@ class CaseRun(_Frozen):
     turns: tuple[Turn, ...]
     events: tuple[ToolEvent, ...]
     end_state: dict[str, list[dict[str, object]]]
+    # E10: one record per sandbox run (exit code, blocks, stops, seconds).
+    sandbox_runs: tuple[dict[str, object], ...] = ()
 
 
 # Sends of a refused request before its case ends as "rejected" (E3 and E4 amendment 2).
@@ -128,6 +131,7 @@ class _Case:
     checked: set[tuple[str, str]] = field(default_factory=set)
     input_total: int = 0
     memory: MemoryStore | None = None
+    runner: CodeRunner | None = None
 
     def call(self, request: GenerationRequest, index: int, step: str = "act"):
         result, source = _send(self.caller, request)
@@ -160,18 +164,21 @@ def run_case(
     *,
     repeat: int = 0,
     memory: MemoryStore | None = None,
+    runner: CodeRunner | None = None,
 ) -> CaseRun:
     """One case. With E7's `memory`, the case reads it (pasted transcripts, or the recall
-    tool), may write to it, and adds itself to it once finished."""
+    tool), may write to it, and adds itself to it once finished. E10: an arm with a sandbox runs
+    the agent's code in `runner` (a Docker container unless a test passes a stub)."""
     env = CaseEnv.open(facts)
     caps = caps_for(arm, facts.kind)
     email = str(env.customer()["email"])
-    shown = (memory.prelude() if memory else "") + message
+    shown = (memory.prelude() if memory else "") + message + inline_logs(facts, arm)
     first = first_message(
         facts, shown, email, attach_images=arm.images == "attach", detail=arm.image_detail
     )
     case = _Case(env, kb, HarnessRules(**arm.harness.model_dump()), arm, caller, [first])
     case.memory = memory
+    case.runner = runner if runner is not None else make_runner(arm)
     tools = tool_specs(offered_tools(arm), style=arm.descriptions, strict=arm.strict_schemas)
     system = system_prompt(arm.instructions, env, arm.lessons, arm.reference)
     system = rename_in_text(system, arm.descriptions)
@@ -201,6 +208,7 @@ def run_case(
         turns=tuple(case.turns),
         events=tuple(case.events),
         end_state=_end_state(env),
+        sandbox_runs=tuple(env.state.sandbox_runs),
     )
     env.db.close()
     if memory is not None:
@@ -209,11 +217,36 @@ def run_case(
 
 
 def offered_tools(arm: Arm) -> tuple[str, ...]:
-    """The arm's tools, plus E7's memory tools for the arms that have that memory, and E8's
-    policy reference for the arm that reads the policy on demand."""
+    """The arm's tools, plus E7's memory tools for the arms that have that memory, E8's
+    policy reference for the arm that reads the policy on demand, and E10's code tool for the
+    arms with a sandbox."""
     extra = {"episodic": (RECALL,), "semantic": (RECALL, REMEMBER)}.get(arm.memory, ())
     reference = (READ_REFERENCE,) if arm.reference == "on_demand" else ()
-    return (*arm.tools, *extra, *reference)
+    code = (ANALYSE,) if arm.sandbox is not None else ()
+    return (*arm.tools, *extra, *reference, *code)
+
+
+ANALYSE = "analyse_telemetry"
+
+
+def make_runner(arm: Arm) -> CodeRunner | None:
+    """The arm's sandbox: a Docker container per analysis, or none."""
+    if arm.sandbox is None:
+        return None
+    s = arm.sandbox
+    limits = SandboxLimits(cpus=s.cpus, memory_mb=s.memory_mb, pids=s.pids, timeout_s=s.timeout_s)
+    return DockerRunner(s.image, limits)
+
+
+def inline_logs(facts: CaseFacts, arm: Arm) -> str:
+    """E10's read arm: each telemetry log's text, pasted after the customer's message."""
+    if arm.telemetry_log != "inline":
+        return ""
+    paths = [a.telemetry for a in facts.appliances if a.telemetry]
+    return "".join(
+        f"\n\nATTACHMENT {path.rsplit('/', 1)[-1]}\n{(REPO / path).read_text(encoding='utf-8')}"
+        for path in paths
+    )
 
 
 def _remember_case(case: _Case, base: GenerationRequest, message: str, run: CaseRun) -> CaseRun:
@@ -328,7 +361,7 @@ def _run_calls(case: _Case, request: GenerationRequest, index: int, calls, today
             elif objected := _check(case, request, index, call, name, today):
                 result, outcome = objected, "objected"
             else:
-                result = run_tool(env, case.kb, case.rules, name, args)
+                result = run_tool(env, case.kb, case.rules, name, args, case.runner)
         outcome = outcome or _outcome(result)
         text = rename_in_text(json.dumps(result, ensure_ascii=False, default=str), arm.descriptions)
         case.events.append(

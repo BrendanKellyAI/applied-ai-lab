@@ -1,0 +1,29 @@
+# S5 E10: sandboxing. See PREREGISTRATION.md. Both arms are the reference agent
+# (season5/reference.yaml) with the harness rules on (later_episodes_harness, Brendan's decision
+# after E9) and the telemetry instructions: the baseline, plus what each product line's log
+# records and the findings a log can show. Only how the agent reads the log changes. The input
+# token cap is 300,000 a case in both arms, twice the reference's, because a pasted log is up to
+# 18,000 tokens and is sent again on every turn.
+experiment: s5-e10-sandboxing
+description: Test run on the 45 telemetry test cases
+cases: [telemetry-test]
+concurrency: 8
+requests_per_minute: 120
+arms:
+  # The log's text pasted after the customer's message; the agent reads it as it reads the
+  # message. No code tool.
+  - name: read
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    instructions: telemetry
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+    telemetry_log: inline
+    caps: {max_turns: 16, max_tool_calls: 24, max_input_tokens: 300000}
+  # The code tool: the agent writes Python, run on the log in a throwaway container with no
+  # network, a read-only root and log, a non-root user, no capabilities, 1 CPU, 256 MB, 64
+  # processes and 20 seconds (lab.agent.sandbox).
+  - name: sandbox
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    instructions: telemetry
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+    caps: {max_turns: 16, max_tool_calls: 24, max_input_tokens: 300000}
+    sandbox: {image: "python:3.12-slim", cpus: 1.0, memory_mb: 256, pids: 64, timeout_s: 20}

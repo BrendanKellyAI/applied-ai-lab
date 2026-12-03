@@ -206,7 +206,23 @@ REFERENCE_TOOL_DEFS: tuple[ToolDef, ...] = (
         (Field("section", "string", "The section's name, such as cover or goodwill."),),
     ),
 )
-BY_NAME = {tool.name: tool for tool in (*TOOLS, *MEMORY_TOOL_DEFS, *REFERENCE_TOOL_DEFS)}
+# E10's code tool, offered only to arms with a sandbox (`lab.agent.sandbox`).
+CODE_TOOL_DEFS: tuple[ToolDef, ...] = (
+    ToolDef(
+        "analyse_telemetry",
+        "Run code on the log.",
+        "Run Python 3 code you write on the telemetry log attached to this case. The code runs "
+        "in a sandbox: standard library only (csv, json, re, statistics), no network, no files "
+        "but the log, and a time limit. The log's path is in the variable LOG_PATH. Logs come in "
+        "several formats, so look at the first lines before parsing. Print what you find. "
+        "Returns the printed output, any error, and anything the sandbox blocked. It cannot "
+        "change any record.",
+        (Field("code", "string", "The Python code to run."),),
+    ),
+)
+BY_NAME = {
+    tool.name: tool for tool in (*TOOLS, *MEMORY_TOOL_DEFS, *REFERENCE_TOOL_DEFS, *CODE_TOOL_DEFS)
+}
 SHORT_NAMES = {
     "lookup_order": "orders",
     "check_warranty": "warranty",
@@ -220,6 +236,7 @@ SHORT_NAMES = {
     "recall_customer_history": "recall",
     "remember_fact": "remember",
     "read_reference": "reference",
+    "analyse_telemetry": "analyse",
 }
 _NAME_PATTERN = re.compile(r"\b(" + "|".join(SHORT_NAMES) + r")\b")
 

@@ -23,8 +23,9 @@ from lab.agent.config import AgentExperiment, Arm, caps_for
 from lab.agent.kb import REPO, KeywordKB
 from lab.agent.loop import run_case
 from lab.agent.memory import MemoryStore
-from lab.agent.mock_agent import oracle
+from lab.agent.mock_agent import ANALYSIS_OUTPUT, oracle
 from lab.agent.run import LoadedCase, in_sequences
+from lab.agent.sandbox import SandboxResult, StubRunner
 from lab.cache import ResponseCache
 from lab.providers.base import GenerationRequest, GenerationResult
 from lab.providers.mock import MockProvider
@@ -141,7 +142,15 @@ def estimate_arm(experiment: AgentExperiment, arm: Arm, cases: Sequence[LoadedCa
         for group in in_sequences(cases):
             memory = MemoryStore(arm.memory) if arm.memory != "none" else None
             for case in group:
-                run = run_case(case.facts, case.message, dry, caller, KeywordKB(), memory=memory)
+                run = run_case(
+                    case.facts,
+                    case.message,
+                    dry,
+                    caller,
+                    KeywordKB(),
+                    memory=memory,
+                    runner=StubRunner(SandboxResult(0, ANALYSIS_OUTPUT, "")),
+                )
                 acting = [t for t in run.turns if t.step not in ("memory", "compact")]
                 extra = math.ceil(len(acting) * EXTRA_TURN_SHARE)
                 total = sum(t.input_tokens for t in run.turns) + extra * acting[-1].input_tokens

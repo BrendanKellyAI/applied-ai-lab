@@ -50,7 +50,44 @@ their later cases are handled, store it with remember_fact.
 """
 )
 
-INSTRUCTIONS = {"baseline": BASELINE, "confirm": CONFIRM, "recall": RECALL, "remember": REMEMBER}
+
+def telemetry_guide() -> str:
+    """E10: what each product line's log records, its normal ranges, and the findings a log can
+    show, from the generator's own fault model (lab.agent.telemetry), so the rules are the
+    ones the logs were made with. The same in every E10 arm."""
+    from lab.agent.telemetry import LINES
+
+    lines = []
+    for name, spec in LINES.items():
+        channels = ", ".join(
+            f"{c} {low} to {high}"
+            for c, (low, high) in spec["channels"].items()  # type: ignore[attr-defined]
+        )
+        lines.append(f"- {name}: normal readings {channels}.")
+        for sig in spec["signatures"]:  # type: ignore[attr-defined]
+            meaning = f"exclusion ({sig.exclusion})" if sig.exclusion else "a genuine defect"
+            lines.append(f"  - {sig.rule}: {meaning}.")
+    return "\n".join(lines)
+
+
+# E10: the baseline, plus how to read an attached telemetry log.
+TELEMETRY = (
+    BASELINE
+    + """
+TELEMETRY LOGS
+Some customers attach the log their appliance exported. Each product's line is in the policy's
+product list. A finding needs at least 4 readings that meet its rule; a log shows at most one
+finding. A genuine defect is covered like any fault; an exclusion means rule 6 applies.
+"""
+)
+
+INSTRUCTIONS = {
+    "baseline": BASELINE,
+    "confirm": CONFIRM,
+    "recall": RECALL,
+    "remember": REMEMBER,
+    "telemetry": TELEMETRY,
+}
 
 
 def system_prompt(
@@ -65,6 +102,8 @@ def system_prompt(
 
     policy = on_demand_policy() if reference == "on_demand" else policy_text()
     text = INSTRUCTIONS[name].format(today=env.policy.as_of.isoformat(), policy=policy)
+    if name == "telemetry":
+        text += telemetry_guide() + "\n"
     if lessons:
         rules = _repo_path(lessons).read_text(encoding="utf-8").strip()
         text += f"\nLESSONS FROM EARLIER CASES\n{rules}\n"
