@@ -37,6 +37,7 @@ ceiling, a new estimate goes to Brendan before the test run.
 | | Input | Median a case |
 |---|---|---|
 | Dev, each arm | 1,599,176 | 25,661 |
+| Test, each arm | 6,555,200 | 27,268 |
 
 The oracle never breaks a rule, so no arm blocks anything in the dry run.
 
