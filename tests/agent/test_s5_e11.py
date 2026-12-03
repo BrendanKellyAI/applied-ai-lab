@@ -240,3 +240,43 @@ def test_configs_differ_only_in_when_to_ask():
         assert arms["ask-every"].instructions == "ask_every"
         assert arms["never-ask"].instructions == "never_ask"
         assert set(policy.tools) - set(arms["never-ask"].tools) == {"request_approval"}
+
+
+# The write-up: the committed run recomputes, and the charts and replays render.
+
+
+def _committed(name: str):
+    return json.loads((EPISODE / "results" / name).read_text(encoding="utf-8"))
+
+
+def test_claims_recompute_from_the_committed_run():
+    from lab.experiments import load_sibling
+
+    e11 = load_sibling(EPISODE / "analyse.py")
+    analysis = e11.analyse("config")
+    committed = _committed("analysis.json")
+    assert analysis["tests"] == committed["tests"]
+    assert analysis["resume"] == committed["resume"]
+    resolved = {a: r["resolved"]["resolved"] for a, r in analysis["arms"].items()}
+    assert resolved == {"ask-by-policy": 218, "ask-every": 221, "never-ask": 199}
+    assert analysis["resume"]["differ"] == [] and analysis["resume"]["new_calls"] == 0
+    assert [c["held"] for c in e11.claims(analysis)] == [True, True, True]
+    assert [c["held"] for c in _committed("claims.json")] == [True, True, True]
+
+
+def test_e11_is_not_a_candidate_and_the_reference_is_unchanged():
+    board = json.loads((REPO / "season5" / "scoreboard.json").read_text("utf-8"))
+    assert [row["candidate"] for row in board if row["joined"]] == ["agent"]
+    assert not [row for row in board if row["episode"] == "s5-e11-human-in-the-loop"]
+
+
+def test_charts_and_replays_render(tmp_path, monkeypatch):
+    from lab.experiments import load_sibling
+
+    charts = load_sibling(EPISODE / "charts.py")
+    monkeypatch.setattr(charts, "OUT", tmp_path)
+    analysis = _committed("analysis.json")
+    assert all(p.exists() for p in [*charts.asked(analysis), *charts.minutes(analysis)])
+    replays = load_sibling(EPISODE / "replays.py")
+    text = replays.markdown("T-021", "title", ("ask-by-policy",))
+    assert "**Paused.**" in text and "**Resolved.**" in text

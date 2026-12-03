@@ -44,5 +44,11 @@ at E12. Each line says where in Season 5 it was tested.
   attempts stopped, with the in-program guard on and off.)*
 - [ ] **Check what the code found, not only that it ran.** *(E10: 11 exclusions missed by
   code that ran cleanly; E12.)*
-- [ ] **Approval points.** *(E11.)*
+- [ ] **Approval points where the policy puts them.** Name the actions a person decides
+  (money, anything that cannot be undone) and ask there only. *(E11: never asking lost 19
+  cases and tripled human time as escalations; asking before every refund resolved no more.)*
+- [ ] **Watch for work-arounds when an action is forbidden.** *(E11: with no approver, 3
+  refunds became a repair or a decline.)*
+- [ ] **A pause is a save and a load.** Everything the case needs is on disk; resume it in a
+  new process and compare with a run that never paused. *(E11: 236 of 236 the same.)*
 - [ ] **Finish tests and budget stops.** *(E12.)*
