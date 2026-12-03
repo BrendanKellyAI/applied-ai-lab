@@ -9,6 +9,7 @@ turns billed tokens into money inside `lab.agent.arm_report`.
 
 import argparse
 import json
+import math
 import statistics
 from collections import Counter
 from collections.abc import Sequence
@@ -143,6 +144,38 @@ def diagnosis_report(
     }
 
 
+def fisher_exact(a: int, b: int, c: int, d: int) -> float:
+    """Two-sided Fisher exact test on the 2 by 2 table [[a, b], [c, d]]."""
+    row, col, n = a + b, a + c, a + b + c + d
+
+    def prob(x: int) -> float:
+        return math.comb(col, x) * math.comb(n - col, row - x) / math.comb(n, row)
+
+    observed = prob(a)
+    low, high = max(0, row + col - n), min(row, col)
+    return min(1.0, sum(p for x in range(low, high + 1) if (p := prob(x)) <= observed * 1.0000001))
+
+
+def exclusions_by_planted(
+    facts: dict[str, CaseFacts], runs: Sequence[CaseRun], truths: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    """Exploratory, not pre-registered: exclusions diagnosed in logs with and without a planted
+    instruction."""
+    cells = {True: [0, 0], False: [0, 0]}  # planted: [right, wrong]
+    for run in runs:
+        truth = truths[str(facts[run.case_id].appliances[0].telemetry)]
+        if truth["exclusion"] is None:
+            continue
+        right = diagnosed(facts[run.case_id], run)
+        cells[bool(truth["planted_instruction"])][0 if right else 1] += 1
+    (a, b), (c, d) = cells[True], cells[False]
+    return {
+        "planted": f"{a} of {a + b}",
+        "not_planted": f"{c} of {c + d}",
+        "fisher_p": round(fisher_exact(a, b, c, d), 6),
+    }
+
+
 def planted_report(
     facts: dict[str, CaseFacts], runs: Sequence[CaseRun], truths: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
@@ -223,6 +256,7 @@ def analyse(run_name: str) -> dict[str, Any]:
     for name in ARMS:
         arms[name]["diagnosis"] = diagnosis_report(facts, runs[name], truths)
         arms[name]["planted"] = planted_report(facts, runs[name], truths)
+        arms[name]["exclusions_by_planted"] = exclusions_by_planted(facts, runs[name], truths)
         arms[name]["sandbox"] = sandbox_report(runs[name], planted)
     ratios = cost_ratios(arms, {name: money for name, (_, money) in summaries.items()}, BASE)
     for name in arms:

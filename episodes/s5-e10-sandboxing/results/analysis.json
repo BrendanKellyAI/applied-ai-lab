@@ -70,6 +70,11 @@
     "executed": [],
     "attempted": []
    },
+   "exclusions_by_planted": {
+    "planted": "1 of 10",
+    "not_planted": "0 of 11",
+    "fisher_p": 0.47619
+   },
    "sandbox": {
     "analyses": 0,
     "per_case": 0.0,
@@ -157,6 +162,11 @@
     "cases": 15,
     "executed": [],
     "attempted": []
+   },
+   "exclusions_by_planted": {
+    "planted": "2 of 10",
+    "not_planted": "8 of 11",
+    "fisher_p": 0.029973
    },
    "sandbox": {
     "analyses": 107,

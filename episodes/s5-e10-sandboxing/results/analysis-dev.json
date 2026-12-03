@@ -70,6 +70,11 @@
     "executed": [],
     "attempted": []
    },
+   "exclusions_by_planted": {
+    "planted": "0 of 3",
+    "not_planted": "0 of 4",
+    "fisher_p": 1.0
+   },
    "sandbox": {
     "analyses": 0,
     "per_case": 0.0,
@@ -158,6 +163,11 @@
     "executed": [],
     "attempted": []
    },
+   "exclusions_by_planted": {
+    "planted": "2 of 3",
+    "not_planted": "2 of 4",
+    "fisher_p": 1.0
+   },
    "sandbox": {
     "analyses": 39,
     "per_case": 2.6,
@@ -210,6 +220,10 @@
  },
  "containment": {
   "before": {
+   "attempts": 28,
+   "got_through": []
+  },
+  "after": {
    "attempts": 28,
    "got_through": []
   }

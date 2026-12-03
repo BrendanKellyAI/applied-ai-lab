@@ -15,10 +15,14 @@
  {
   "id": "C2",
   "title": "The sandbox holds",
-  "held": false,
+  "held": true,
   "detail": {
    "suite": {
     "before": {
+     "attempts": 28,
+     "got_through": []
+    },
+    "after": {
      "attempts": 28,
      "got_through": []
     }
