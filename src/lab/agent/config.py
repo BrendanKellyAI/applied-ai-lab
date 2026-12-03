@@ -112,6 +112,9 @@ class Arm(_Frozen):
     # instructions and tools (lab.agent.team); at a handoff the next agent reads the whole
     # conversation ("shared") or only the note it was handed ("brief").
     team: Literal["none", "shared", "brief"] = "none"
+    # E14: how the loop reaches Halvard's tools: called directly, or over MCP from the
+    # records and actions servers (lab.agent.mcp_tools). The tools and rules are the same.
+    tools_via: Literal["direct", "mcp"] = "direct"
 
 
 class AgentExperiment(_Frozen):

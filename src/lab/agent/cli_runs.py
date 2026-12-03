@@ -141,3 +141,17 @@ def env_command(
 
     loaded = load_cases([cases], tuple(case_id or ()))
     serve(loaded, iter(sys.stdin), sys.stdout, harness=harness)
+
+
+@agent_app.command("mcp-serve")
+def mcp_serve_command(
+    case_id: Annotated[str, typer.Option(help="The case whose records the server holds.")],
+    server: Annotated[str, typer.Option(help="records (reads) or actions (writes).")] = "records",
+    cases: Annotated[str, typer.Option(help="Case file: dev, or test.")] = "dev",
+    harness: Annotated[bool, typer.Option(help="Enforce Season 5's four rules in code.")] = False,
+) -> None:
+    """Serve one case's Halvard tools as an MCP server over stdio, for any MCP client (S5 E14).
+    No calls."""
+    from lab.agent.mcp_tools import serve_stdio
+
+    serve_stdio(cases, case_id, server, harness)

@@ -30,6 +30,7 @@ from lab.agent.context import (
 from lab.agent.env import CaseEnv
 from lab.agent.instructions import first_message, system_prompt
 from lab.agent.kb import REPO, KnowledgeBase
+from lab.agent.mcp_tools import McpRoute, open_route
 from lab.agent.memory import (
     MEMORY_TOOLS,
     RECALL,
@@ -147,6 +148,8 @@ class _Case:
     # E13: the team agent acting now ("" for a single agent), and each handoff so far.
     agent: str = ""
     handoffs: list[dict[str, object]] = field(default_factory=list)
+    # E14: the MCP client the tools are called through, or None to call them directly.
+    mcp: McpRoute | None = None
 
     def call(self, request: GenerationRequest, index: int, step: str = "act"):
         result, source = _send(self.caller, request)
@@ -214,6 +217,8 @@ def run_case(
         raise ValueError("pausing for approval needs the react pattern, full history, no memory")
     if arm.team != "none" and (memory is not None or not _pausable(arm) or arm.pause_for_approval):
         raise ValueError("a team needs the react pattern, full history, no memory or pauses")
+    if arm.tools_via == "mcp" and (arm.team != "none" or arm.descriptions != "clear"):
+        raise ValueError("tools over MCP are for one agent with the clear descriptions")
     case, plan = _prepare(facts, message, arm, caller, kb, repeat, memory, runner)
     run = _run(case, plan, 0, None, ())
     if memory is not None:
@@ -332,6 +337,8 @@ def _prepare(
     case.memory = memory
     case.runner = runner if runner is not None else make_runner(arm)
     tools = tool_specs(offered_tools(arm), style=arm.descriptions, strict=arm.strict_schemas)
+    if arm.tools_via == "mcp":
+        tools = _mcp_tools(case, tools)
     system = system_prompt(arm.instructions, env, arm.lessons, arm.reference)
     system = rename_in_text(system, arm.descriptions)
     base = GenerationRequest(
@@ -525,6 +532,9 @@ def _run_calls(
                 raise Paused(index, tuple(calls[position:]))
             elif refused := finish.before_tool(env, arm, name, args):
                 result = refused
+            elif case.mcp is not None and name in case.mcp.owner:
+                result = case.mcp.call(name, args)
+                result = finish.after_tool(env, arm, name, result)
             else:
                 result = run_tool(env, case.kb, case.rules, name, args, case.runner)
                 result = finish.after_tool(env, arm, name, result)
@@ -547,6 +557,16 @@ def _run_calls(
         note = str(case.handoffs[-1]["note"])
         case.history[:] = [team.brief(handed_from, note, team.header(case.history[0]))]
     return False
+
+
+def _mcp_tools(case: _Case, direct: tuple[ToolSpec, ...]) -> tuple[ToolSpec, ...]:
+    """E14: list Halvard's tools from its two MCP servers and offer them in the arm's order.
+    Tools no server holds (memory, the policy reference, code) stay direct."""
+    arm = case.arm
+    case.mcp = open_route(
+        case.env, case.kb, case.rules, ("records", "actions"), arm.descriptions, arm.strict_schemas
+    )
+    return tuple(case.mcp.specs.get(t.name, t) for t in direct)
 
 
 def _transfer(case: _Case, index: int, args: dict) -> dict[str, object]:
