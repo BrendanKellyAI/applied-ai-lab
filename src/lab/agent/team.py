@@ -82,7 +82,9 @@ The team: triage reads each new case and routes it; warranty decides cover and c
 replacements, escalations and existing cases; service books repair visits; refunds issues
 refunds, with approval where the policy needs it. Each agent has only the tools for its job.
 When the case needs a step you cannot take, hand it on with transfer_to and a note of everything
-the next agent needs.
+the next agent needs. When another agent has handed the case to you, it is yours: carry on from
+where they left off with your tools. Speak to the customer only through ask_customer and
+close_case.
 
 YOUR JOB
 {duty}
@@ -125,7 +127,10 @@ def transfer(current: str, args: Mapping[str, object]) -> tuple[str | None, dict
         return None, {"error": f"you are the {current} agent; carry on with the case"}
     if not note:
         return None, {"error": "write a note for the next agent"}
-    return target, {"transferred_to": target}
+    return target, {"transferred_to": target, "next": HANDED_ON.format(agent=target)}
+
+
+HANDED_ON = "You are now the {agent} agent and the case is yours: carry on with your tools."
 
 
 NOT_RUN = {"error": "not run: the case was handed to another agent"}

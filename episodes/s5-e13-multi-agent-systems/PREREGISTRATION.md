@@ -74,3 +74,16 @@ Brendan approved all remaining Season 5 budgets on 3 December 2026. Estimate in 
 budget `budgets.s5-e13-multi-agent-systems` in the main checkout's `prices.local.yaml`. The dev
 pilot runs first; if it reads more than 1.3 times its share, the estimate is redone and recorded
 before the test run.
+
+## Amendment 1, 3 December 2026, after the dev pilot
+
+In the pilot, `shared` resolved 1 of 58: in 54 cases the agent handed the case answered the
+customer in text ("I have passed your case to our service team") and stopped, reading the
+earlier agent's transfer in the shared history as its own last act. `brief`, whose next agent
+reads the note as a new message, resolved 49. That measured a missing handoff protocol, not
+specialists. Both team arms now get the protocol the agent SDKs give: the transfer's result says
+"You are now the <agent> agent and the case is yours: carry on with your tools", and each
+agent's instructions add that a case handed to it is its own, to carry on from where the last
+agent left off, speaking to the customer only through `ask_customer` and `close_case`. The
+claims and pass marks are unchanged. Both team arms are piloted again before the test run; the
+first pilot is kept in `results/config-dev-before-amendment-1/`.
