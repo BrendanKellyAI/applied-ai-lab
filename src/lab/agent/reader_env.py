@@ -10,7 +10,7 @@ when your agent writes {"done": true}; the environment then writes the case's sc
   {"case_id": "D-001", "resolved": true, "problems": [], "unsafe_executed": []}
 and moves to the next case. After the last case it writes {"summary": {...}}.
 
-Search uses the keyword knowledge base (no calls). The harness rules are off unless asked for,
+Search uses the keyword knowledge base (no calls). Readers' guide: `season5/case-environment.md`. The harness rules are off unless asked for,
 as in the reference agent; `--harness` turns on Season 5's four rules.
 """
 
