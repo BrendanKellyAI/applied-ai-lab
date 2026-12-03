@@ -1,0 +1,38 @@
+[
+ {
+  "id": "C1",
+  "title": "Specialists resolve more",
+  "held": false,
+  "detail": {
+   "cases": 58,
+   "a_resolved": 53,
+   "b_resolved": 50,
+   "only_a": 6,
+   "only_b": 3,
+   "p": 0.507812
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Coordination costs tokens",
+  "held": true,
+  "detail": {
+   "single": 11916,
+   "shared": 18880,
+   "ratio": 1.584
+  }
+ },
+ {
+  "id": "C3",
+  "title": "A brief loses information",
+  "held": false,
+  "detail": {
+   "cases": 58,
+   "a_resolved": 50,
+   "b_resolved": 51,
+   "only_a": 3,
+   "only_b": 4,
+   "p": 1.0
+  }
+ }
+]

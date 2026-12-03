@@ -4,8 +4,8 @@
 experiment: s5-e13-multi-agent-systems
 description: Test run on the 236 test cases
 cases: [test]
-concurrency: 12
-requests_per_minute: 240
+concurrency: 16
+requests_per_minute: 400
 arms:
   # One agent with every tool: E9's harness-cover arm, so it runs from the cache.
   - name: single
