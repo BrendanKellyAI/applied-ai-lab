@@ -51,6 +51,18 @@ triage predictions with no key and no call. The short version: write the rules d
 on triage nothing later beat written definitions, and on house style a tuned small model beat
 the best prompt (293 against 262 of 300).
 
+Season 5, building agents, runs one agent on Halvard Home's warranty cases
+(`datasets/halvard-cases`, frozen): 555 cases with orders, photos and appliance logs, scored in
+code against a written policy. The loop is in `src/lab/agent/`; every episode changes one part
+around it (tools, patterns, memory, context, rules in code, a sandbox, approvals, a finish test,
+a team, MCP). The season guide, scoreboard, agent card and agent safety checklist are in
+[season5/](season5/). `uv run lab agent env` serves the dev cases to your own agent, in any
+language, as JSON lines, and `uv run lab agent score` scores its end states, with no key and no
+call (guide: [season5/case-environment.md](season5/case-environment.md)); `uv run lab agent
+mcp-serve` serves one case's tools to any MCP client. The short version: one agent with its
+rules enforced in code did best (218 against the first agent's 207 of 236, with unsafe actions
+in 13 cases against 24).
+
 ## Episode code
 
 | Episode | Sample | Folder |
@@ -86,6 +98,22 @@ the best prompt (293 against 262 of 300).
 | S4 E11 | Where your tuned model runs: a laptop against a free cloud GPU | [episodes/s4-e11-where-your-tuned-model-runs](episodes/s4-e11-where-your-tuned-model-runs/) |
 | S4 E12 | Prompt, retrieve, or tune? The season's decision card | [season4/decision-card.md](season4/decision-card.md) |
 | S4 E13 | Season 4 recap: the two task ladders and every claim | [season4/recap.py](season4/recap.py) |
+| S5 E1 | Agents or fixed pipelines | [episodes/s5-e1-agents-or-pipelines](episodes/s5-e1-agents-or-pipelines/) |
+| S5 E2 | Tool calling: building the agent loop from scratch | [episodes/s5-e2-tool-calling-loop](episodes/s5-e2-tool-calling-loop/) |
+| S5 E3 | Tool design: descriptions, schemas and error messages | [episodes/s5-e3-tool-design](episodes/s5-e3-tool-design/) |
+| S5 E4 | Agent patterns: ReAct, plan-and-execute and reflection | [episodes/s5-e4-agent-patterns](episodes/s5-e4-agent-patterns/) |
+| S5 E5 | Agentic RAG: letting the agent decide what to search for | [episodes/s5-e5-agentic-rag](episodes/s5-e5-agentic-rag/) |
+| S5 E6 | Multimodal agents: reading facts from images | [episodes/s5-e6-multimodal-agents](episodes/s5-e6-multimodal-agents/) |
+| S5 E7 | Agent memory | [episodes/s5-e7-agent-memory](episodes/s5-e7-agent-memory/) |
+| S5 E8 | Context management for long tasks | [episodes/s5-e8-context-management](episodes/s5-e8-context-management/) |
+| S5 E9 | The agent harness: rules enforced in code | [episodes/s5-e9-agent-harness](episodes/s5-e9-agent-harness/) |
+| S5 E10 | Sandboxing the code an agent writes | [episodes/s5-e10-sandboxing](episodes/s5-e10-sandboxing/) |
+| S5 E11 | Human in the loop: approvals, pause and resume | [episodes/s5-e11-human-in-the-loop](episodes/s5-e11-human-in-the-loop/) |
+| S5 E12 | Self-checking loops: a finish test in code | [episodes/s5-e12-self-checking-loops](episodes/s5-e12-self-checking-loops/) |
+| S5 E13 | Multi-agent systems: one agent or several specialists | [episodes/s5-e13-multi-agent-systems](episodes/s5-e13-multi-agent-systems/) |
+| S5 E14 | MCP: sharing tools with the Model Context Protocol | [episodes/s5-e14-mcp](episodes/s5-e14-mcp/) |
+| S5 E15 | Agent frameworks: build the loop or adopt one | [episodes/s5-e15-agent-frameworks](episodes/s5-e15-agent-frameworks/) |
+| S5 E16 | Season 5 recap: the agent card and the ladder | [season5/agent-card.md](season5/agent-card.md) |
 
 ## Reproduce a result for free
 
