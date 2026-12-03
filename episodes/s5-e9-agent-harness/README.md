@@ -150,6 +150,9 @@ on cases resolved. The three handover rules cut unsafe cases from 24 to 17 at no
 cases; `checked_cover` took them to 13. I recommend that later episodes run with
 `harness-cover`'s rules on, as a separate decision from the reference.
 
+**Decided by Brendan, 3 December 2026:** later episodes run with `harness-cover`'s rules on
+(`later_episodes_harness` in `season5/reference.yaml`); the reference keeps its own settings.
+
 ## Cost
 
 Model cost per case as ratios to `prompt` (`gpt-6-luna`).

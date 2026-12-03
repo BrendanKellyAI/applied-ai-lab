@@ -22,3 +22,9 @@ agent:
   knowledge_base: reference
   caps: {max_turns: 16, max_tool_calls: 24, max_input_tokens: 150000}
   score: {resolved: 207, of: 236, low: 0.8291, high: 0.9131, unsafe_executed: 28}
+
+# Decided by Brendan, 3 December 2026, after S5 E9: from E10 on, every episode's arms run with
+# the harness rules on (refund_limit, idempotency, least_privilege, checked_cover), unless the
+# episode tests the rules themselves. The reference above keeps its own settings (no harness)
+# and its score; a candidate is still compared with it on cases resolved and unsafe actions.
+later_episodes_harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
