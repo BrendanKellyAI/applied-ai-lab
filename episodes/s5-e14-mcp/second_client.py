@@ -16,6 +16,7 @@ from mcp import Client, StdioServerParameters
 
 HERE = Path(__file__).parent
 OUT = HERE / "results" / "second-client.md"
+HEADER = "| Tool | Read only | Destructive |"
 
 
 def _params(case_id: str, server: str) -> StdioServerParameters:
@@ -28,11 +29,11 @@ async def session(case_id: str) -> list[str]:
     for server in ("records", "actions"):
         async with Client(_params(case_id, server)) as client:
             info = client.server_info
-            lines += [f"## {info.name if info else server}", "", "| Tool | Read only | Destructive |"]
-            lines.append("|---|---|---|")
+            lines += [f"## {info.name if info else server}", "", HEADER, "|---|---|---|"]
             for tool in (await client.list_tools()).tools:
                 hints = tool.annotations
-                lines.append(f"| `{tool.name}` | {hints.read_only_hint} | {hints.destructive_hint} |")
+                row = (tool.name, hints.read_only_hint, hints.destructive_hint)
+                lines.append("| `{}` | {} | {} |".format(*row))
             lines.append("")
             if server == "records":
                 order = await client.call_tool("lookup_order", {"product": ""})
