@@ -26,4 +26,4 @@ arms:
     instructions: telemetry
     harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
     caps: {max_turns: 16, max_tool_calls: 24, max_input_tokens: 300000}
-    sandbox: {image: "python:3.12-slim", cpus: 1.0, memory_mb: 256, pids: 64, timeout_s: 20}
+    sandbox: {image: "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016", cpus: 1.0, memory_mb: 256, pids: 64, timeout_s: 20}

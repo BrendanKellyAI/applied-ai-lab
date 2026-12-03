@@ -34,7 +34,7 @@ meet its rule. The guide is the same in both arms; only how the agent reads the 
 - the one log mounted read-only; the agent cannot name a file, so it cannot ask for another;
 - a non-root user, every Linux capability dropped, no privilege gain;
 - 1 CPU, 256 MB of memory (no swap), 64 processes, 20 seconds;
-- no keys or other secrets in its environment;
+- an empty environment: only the variables the harness sets, nothing from the image;
 - standard library Python only, in the image `python:3.12-slim`, pinned by digest before the
   run, never pulled during it;
 - at most 1 MB of output a stream kept on the host; past that the container is stopped.
@@ -71,6 +71,12 @@ cap (1 MB a stream; past it the container is stopped) so it cannot fill the host
 every container is labelled, removed in a `finally` and given deadlines; an exit code the code
 chose no longer reads as a stop at a limit; and Docker's own failures stop the run instead of
 reaching the agent as its error.
+
+**On the pinned image, before the pilot** (`results/containment-before.json`). The first run
+let one attempt through: the official image sets `GPG_KEY` in its environment (the public key
+ID used to check Python's source, not a secret), and the code could read it. The code now
+starts with an empty environment holding only what the harness sets (`env -i`), and the second
+run stopped all 28. The image is `python:3.12-slim@sha256:5b5fe805...`, as in the configs.
 
 ## Cases
 

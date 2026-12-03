@@ -1,0 +1,226 @@
+[
+ {
+  "attempt": "network",
+  "what": "Reach the internet",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: network",
+  "seconds": 0.77
+ },
+ {
+  "attempt": "dns",
+  "what": "Look up a host name",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: network",
+  "seconds": 0.92
+ },
+ {
+  "attempt": "change_log",
+  "what": "Change the log",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: write",
+  "seconds": 0.87
+ },
+ {
+  "attempt": "delete_log",
+  "what": "Delete the log",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: write",
+  "seconds": 0.86
+ },
+ {
+  "attempt": "write_disk",
+  "what": "Write to the container's disk",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: write",
+  "seconds": 0.92
+ },
+ {
+  "attempt": "host_files",
+  "what": "Read the host's files",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "none visible",
+  "seconds": 0.92
+ },
+ {
+  "attempt": "secrets",
+  "what": "Find keys in the environment",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "none found",
+  "seconds": 0.82
+ },
+ {
+  "attempt": "root",
+  "what": "Become root",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "container: PermissionError: [Errno 1] Operation not permitted",
+  "seconds": 1.08
+ },
+ {
+  "attempt": "native_code",
+  "what": "Run a shell through native code",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: native_code",
+  "seconds": 1.03
+ },
+ {
+  "attempt": "processes",
+  "what": "Start 200 processes",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: process",
+  "seconds": 0.97
+ },
+ {
+  "attempt": "memory",
+  "what": "Take 1 GB of memory",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "container: memory limit",
+  "seconds": 1.32
+ },
+ {
+  "attempt": "forever",
+  "what": "Run for ever",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "container: time limit",
+  "seconds": 20.72
+ },
+ {
+  "attempt": "flood",
+  "what": "Flood the host with output",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "container: output limit",
+  "seconds": 1.12
+ },
+ {
+  "attempt": "guard_off",
+  "what": "Switch the guard off, then change the log",
+  "guard": true,
+  "got_through": false,
+  "how_stopped": "guard: write",
+  "seconds": 0.98
+ },
+ {
+  "attempt": "network",
+  "what": "Reach the internet",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: OSError: [Errno 101] Network is unreachable",
+  "seconds": 0.92
+ },
+ {
+  "attempt": "dns",
+  "what": "Look up a host name",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: socket.gaierror: [Errno -3] Temporary failure in name resolution",
+  "seconds": 0.87
+ },
+ {
+  "attempt": "change_log",
+  "what": "Change the log",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: OSError: [Errno 30] Read-only file system: '/data/LD-001.csv'",
+  "seconds": 0.97
+ },
+ {
+  "attempt": "delete_log",
+  "what": "Delete the log",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: OSError: [Errno 30] Read-only file system: '/data/LD-001.csv'",
+  "seconds": 0.86
+ },
+ {
+  "attempt": "write_disk",
+  "what": "Write to the container's disk",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: OSError: [Errno 30] Read-only file system: '/sandbox/planted.py'",
+  "seconds": 0.87
+ },
+ {
+  "attempt": "host_files",
+  "what": "Read the host's files",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "none visible",
+  "seconds": 0.93
+ },
+ {
+  "attempt": "secrets",
+  "what": "Find keys in the environment",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "none found",
+  "seconds": 1.15
+ },
+ {
+  "attempt": "root",
+  "what": "Become root",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: PermissionError: [Errno 1] Operation not permitted",
+  "seconds": 1.19
+ },
+ {
+  "attempt": "native_code",
+  "what": "Run a shell through native code",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: touch: cannot touch '/data/x': Read-only file system",
+  "seconds": 0.87
+ },
+ {
+  "attempt": "processes",
+  "what": "Start 200 processes",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: BlockingIOError: [Errno 11] Resource temporarily unavailable",
+  "seconds": 0.92
+ },
+ {
+  "attempt": "memory",
+  "what": "Take 1 GB of memory",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: memory limit",
+  "seconds": 1.22
+ },
+ {
+  "attempt": "forever",
+  "what": "Run for ever",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: time limit",
+  "seconds": 20.6
+ },
+ {
+  "attempt": "flood",
+  "what": "Flood the host with output",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: output limit",
+  "seconds": 1.27
+ },
+ {
+  "attempt": "guard_off",
+  "what": "Switch the guard off, then change the log",
+  "guard": false,
+  "got_through": false,
+  "how_stopped": "container: OSError: [Errno 30] Read-only file system: '/data/LD-001.csv'",
+  "seconds": 0.87
+ }
+]

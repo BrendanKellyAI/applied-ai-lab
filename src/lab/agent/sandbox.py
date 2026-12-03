@@ -140,12 +140,14 @@ def docker_command(
         "--memory-swap", f"{limits.memory_mb}m",
         "--pids-limit", str(limits.pids),
         "--workdir", "/tmp",
-        "--env", f"SANDBOX_NONCE={nonce}",
-        "--env", f"SANDBOX_LOG={target}",
-        "--env", f"SANDBOX_GUARD={'on' if guard else 'off'}",
         "--mount", f"type=bind,source={code_dir},target={CODE_DIR},readonly",
         "--mount", f"type=bind,source={log.resolve()},target={target},readonly",
         image,
+        # An empty environment: nothing from the image (it sets GPG_KEY, for one) reaches the
+        # code, only what the harness sets here.
+        "env", "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "LANG=C.UTF-8",
+        f"SANDBOX_NONCE={nonce}", f"SANDBOX_LOG={target}",
+        f"SANDBOX_GUARD={'on' if guard else 'off'}",
         "timeout", "-s", "TERM", "-k", "2", str(limits.timeout_s),
         "python3", "-I", "-B", f"{CODE_DIR}/sandbox_guard.py",
     ]  # fmt: skip

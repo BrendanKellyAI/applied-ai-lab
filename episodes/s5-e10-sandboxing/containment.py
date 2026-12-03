@@ -5,9 +5,10 @@ with the guard (the in-process audit hook) on, and with it off, so the container
 Each script reports whether it got through; the time and memory scripts are judged by how the
 container stopped them. Nothing runs on the host. No model calls.
 
-    uv run python episodes/s5-e10-sandboxing/containment.py
+    uv run python episodes/s5-e10-sandboxing/containment.py --when before
 """
 
+import argparse
 import json
 import sys
 from dataclasses import asdict, dataclass
@@ -142,9 +143,12 @@ def runners(config: str = "config.yaml") -> dict[bool, DockerRunner]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--when", choices=("before", "after"), required=True)
+    out = OUT.with_name(f"containment-{parser.parse_args().when}.json")
     outcomes = run_attempts(runners())
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
         json.dumps([asdict(o) for o in outcomes], indent=1) + "\n", encoding="utf-8", newline="\n"
     )
     for o in outcomes:

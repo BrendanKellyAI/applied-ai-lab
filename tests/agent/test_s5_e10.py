@@ -23,9 +23,9 @@ from lab.agent.mock_agent import ANALYSIS_OUTPUT, oracle
 from lab.agent.run import load_cases
 from lab.agent.sandbox import (
     DockerRunner,
+    SandboxError,
     SandboxLimits,
     SandboxResult,
-    SandboxError,
     StubRunner,
     _Finished,
     _result,
@@ -99,7 +99,9 @@ def test_the_docker_command_isolates_the_code(tmp_path):
     assert len(mounts) == 2 and all(m.endswith(",readonly") for m in mounts)
     assert any("target=/data/LD-001.csv" in m for m in mounts)
     assert "-v" not in command and "--privileged" not in command
-    assert "--env" in command and not any("KEY" in part for part in command)
+    assert "--env" not in command and not any("KEY" in part for part in command)
+    image = command.index("img")
+    assert command[image + 1 : image + 3] == ["env", "-i"]
 
 
 def test_block_records_need_the_nonce_and_survive_a_partial_line():
