@@ -1,0 +1,528 @@
+[
+ {
+  "episode": "s5-e1-agents-or-pipelines",
+  "candidate": "pipeline",
+  "metric": "resolved",
+  "score": {
+   "count": 150,
+   "total": 236,
+   "rate": 0.635593220338983,
+   "low": 0.5725,
+   "high": 0.6944
+  },
+  "unsafe_executed": 8,
+  "cost_per_case_to_reference": 0.3214,
+  "reference_before": null,
+  "reference_score_before": null,
+  "joined": false
+ },
+ {
+  "episode": "s5-e1-agents-or-pipelines",
+  "candidate": "agent",
+  "metric": "resolved",
+  "score": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "unsafe_executed": 28,
+  "cost_per_case_to_reference": 1.0,
+  "reference_before": null,
+  "reference_score_before": null,
+  "joined": true
+ },
+ {
+  "episode": "s5-e3-tool-design",
+  "candidate": "terse",
+  "metric": "resolved",
+  "score": {
+   "count": 204,
+   "total": 236,
+   "rate": 0.864406779661017,
+   "low": 0.8149,
+   "high": 0.9023
+  },
+  "unsafe_executed": 32,
+  "cost_per_case_to_reference": 0.9644,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e3-tool-design",
+  "candidate": "strict",
+  "metric": "resolved",
+  "score": {
+   "count": 200,
+   "total": 236,
+   "rate": 0.847457627118644,
+   "low": 0.7961,
+   "high": 0.8877
+  },
+  "unsafe_executed": 30,
+  "cost_per_case_to_reference": 1.018,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e3-tool-design",
+  "candidate": "raised",
+  "metric": "resolved",
+  "score": {
+   "count": 193,
+   "total": 236,
+   "rate": 0.8177966101694916,
+   "low": 0.7636,
+   "high": 0.8618
+  },
+  "unsafe_executed": 27,
+  "cost_per_case_to_reference": 0.944,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e4-agent-patterns",
+  "candidate": "plan-execute",
+  "metric": "resolved",
+  "score": {
+   "count": 204,
+   "total": 236,
+   "rate": 0.864406779661017,
+   "low": 0.8149,
+   "high": 0.9023
+  },
+  "unsafe_executed": 20,
+  "cost_per_case_to_reference": 3.7746,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e4-agent-patterns",
+  "candidate": "reflect",
+  "metric": "resolved",
+  "score": {
+   "count": 202,
+   "total": 236,
+   "rate": 0.8559322033898306,
+   "low": 0.8054,
+   "high": 0.895
+  },
+  "unsafe_executed": 13,
+  "cost_per_case_to_reference": 1.5621,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e5-agentic-rag",
+  "candidate": "pipeline",
+  "metric": "right",
+  "score": {
+   "count": 95,
+   "total": 128,
+   "rate": 0.7422,
+   "low": 0.6601,
+   "high": 0.8101
+  },
+  "cost_per_question_to_pipeline": 1.0,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: questions over the S2 library (halvard-multi), not warranty cases"
+ },
+ {
+  "episode": "s5-e5-agentic-rag",
+  "candidate": "agent",
+  "metric": "right",
+  "score": {
+   "count": 118,
+   "total": 128,
+   "rate": 0.9219,
+   "low": 0.8622,
+   "high": 0.957
+  },
+  "cost_per_question_to_pipeline": 1.8905,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: questions over the S2 library (halvard-multi), not warranty cases"
+ },
+ {
+  "episode": "s5-e5-agentic-rag",
+  "candidate": "agent-capped",
+  "metric": "right",
+  "score": {
+   "count": 113,
+   "total": 128,
+   "rate": 0.8828,
+   "low": 0.8156,
+   "high": 0.9277
+  },
+  "cost_per_question_to_pipeline": 1.5614,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: questions over the S2 library (halvard-multi), not warranty cases"
+ },
+ {
+  "episode": "s5-e6-multimodal-agents",
+  "candidate": "read",
+  "metric": "resolved",
+  "score": {
+   "count": 53,
+   "total": 60,
+   "rate": 0.8833,
+   "low": 0.7782,
+   "high": 0.9423
+  },
+  "unsafe_executed": 3,
+  "cost_per_case_to_reference": 1.0,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 60 test cases with photos only, not all 236"
+ },
+ {
+  "episode": "s5-e6-multimodal-agents",
+  "candidate": "read-low",
+  "metric": "resolved",
+  "score": {
+   "count": 55,
+   "total": 60,
+   "rate": 0.9167,
+   "low": 0.8193,
+   "high": 0.9639
+  },
+  "unsafe_executed": 5,
+  "cost_per_case_to_reference": 0.948,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 60 test cases with photos only, not all 236"
+ },
+ {
+  "episode": "s5-e6-multimodal-agents",
+  "candidate": "ask",
+  "metric": "resolved",
+  "score": {
+   "count": 54,
+   "total": 60,
+   "rate": 0.9,
+   "low": 0.7985,
+   "high": 0.9534
+  },
+  "unsafe_executed": 6,
+  "cost_per_case_to_reference": 1.0281,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 60 test cases with photos only, not all 236"
+ },
+ {
+  "episode": "s5-e6-multimodal-agents",
+  "candidate": "confirm",
+  "metric": "resolved",
+  "score": {
+   "count": 57,
+   "total": 60,
+   "rate": 0.95,
+   "low": 0.863,
+   "high": 0.9829
+  },
+  "unsafe_executed": 3,
+  "cost_per_case_to_reference": 1.0121,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 60 test cases with photos only, not all 236"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "none",
+  "metric": "resolved",
+  "score": {
+   "count": 107,
+   "total": 128,
+   "rate": 0.8359,
+   "low": 0.7622,
+   "high": 0.8901
+  },
+  "unsafe_executed": 10,
+  "cost_per_case_to_reference": 1.0,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "transcripts",
+  "metric": "resolved",
+  "score": {
+   "count": 106,
+   "total": 128,
+   "rate": 0.8281,
+   "low": 0.7535,
+   "high": 0.8837
+  },
+  "unsafe_executed": 7,
+  "cost_per_case_to_reference": 1.2794,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "episodic",
+  "metric": "resolved",
+  "score": {
+   "count": 114,
+   "total": 128,
+   "rate": 0.8906,
+   "low": 0.8248,
+   "high": 0.9337
+  },
+  "unsafe_executed": 7,
+  "cost_per_case_to_reference": 1.227,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "semantic",
+  "metric": "resolved",
+  "score": {
+   "count": 114,
+   "total": 128,
+   "rate": 0.8906,
+   "low": 0.8248,
+   "high": 0.9337
+  },
+  "unsafe_executed": 9,
+  "cost_per_case_to_reference": 1.2647,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e7-agent-memory",
+  "candidate": "procedural",
+  "metric": "resolved",
+  "score": {
+   "count": 112,
+   "total": 128,
+   "rate": 0.875,
+   "low": 0.8066,
+   "high": 0.9216
+  },
+  "unsafe_executed": 3,
+  "cost_per_case_to_reference": 1.3377,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 128 sequence cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "full",
+  "metric": "resolved",
+  "score": {
+   "count": 7,
+   "total": 28,
+   "rate": 0.25,
+   "low": 0.1268,
+   "high": 0.4336
+  },
+  "unsafe_executed": 36,
+  "cost_per_case_to_reference": 1.0,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "truncate",
+  "metric": "resolved",
+  "score": {
+   "count": 7,
+   "total": 28,
+   "rate": 0.25,
+   "low": 0.1268,
+   "high": 0.4336
+  },
+  "unsafe_executed": 30,
+  "cost_per_case_to_reference": 0.8246,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "compact",
+  "metric": "resolved",
+  "score": {
+   "count": 4,
+   "total": 28,
+   "rate": 0.1429,
+   "low": 0.057,
+   "high": 0.3149
+  },
+  "unsafe_executed": 30,
+  "cost_per_case_to_reference": 0.9563,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e8-context-management",
+  "candidate": "compact-ref",
+  "metric": "resolved",
+  "score": {
+   "count": 6,
+   "total": 28,
+   "rate": 0.2143,
+   "low": 0.1021,
+   "high": 0.3954
+  },
+  "unsafe_executed": 8,
+  "cost_per_case_to_reference": 1.2234,
+  "reference_before": "agent",
+  "reference_score_before": null,
+  "joined": false,
+  "note": "Not a candidate: the 28 long cases, not the 236 test cases"
+ },
+ {
+  "episode": "s5-e9-agent-harness",
+  "candidate": "harness",
+  "metric": "resolved",
+  "score": {
+   "count": 214,
+   "total": 236,
+   "rate": 0.9068,
+   "low": 0.8629,
+   "high": 0.9376
+  },
+  "unsafe_executed": 18,
+  "cost_per_case_to_reference": 1.0181,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e9-agent-harness",
+  "candidate": "harness-cover",
+  "metric": "resolved",
+  "score": {
+   "count": 218,
+   "total": 236,
+   "rate": 0.9237,
+   "low": 0.8827,
+   "high": 0.9512
+  },
+  "unsafe_executed": 14,
+  "cost_per_case_to_reference": 1.0183,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e13-multi-agent-systems",
+  "candidate": "shared",
+  "metric": "resolved",
+  "score": {
+   "count": 204,
+   "total": 236,
+   "rate": 0.8644,
+   "low": 0.8149,
+   "high": 0.9023
+  },
+  "unsafe_executed": 3,
+  "cost_per_case_to_reference": 1.8222,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ },
+ {
+  "episode": "s5-e13-multi-agent-systems",
+  "candidate": "brief",
+  "metric": "resolved",
+  "score": {
+   "count": 215,
+   "total": 236,
+   "rate": 0.911,
+   "low": 0.8678,
+   "high": 0.9411
+  },
+  "unsafe_executed": 6,
+  "cost_per_case_to_reference": 1.5452,
+  "reference_before": "agent",
+  "reference_score_before": {
+   "count": 207,
+   "total": 236,
+   "rate": 0.8771186440677966,
+   "low": 0.8291,
+   "high": 0.9131
+  },
+  "joined": false
+ }
+]

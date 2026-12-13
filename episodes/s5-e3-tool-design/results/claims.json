@@ -1,0 +1,30 @@
+[
+ {
+  "id": "C1",
+  "title": "Clear descriptions beat terse ones",
+  "held": false,
+  "detail": {
+   "cases": 236,
+   "reference_resolved": 207,
+   "arm_resolved": 204,
+   "only_reference": 18,
+   "only_arm": 15,
+   "p": 0.728332,
+   "p_holm": 0.728332
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Returning errors beats raising them",
+  "held": true,
+  "detail": {
+   "cases": 236,
+   "reference_resolved": 207,
+   "arm_resolved": 193,
+   "only_reference": 14,
+   "only_arm": 0,
+   "p": 0.000122,
+   "p_holm": 0.000366
+  }
+ }
+]

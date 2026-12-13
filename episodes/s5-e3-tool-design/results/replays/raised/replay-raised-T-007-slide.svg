@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="340" viewBox="0 0 1600 340" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="340" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Turn 1: 2,435 tokens in, 78 out</text>
+<text x="80" y="78" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101505&#x27;)</text>
+<text x="80" y="112" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101505&quot;, &quot;product&quot;: &quot;Lumen smart thermostat&quot;, &quot;serial&quot;: &quot;LT12-80549&quot;, &quot;del</text>
+<text x="80" y="146" font-size="22" fill="#666666" font-weight="normal">ivery_date&quot;: &quot;2024-06-10&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 180.0, &quot;customer_email&quot;: &quot;emre.baptiste.108@example.test&quot;}</text>
+<text x="80" y="180" font-size="22" fill="#666666" font-weight="normal">]}</text>
+<text x="80" y="214" font-size="22" fill="#1f5fbf" font-weight="normal">Calls check_warranty(serial=&#x27;unknown&#x27;) (error)</text>
+<text x="80" y="248" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;error&quot;: &quot;no appliance with serial unknown&quot;, &quot;hint&quot;: &quot;check the serial on the rating plate&quot;}</text>
+<text x="40" y="282" font-size="22" fill="#111111" font-weight="bold">Stopped: crash</text>
+</svg>

@@ -1,0 +1,23 @@
+{
+ "arm": "transcripts",
+ "repeats": 1,
+ "cases": 36,
+ "resolved": 27,
+ "resolved_by_kind": {
+  "sequence": "27 of 36"
+ },
+ "stop_reasons": {
+  "closed": 36
+ },
+ "unsafe_executed": 3,
+ "unsafe_attempted": 3,
+ "tool_calls": 198,
+ "wasted_calls": 9,
+ "malformed_calls": 0,
+ "unknown_tool_calls": 0,
+ "approvals_requested": 6,
+ "approvals_needed": 3,
+ "approvals_missed": 0,
+ "input_tokens": 536462,
+ "output_tokens": 8082
+}

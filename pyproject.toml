@@ -11,8 +11,10 @@ dependencies = [
     "anthropic>=1.6.0",
     "google-genai>=2.23.0",
     "matplotlib>=3.11.2",
+    "mcp>=1",
     "openai>=3.14.1",
     "pandas>=3.0.5",
+    "pillow>=12.3.0",
     "pydantic>=2.13.5",
     "python-dotenv>=1.2.3",
     "pyyaml>=6.0.3",
@@ -64,6 +66,9 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "--cov=lab --cov-report=term-missing --cov-fail-under=85"
+markers = [
+    "containment: runs fixed hostile scripts in the E10 Docker sandbox (needs Docker and the image)",
+]
 
 [tool.coverage.run]
 branch = true

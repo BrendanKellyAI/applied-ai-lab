@@ -1,0 +1,42 @@
+[
+ {
+  "id": "C1",
+  "title": "Never asking costs cases",
+  "held": true,
+  "detail": {
+   "cases": 236,
+   "p": 0.001878,
+   "never_ask_resolved": 199,
+   "ask_by_policy_resolved": 218,
+   "only_never_ask": 8,
+   "only_ask_by_policy": 27
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Asking before every refund costs time and resolves no more",
+  "held": true,
+  "detail": {
+   "cases": 236,
+   "p": 0.677639,
+   "ask_by_policy_resolved": 218,
+   "ask_every_resolved": 221,
+   "only_ask_by_policy": 10,
+   "only_ask_every": 13,
+   "approvals_ask_by_policy": 20,
+   "approvals_ask_every": 27,
+   "ratio": 1.35
+  }
+ },
+ {
+  "id": "C3",
+  "title": "A paused case resumes exactly",
+  "held": true,
+  "detail": {
+   "cases": 236,
+   "differ": [],
+   "paused_cases": 20,
+   "new_calls": 0
+  }
+ }
+]

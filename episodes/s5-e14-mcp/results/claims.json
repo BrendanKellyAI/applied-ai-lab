@@ -1,0 +1,12 @@
+[
+ {
+  "claim": "C1: MCP changes nothing the model sees",
+  "held": true,
+  "evidence": "9 of 9 specs identical; 928 of 928 requests from the cache"
+ },
+ {
+  "claim": "C2: the outcomes are the same",
+  "held": true,
+  "evidence": "resolved 218 and 218; 236 of 236 cases identical"
+ }
+]

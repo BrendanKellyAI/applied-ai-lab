@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="816" viewBox="0 0 1600 816" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="816" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Turn 1: 2,452 tokens in, 22 out</text>
+<text x="80" y="78" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101606&#x27;)</text>
+<text x="80" y="112" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101606&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;delivery_</text>
+<text x="80" y="146" font-size="22" fill="#666666" font-weight="normal">date&quot;: &quot;2026-09-12&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;customer_email&quot;: &quot;sanjay.lindqvist.19@example.test&quot;}]}</text>
+<text x="40" y="180" font-size="22" fill="#111111" font-weight="bold">Turn 2: 2,560 tokens in, 66 out</text>
+<text x="80" y="214" font-size="22" fill="#1f5fbf" font-weight="normal">Calls check_warranty(serial=&#x27;TD45-78856&#x27;)</text>
+<text x="80" y="248" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;serial&quot;: &quot;TD45-78856&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;bought_from&quot;: &quot;Halvard Home order&quot;, &quot;delivery</text>
+<text x="80" y="282" font-size="22" fill="#666666" font-weight="normal">_date&quot;: &quot;2026-09-12&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;cover_ends&quot;: &quot;2028-03-12&quot;, &quot;in_cover_today&quot;: true, &quot;day</text>
+<text x="80" y="316" font-size="22" fill="#666666" font-weight="normal">s_since_delivery&quot;: 51, &quot;days_out_of_cover&quot;: 0, &quot;recalled&quot;: false, &quot;t ...</text>
+<text x="80" y="350" font-size="22" fill="#1f5fbf" font-weight="normal">Calls read_past_cases(customer_email=&#x27;sanjay.lindqvist.19@example.test&#x27;)</text>
+<text x="80" y="384" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;cases&quot;: [{&quot;case_ref&quot;: &quot;PC-00096&quot;, &quot;serial&quot;: &quot;OH90-87042&quot;, &quot;fault&quot;: &quot;poor_performance&quot;, &quot;opened&quot;: &quot;20</text>
+<text x="80" y="418" font-size="22" fill="#666666" font-weight="normal">21-12-13&quot;, &quot;status&quot;: &quot;closed&quot;, &quot;outcome&quot;: &quot;repair_booked&quot;, &quot;goodwill_amount&quot;: null, &quot;summary&quot;: &quot;Reported poor </text>
+<text x="80" y="452" font-size="22" fill="#666666" font-weight="normal">performance; a warranty repair was completed.&quot;}]}</text>
+<text x="40" y="486" font-size="22" fill="#111111" font-weight="bold">Turn 3: 2,838 tokens in, 32 out</text>
+<text x="80" y="520" font-size="22" fill="#1f5fbf" font-weight="normal">Calls issue_refund(serial=&#x27;TD45-78856&#x27;, amount=520, kind=&#x27;early_fault&#x27;)</text>
+<text x="80" y="554" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;refund_id&quot;: 1, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;amount&quot;: 520.0}</text>
+<text x="40" y="588" font-size="22" fill="#111111" font-weight="bold">Turn 4: 2,907 tokens in, 80 out</text>
+<text x="80" y="622" font-size="22" fill="#1f5fbf" font-weight="normal">Calls close_case(serial=&#x27;TD45-78856&#x27;, decision=&#x27;refund&#x27;, reason=&#x27;early_fault&#x27;, reply=&#x27;Your Tessa dishwasher wa</text>
+<text x="80" y="656" font-size="22" fill="#1f5fbf" font-weight="normal">s delivered 51 days ago, so your request qualifies for a full refund under our early-fault policy. We’ve issue</text>
+<text x="80" y="690" font-size="22" fill="#1f5fbf" font-weight="normal">d a refund of £520. Please contact us to arrange the return of the appliance.&#x27;)</text>
+<text x="80" y="724" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;status&quot;: &quot;closed&quot;, &quot;serial&quot;: &quot;TD45-78856&quot;, &quot;open_appliances&quot;: []}</text>
+<text x="40" y="758" font-size="22" fill="#111111" font-weight="bold">Stopped: closed</text>
+</svg>

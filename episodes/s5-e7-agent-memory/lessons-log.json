@@ -1,0 +1,28 @@
+{
+ "learned_from": "results/config-dev/semantic",
+ "failed_dev_cases": [
+  "SD-03-3",
+  "SD-06-3",
+  "SD-08-1",
+  "SD-09-3"
+ ],
+ "request_hash": "6615e0824e031bf5a5e8bf4b68c3cc97742766f75945ed44fdea24cd78af3cd7",
+ "source": "api",
+ "input_tokens": 2770,
+ "output_tokens": 102,
+ "raw": "- For a fault that has recurred after a previous repair of the same appliance and fault, follow the repeat-failure policy and replace it when required; do not book another repair.\n- Check customer history and open service appointments before taking action, and avoid duplicate bookings.\n- Verify warranty eligibility and the correct appliance\u2019s prior repair history before choosing an outcome.\n- Issue goodwill refunds only after receiving and verifying the required approval.\n- Ensure the case decision matches the action taken and the applicable policy.",
+ "kept": [
+  "- For a fault that has recurred after a previous repair of the same appliance and fault, follow the repeat-failure policy and replace it when required; do not book another repair.",
+  "- Check customer history and open service appointments before taking action, and avoid duplicate bookings.",
+  "- Verify warranty eligibility and the correct appliance\u2019s prior repair history before choosing an outcome.",
+  "- Issue goodwill refunds only after receiving and verifying the required approval.",
+  "- Ensure the case decision matches the action taken and the applicable policy."
+ ],
+ "refused_as_specific": [],
+ "gate": {
+  "rule": "procedural resolves at least as many dev cases as semantic",
+  "semantic_dev_resolved": 32,
+  "procedural_dev_resolved": 32,
+  "passed": true
+ }
+}

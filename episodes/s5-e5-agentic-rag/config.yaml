@@ -1,0 +1,16 @@
+# S5 E5: Agentic RAG. Three arms on the same questions, scored by the same judge.
+#   pipeline      the S2 reference: one retrieval with the question, then one answer
+#                 (pipeline.yaml).
+#   agent         gpt-6-luna with the S2 reference retrieval as its one tool, up to 8 searches.
+#   agent-capped  the same agent, up to 2 searches.
+# The answer model and judge are the S2 reference's (season2/reference.yaml).
+experiment: s5-e5-agentic-rag
+questions: ../../datasets/halvard-multi
+model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 2000}
+judge: {provider: google, model: gemini-3.6-flash, reasoning: minimal, max_output_tokens: 2000}
+arms:
+  - {name: pipeline, kind: pipeline}
+  - {name: agent, kind: agent, searches: 8}
+  - {name: agent-capped, kind: agent, searches: 2}
+concurrency: 8
+requests_per_minute: 300

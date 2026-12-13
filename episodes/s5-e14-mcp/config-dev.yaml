@@ -1,0 +1,19 @@
+# S5 E14: MCP. See PREREGISTRATION.md. Both arms are E9's harness-cover agent (the reference
+# model and policy with the four harness rules in code); only how the loop reaches the tools
+# changes. A parity run: if MCP changes nothing the model sees, every request is a cache hit.
+experiment: s5-e14-mcp
+description: Pilot on the 58 dev cases
+cases: [dev]
+concurrency: 8
+requests_per_minute: 120
+arms:
+  # The tools called directly: E9's harness-cover arm, from the cache.
+  - name: direct
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+  # The same tools listed and called over MCP, from the records and actions servers
+  # (lab.agent.mcp_tools).
+  - name: mcp
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    harness: {refund_limit: true, idempotency: true, least_privilege: true, checked_cover: true}
+    tools_via: mcp

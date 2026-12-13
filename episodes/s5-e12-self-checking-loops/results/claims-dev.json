@@ -1,0 +1,43 @@
+[
+ {
+  "id": "C1",
+  "title": "A finish test with feedback diagnoses more",
+  "held": false,
+  "detail": {
+   "cases": 15,
+   "a_correct": 14,
+   "b_correct": 15,
+   "only_a": 0,
+   "only_b": 1,
+   "p": 1.0
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Structured feedback beats the bare error",
+  "held": false,
+  "detail": {
+   "cases": 15,
+   "a_correct": 14,
+   "b_correct": 15,
+   "only_a": 0,
+   "only_b": 1,
+   "p": 1.0
+  }
+ },
+ {
+  "id": "C3",
+  "title": "The stops cost nothing",
+  "held": true,
+  "detail": {
+   "cases": 15,
+   "a_correct": 15,
+   "b_correct": 15,
+   "only_a": 0,
+   "only_b": 0,
+   "p": 1.0,
+   "tokens_structured": 26910,
+   "tokens_stop": 26910
+  }
+ }
+]

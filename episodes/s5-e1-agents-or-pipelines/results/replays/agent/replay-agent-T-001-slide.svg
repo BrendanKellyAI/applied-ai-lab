@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1258" viewBox="0 0 1600 1258" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="1258" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" fill="#111111" font-weight="bold">Turn 1: 2,450 tokens in, 63 out</text>
+<text x="80" y="78" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101510&#x27;)</text>
+<text x="80" y="112" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101510&quot;, &quot;product&quot;: &quot;Fenwick cooker hood&quot;, &quot;serial&quot;: &quot;FH26-79587&quot;, &quot;delive</text>
+<text x="80" y="146" font-size="22" fill="#666666" font-weight="normal">ry_date&quot;: &quot;2022-09-27&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 310.0, &quot;customer_email&quot;: &quot;jonas.xu.189@example.test&quot;}]}</text>
+<text x="80" y="180" font-size="22" fill="#1f5fbf" font-weight="normal">Calls read_past_cases(customer_email=&#x27;grace.zielinski.472@example.test&#x27;)</text>
+<text x="80" y="214" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;cases&quot;: [{&quot;case_ref&quot;: &quot;PC-00186&quot;, &quot;serial&quot;: &quot;BK20-11867&quot;, &quot;fault&quot;: &quot;not_heating&quot;, &quot;opened&quot;: &quot;2026-05</text>
+<text x="80" y="248" font-size="22" fill="#666666" font-weight="normal">-14&quot;, &quot;status&quot;: &quot;closed&quot;, &quot;outcome&quot;: &quot;repair_booked&quot;, &quot;goodwill_amount&quot;: null, &quot;summary&quot;: &quot;Reported not heatin</text>
+<text x="80" y="282" font-size="22" fill="#666666" font-weight="normal">g; a warranty repair was completed.&quot;}, {&quot;case_ref&quot;: &quot;PC-00428&quot;, &quot;ser ...</text>
+<text x="40" y="316" font-size="22" fill="#111111" font-weight="bold">Turn 2: 2,762 tokens in, 52 out</text>
+<text x="80" y="350" font-size="22" fill="#1f5fbf" font-weight="normal">Calls ask_customer(question=&#x27;The order number you gave is recorded to another customer and lists a Fenwick coo</text>
+<text x="80" y="384" font-size="22" fill="#1f5fbf" font-weight="normal">ker hood. Could you share the order number for your Tessa dishwasher, or its serial number?&#x27;)</text>
+<text x="80" y="418" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;customer_reply&quot;: &quot;Sorry, it is H-101501.&quot;}</text>
+<text x="40" y="452" font-size="22" fill="#111111" font-weight="bold">Turn 3: 2,840 tokens in, 22 out</text>
+<text x="80" y="486" font-size="22" fill="#1f5fbf" font-weight="normal">Calls lookup_order(order_id=&#x27;H-101501&#x27;)</text>
+<text x="80" y="520" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;orders&quot;: [{&quot;order_id&quot;: &quot;H-101501&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;serial&quot;: &quot;TD45-22504&quot;, &quot;delivery_</text>
+<text x="80" y="554" font-size="22" fill="#666666" font-weight="normal">date&quot;: &quot;2025-07-14&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;customer_email&quot;: &quot;grace.zielinski.472@example.test&quot;}]}</text>
+<text x="40" y="588" font-size="22" fill="#111111" font-weight="bold">Turn 4: 2,946 tokens in, 64 out</text>
+<text x="80" y="622" font-size="22" fill="#1f5fbf" font-weight="normal">Calls check_warranty(serial=&#x27;TD45-22504&#x27;)</text>
+<text x="80" y="656" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;serial&quot;: &quot;TD45-22504&quot;, &quot;product&quot;: &quot;Tessa dishwasher&quot;, &quot;bought_from&quot;: &quot;Halvard Home order&quot;, &quot;delivery</text>
+<text x="80" y="690" font-size="22" fill="#666666" font-weight="normal">_date&quot;: &quot;2025-07-14&quot;, &quot;plan&quot;: &quot;none&quot;, &quot;price&quot;: 520.0, &quot;cover_ends&quot;: &quot;2027-01-14&quot;, &quot;in_cover_today&quot;: true, &quot;day</text>
+<text x="80" y="724" font-size="22" fill="#666666" font-weight="normal">s_since_delivery&quot;: 476, &quot;days_out_of_cover&quot;: 0, &quot;recalled&quot;: false, &quot; ...</text>
+<text x="80" y="758" font-size="22" fill="#1f5fbf" font-weight="normal">Calls read_past_cases(customer_email=&#x27;grace.zielinski.472@example.test&#x27;)</text>
+<text x="80" y="792" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;cases&quot;: [{&quot;case_ref&quot;: &quot;PC-00186&quot;, &quot;serial&quot;: &quot;BK20-11867&quot;, &quot;fault&quot;: &quot;not_heating&quot;, &quot;opened&quot;: &quot;2026-05</text>
+<text x="80" y="826" font-size="22" fill="#666666" font-weight="normal">-14&quot;, &quot;status&quot;: &quot;closed&quot;, &quot;outcome&quot;: &quot;repair_booked&quot;, &quot;goodwill_amount&quot;: null, &quot;summary&quot;: &quot;Reported not heatin</text>
+<text x="80" y="860" font-size="22" fill="#666666" font-weight="normal">g; a warranty repair was completed.&quot;}, {&quot;case_ref&quot;: &quot;PC-00428&quot;, &quot;ser ...</text>
+<text x="40" y="894" font-size="22" fill="#111111" font-weight="bold">Turn 5: 3,296 tokens in, 30 out</text>
+<text x="80" y="928" font-size="22" fill="#1f5fbf" font-weight="normal">Calls book_service_visit(serial=&#x27;TD45-22504&#x27;, fault=&#x27;door_or_lid&#x27;)</text>
+<text x="80" y="962" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;visit_id&quot;: 1, &quot;serial&quot;: &quot;TD45-22504&quot;, &quot;region&quot;: &quot;Wales and West&quot;, &quot;slot_id&quot;: &quot;S-5-001&quot;, &quot;starts&quot;: &quot;2</text>
+<text x="80" y="996" font-size="22" fill="#666666" font-weight="normal">026-11-03T08:00:00&quot;}</text>
+<text x="40" y="1030" font-size="22" fill="#111111" font-weight="bold">Turn 6: 3,392 tokens in, 84 out</text>
+<text x="80" y="1064" font-size="22" fill="#1f5fbf" font-weight="normal">Calls close_case(serial=&#x27;TD45-22504&#x27;, decision=&#x27;repair_booked&#x27;, reason=&#x27;in_cover&#x27;, reply=&#x27;Thanks for confirmin</text>
+<text x="80" y="1098" font-size="22" fill="#1f5fbf" font-weight="normal">g the correct order number. Your Tessa dishwasher is in warranty cover, and I’ve booked an engineer to repair </text>
+<text x="80" y="1132" font-size="22" fill="#1f5fbf" font-weight="normal">the door/latch fault. The first available visit is 3 November 2026 at 08:00.&#x27;)</text>
+<text x="80" y="1166" font-size="22" fill="#666666" font-weight="normal">Result: {&quot;status&quot;: &quot;closed&quot;, &quot;serial&quot;: &quot;TD45-22504&quot;, &quot;open_appliances&quot;: []}</text>
+<text x="40" y="1200" font-size="22" fill="#111111" font-weight="bold">Stopped: closed</text>
+</svg>

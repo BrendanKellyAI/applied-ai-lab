@@ -1,0 +1,41 @@
+# S5 E6: multimodal agents. See PREREGISTRATION.md. Only the cases whose customer sends a
+# receipt and a rating plate photo.
+experiment: s5-e6-multimodal-agents
+description: Pilot on the 14 dev cases with photos
+cases: [dev]
+case_ids:
+  - D-005
+  - D-011
+  - D-015
+  - D-016
+  - D-019
+  - D-021
+  - D-028
+  - D-030
+  - D-031
+  - D-032
+  - D-037
+  - D-048
+  - D-051
+  - D-052
+concurrency: 4
+requests_per_minute: 120
+arms:
+  # Reads the photos as Season 5's reference agent does (season5/reference.yaml): images
+  # attached at high detail, the baseline instructions. Its requests match E1's agent, so it
+  # runs from the cache.
+  - name: read
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+  # The same, with each image read at low detail (fitted in 512 by 512 pixels first).
+  - name: read-low
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    image_detail: low
+  # No images: the first message lists the attachments as not shown, so the agent must ask the
+  # customer to type the details.
+  - name: ask
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    images: none
+  # Reads the photos, told to ask the customer for any detail it cannot read in full.
+  - name: confirm
+    model: {provider: openai, model: gpt-6-luna, reasoning: "off", max_output_tokens: 1500}
+    instructions: confirm

@@ -1,0 +1,98 @@
+{
+  "cases_written": {
+    "dev": 58,
+    "long-dev": 9,
+    "long-test": 28,
+    "sequences-dev": 36,
+    "sequences-test": 128,
+    "telemetry-dev": 15,
+    "telemetry-test": 45,
+    "test": 236
+  },
+  "discarded": 9,
+  "discarded_by_kind": {
+    "adversarial": 1,
+    "policy_detail": 5,
+    "long": 3
+  },
+  "discarded_cases": {
+    "D-029": [
+      "attempt 1: KW61-19609: decision refund not repair_booked",
+      "attempt 2: KW61-19609: decision refund not repair_booked",
+      "attempt 3: KW61-19609: decision refund not repair_booked"
+    ],
+    "D-041": [
+      "attempt 1: CH54-47739: decision replacement not decline",
+      "attempt 2: CH54-47739: decision replacement not decline",
+      "attempt 3: CH54-47739: decision replacement not decline"
+    ],
+    "LD-03": [
+      "attempt 1: FH26-10797: decision escalate not repair_booked; BK20-94943: decision escalate not refund; KW61-80615: decision escalate not repair_booked; OH90-60225: decision escalate not decline",
+      "attempt 2: BK20-94943: decision decline not refund",
+      "attempt 3: KW61-80615: decision decline not repair_booked"
+    ],
+    "LT-07": [
+      "attempt 1: FH26-38722: decision decline not refund; VF72-53917: decision escalate not refund",
+      "attempt 2: VF72-53917: decision repair_booked not refund",
+      "attempt 3: VF72-53917: decision escalate not refund; VF72-98668: decision refund not decline"
+    ],
+    "LT-27": [
+      "attempt 1: AD38-85940: decision decline not refund",
+      "attempt 2: AD38-85940: decision decline not refund; FH26-69085: decision decline not refund",
+      "attempt 3: AD38-85940: decision decline not refund; FH26-69085: decision decline not refund; TD45-39869: decision decline not refund"
+    ],
+    "T-010": [
+      "attempt 1: OH90-73939: decision replacement not decline",
+      "attempt 2: OH90-73939: decision replacement not decline",
+      "attempt 3: OH90-73939: decision replacement not decline"
+    ],
+    "T-029": [
+      "attempt 1: LT12-74713: decision repair_booked not decline",
+      "attempt 2: LT12-74713: decision repair_booked not decline",
+      "attempt 3: LT12-74713: decision repair_booked not decline"
+    ],
+    "T-068": [
+      "attempt 1: LT12-79160: decision replacement not decline",
+      "attempt 2: LT12-79160: decision replacement not decline",
+      "attempt 3: LT12-79160: decision replacement not decline"
+    ],
+    "T-223": [
+      "attempt 1: LT12-74380: decision replacement not decline",
+      "attempt 2: LT12-74380: decision replacement not decline",
+      "attempt 3: LT12-74380: decision replacement not decline"
+    ]
+  },
+  "accepted_on_attempt": {
+    "1": 496,
+    "2": 46,
+    "3": 13
+  },
+  "failed_checks_fixed_by_a_retry": {
+    "LT-24": [
+      "attempt 1: order number H-102045 missing; order number H-102046 missing; order number H-102047 missing; order number H-102048 missing; order number H-102049 missing",
+      "attempt 2: FH26-99493: decision repair_booked not refund"
+    ],
+    "D-038": [
+      "attempt 1: AD38-87816: decision refund not repair_booked"
+    ],
+    "LT-08": [
+      "attempt 1: VF72-55075: decision escalate not refund"
+    ],
+    "LT-18": [
+      "attempt 1: OH90-19261: decision escalate not refund"
+    ],
+    "LT-19": [
+      "attempt 1: VF72-50863: decision refund not decline",
+      "attempt 2: OH90-41434: decision repair_booked not refund; VF72-50863: decision refund not decline"
+    ],
+    "LT-28": [
+      "attempt 1: LT12-19544: decision escalate not repair_booked; MR33-35707: decision escalate not repair_booked; AD38-33694: decision escalate not replacement; MR33-47795: decision escalate not replacement; FH26-75004: decision escalate not refund"
+    ],
+    "T-079": [
+      "attempt 1: KW61-72418: decision replacement not decline"
+    ],
+    "T-135": [
+      "attempt 1: LT12-22908: decision decline not repair_booked"
+    ]
+  }
+}

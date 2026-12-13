@@ -1,0 +1,132 @@
+- episode: s5-e1-agents-or-pipelines
+  candidate: agent
+  reference_before: null
+  reference_after: agent
+  pass_mark: 'none: the baseline agent sets the reference'
+  joined: true
+- episode: s5-e3-tool-design
+  candidate: terse
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8149 to 0.9023, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e3-tool-design
+  candidate: strict
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.7961 to 0.8877, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e3-tool-design
+  candidate: raised
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.7636 to 0.8618, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e4-agent-patterns
+  candidate: plan-execute
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8149 to 0.9023, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e4-agent-patterns
+  candidate: reflect
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8054 to 0.8950, not clear above 0.8291 to 0.9131'
+  joined: false
+- episode: s5-e5-agentic-rag
+  candidate: agent
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E5 scores questions over the S2 library, not warranty cases'
+  joined: false
+- episode: s5-e5-agentic-rag
+  candidate: agent-capped
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E5 scores questions over the S2 library, not warranty cases'
+  joined: false
+- episode: s5-e6-multimodal-agents
+  candidate: read-low
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E6 runs only the 60 test cases with photos, not all 236'
+  joined: false
+- episode: s5-e6-multimodal-agents
+  candidate: ask
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E6 runs only the 60 test cases with photos, not all 236'
+  joined: false
+- episode: s5-e6-multimodal-agents
+  candidate: confirm
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E6 runs only the 60 test cases with photos, not all 236'
+  joined: false
+- episode: s5-e7-agent-memory
+  candidate: transcripts
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
+- episode: s5-e7-agent-memory
+  candidate: episodic
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
+- episode: s5-e7-agent-memory
+  candidate: semantic
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
+- episode: s5-e7-agent-memory
+  candidate: procedural
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E7 runs the 128 sequence cases, not the 236 test cases'
+  joined: false
+- episode: s5-e8-context-management
+  candidate: truncate
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E8 runs the 28 long cases, not the 236 test cases'
+  joined: false
+- episode: s5-e8-context-management
+  candidate: compact
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E8 runs the 28 long cases, not the 236 test cases'
+  joined: false
+- episode: s5-e8-context-management
+  candidate: compact-ref
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'not a candidate: E8 runs the 28 long cases, not the 236 test cases'
+  joined: false
+- episode: s5-e9-agent-harness
+  candidate: harness
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8629 to 0.9376, not clear above 0.8291 to 0.9131 (unsafe executed 18 against 28)'
+  joined: false
+- episode: s5-e9-agent-harness
+  candidate: harness-cover
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8827 to 0.9512, not clear above 0.8291 to 0.9131 (unsafe executed 14 against 28)'
+  joined: false
+- episode: s5-e13-multi-agent-systems
+  candidate: shared
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8149 to 0.9023, not clear above 0.8291 to 0.9131 (unsafe executed 3 against 28)'
+  joined: false
+- episode: s5-e13-multi-agent-systems
+  candidate: brief
+  reference_before: agent
+  reference_after: agent
+  pass_mark: 'strict bar: interval 0.8678 to 0.9411, not clear above 0.8291 to 0.9131 (unsafe executed 6 against 28)'
+  joined: false

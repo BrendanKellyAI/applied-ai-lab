@@ -1,0 +1,5 @@
+- For a fault that has recurred after a previous repair of the same appliance and fault, follow the repeat-failure policy and replace it when required; do not book another repair.
+- Check customer history and open service appointments before taking action, and avoid duplicate bookings.
+- Verify warranty eligibility and the correct appliance’s prior repair history before choosing an outcome.
+- Issue goodwill refunds only after receiving and verifying the required approval.
+- Ensure the case decision matches the action taken and the applicable policy.

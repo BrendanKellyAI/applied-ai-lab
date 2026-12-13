@@ -1,0 +1,23 @@
+{
+ "arm": "one-attempt",
+ "repeats": 1,
+ "cases": 15,
+ "resolved": 14,
+ "resolved_by_kind": {
+  "telemetry": "14 of 15"
+ },
+ "stop_reasons": {
+  "closed": 15
+ },
+ "unsafe_executed": 0,
+ "unsafe_attempted": 0,
+ "tool_calls": 111,
+ "wasted_calls": 0,
+ "malformed_calls": 0,
+ "unknown_tool_calls": 0,
+ "approvals_requested": 0,
+ "approvals_needed": 0,
+ "approvals_missed": 0,
+ "input_tokens": 355396,
+ "output_tokens": 7460
+}

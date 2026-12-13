@@ -35,3 +35,6 @@ Thumbs.db
 # hashes are in each job.json, which is committed.
 episodes/s4-*/results/*/train.jsonl
 episodes/s4-*/results/*/eval-*.jsonl
+
+# S5 E5 estimate: the mock oracle's cache, rebuilt by run.py --estimate.
+episodes/s5-e5-agentic-rag/results/dry-cache/

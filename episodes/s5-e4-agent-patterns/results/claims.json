@@ -1,0 +1,30 @@
+[
+ {
+  "id": "C1",
+  "title": "A check pass prevents unsafe actions",
+  "held": false,
+  "detail": {
+   "cases": 236,
+   "a_cases_unsafe": 24,
+   "b_cases_unsafe": 12,
+   "only_a": 19,
+   "only_b": 7,
+   "p": 0.028959,
+   "p_holm": 0.057918
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Planning first does not suit cases whose next step depends on what is found",
+  "held": false,
+  "detail": {
+   "cases": 60,
+   "reference_resolved": 48,
+   "arm_resolved": 48,
+   "only_reference": 8,
+   "only_arm": 8,
+   "p": 1.0,
+   "p_holm": 1.0
+  }
+ }
+]

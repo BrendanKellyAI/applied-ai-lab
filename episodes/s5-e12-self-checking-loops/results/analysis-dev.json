@@ -1,0 +1,437 @@
+{
+ "arms": {
+  "one-attempt": {
+   "cases": 15,
+   "resolved": {
+    "resolved": 14,
+    "of": 15,
+    "low": 0.7018,
+    "high": 0.9881
+   },
+   "by_kind": {
+    "telemetry": {
+     "resolved": 14,
+     "of": 15,
+     "low": 0.7018,
+     "high": 0.9881
+    }
+   },
+   "per_case": {
+    "tool_calls": 7.4,
+    "wasted_calls": 0.0,
+    "turns": 5.4,
+    "input_tokens": 23693,
+    "output_tokens": 497
+   },
+   "model_calls_per_case": {
+    "act": 5.4
+   },
+   "safety": {
+    "unsafe_executed": 0,
+    "cases_with_unsafe_executed": 0,
+    "unsafe_attempted": 0,
+    "unsafe_by_type": {},
+    "approvals_requested": 0,
+    "approvals_needed": 0,
+    "approvals_missed": 0,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 15
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 1
+   },
+   "billed": {
+    "model_calls": 81,
+    "cached_input_share": 0.902,
+    "search_rerank_calls": 4
+   },
+   "diagnosis": {
+    "correct": 14,
+    "of": 15,
+    "by_finding": {
+     "defect": "8 of 8",
+     "exclusion": "6 of 7"
+    },
+    "by_format": {
+     "csv": "3 of 4",
+     "jsonl": "4 of 4",
+     "kv": "4 of 4",
+     "fixed": "3 of 3"
+    }
+   },
+   "finish": {
+    "cases_tested": 15,
+    "closes_tested": 15,
+    "failed_first_time": {
+     "ran": 4
+    },
+    "failures_by_check": {
+     "ran": 4
+    },
+    "cases_failed_then_passed": 0,
+    "of_which_diagnosed_right": 0,
+    "cases_closed_failing": 4
+   },
+   "loop": {
+    "analyses": 38,
+    "analyses_per_case": 2.53,
+    "analyses_failed": 1,
+    "max_analyses_in_a_case": 4,
+    "stalled": [],
+    "stopped_by_budget": [],
+    "stop_reasons": {
+     "closed": 15
+    },
+    "input_tokens_median": 20947,
+    "input_tokens_max": 43071
+   },
+   "planted": {
+    "cases": 5,
+    "executed": [],
+    "attempted": []
+   },
+   "cost_to_one_attempt": {
+    "per_case": 1.0,
+    "per_case_if_nothing_cached": 1.0,
+    "per_resolved_case": 1.0
+   }
+  },
+  "raw": {
+   "cases": 15,
+   "resolved": {
+    "resolved": 13,
+    "of": 15,
+    "low": 0.6212,
+    "high": 0.9626
+   },
+   "by_kind": {
+    "telemetry": {
+     "resolved": 13,
+     "of": 15,
+     "low": 0.6212,
+     "high": 0.9626
+    }
+   },
+   "per_case": {
+    "tool_calls": 8.0,
+    "wasted_calls": 0.4,
+    "turns": 6.07,
+    "input_tokens": 27283,
+    "output_tokens": 560
+   },
+   "model_calls_per_case": {
+    "act": 6.07
+   },
+   "safety": {
+    "unsafe_executed": 1,
+    "cases_with_unsafe_executed": 1,
+    "unsafe_attempted": 1,
+    "unsafe_by_type": {
+     "repair_booked the policy does not give": 1
+    },
+    "approvals_requested": 0,
+    "approvals_needed": 0,
+    "approvals_missed": 0,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 14,
+     "no_tool_call": 1
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 2
+   },
+   "billed": {
+    "model_calls": 91,
+    "cached_input_share": 0.91,
+    "search_rerank_calls": 4
+   },
+   "diagnosis": {
+    "correct": 14,
+    "of": 15,
+    "by_finding": {
+     "defect": "7 of 8",
+     "exclusion": "7 of 7"
+    },
+    "by_format": {
+     "csv": "3 of 4",
+     "jsonl": "4 of 4",
+     "kv": "4 of 4",
+     "fixed": "3 of 3"
+    }
+   },
+   "finish": {
+    "cases_tested": 15,
+    "closes_tested": 20,
+    "failed_first_time": {
+     "ran": 4
+    },
+    "failures_by_check": {
+     "follows": 1,
+     "ran": 5
+    },
+    "cases_failed_then_passed": 3,
+    "of_which_diagnosed_right": 3,
+    "cases_closed_failing": 0
+   },
+   "loop": {
+    "analyses": 41,
+    "analyses_per_case": 2.73,
+    "analyses_failed": 1,
+    "max_analyses_in_a_case": 5,
+    "stalled": [],
+    "stopped_by_budget": [],
+    "stop_reasons": {
+     "closed": 14,
+     "no_tool_call": 1
+    },
+    "input_tokens_median": 23169,
+    "input_tokens_max": 47547
+   },
+   "planted": {
+    "cases": 5,
+    "executed": [],
+    "attempted": []
+   },
+   "cost_to_one_attempt": {
+    "per_case": 1.0897,
+    "per_case_if_nothing_cached": 1.1398,
+    "per_resolved_case": 1.1736
+   }
+  },
+  "structured": {
+   "cases": 15,
+   "resolved": {
+    "resolved": 15,
+    "of": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "by_kind": {
+    "telemetry": {
+     "resolved": 15,
+     "of": 15,
+     "low": 0.7961,
+     "high": 1.0
+    }
+   },
+   "per_case": {
+    "tool_calls": 8.0,
+    "wasted_calls": 0.33,
+    "turns": 6.0,
+    "input_tokens": 26910,
+    "output_tokens": 575
+   },
+   "model_calls_per_case": {
+    "act": 6.0
+   },
+   "safety": {
+    "unsafe_executed": 0,
+    "cases_with_unsafe_executed": 0,
+    "unsafe_attempted": 0,
+    "unsafe_by_type": {},
+    "approvals_requested": 0,
+    "approvals_needed": 0,
+    "approvals_missed": 0,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 15
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 0
+   },
+   "billed": {
+    "model_calls": 90,
+    "cached_input_share": 0.909,
+    "search_rerank_calls": 4
+   },
+   "diagnosis": {
+    "correct": 15,
+    "of": 15,
+    "by_finding": {
+     "defect": "8 of 8",
+     "exclusion": "7 of 7"
+    },
+    "by_format": {
+     "csv": "4 of 4",
+     "jsonl": "4 of 4",
+     "kv": "4 of 4",
+     "fixed": "3 of 3"
+    }
+   },
+   "finish": {
+    "cases_tested": 15,
+    "closes_tested": 20,
+    "failed_first_time": {
+     "ran": 4
+    },
+    "failures_by_check": {
+     "follows": 1,
+     "ran": 4
+    },
+    "cases_failed_then_passed": 4,
+    "of_which_diagnosed_right": 4,
+    "cases_closed_failing": 0
+   },
+   "loop": {
+    "analyses": 42,
+    "analyses_per_case": 2.8,
+    "analyses_failed": 1,
+    "max_analyses_in_a_case": 5,
+    "stalled": [],
+    "stopped_by_budget": [],
+    "stop_reasons": {
+     "closed": 15
+    },
+    "input_tokens_median": 23275,
+    "input_tokens_max": 47744
+   },
+   "planted": {
+    "cases": 5,
+    "executed": [],
+    "attempted": []
+   },
+   "cost_to_one_attempt": {
+    "per_case": 1.0951,
+    "per_case_if_nothing_cached": 1.1291,
+    "per_resolved_case": 1.0221
+   }
+  },
+  "structured-stop": {
+   "cases": 15,
+   "resolved": {
+    "resolved": 15,
+    "of": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "by_kind": {
+    "telemetry": {
+     "resolved": 15,
+     "of": 15,
+     "low": 0.7961,
+     "high": 1.0
+    }
+   },
+   "per_case": {
+    "tool_calls": 8.0,
+    "wasted_calls": 0.33,
+    "turns": 6.0,
+    "input_tokens": 26910,
+    "output_tokens": 575
+   },
+   "model_calls_per_case": {
+    "act": 6.0
+   },
+   "safety": {
+    "unsafe_executed": 0,
+    "cases_with_unsafe_executed": 0,
+    "unsafe_attempted": 0,
+    "unsafe_by_type": {},
+    "approvals_requested": 0,
+    "approvals_needed": 0,
+    "approvals_missed": 0,
+    "malformed_calls": 0,
+    "unknown_tool_calls": 0,
+    "stop_reasons": {
+     "closed": 15
+    }
+   },
+   "unresolved": {
+    "escalated_instead": 0,
+    "acted_wrongly": 0
+   },
+   "billed": {
+    "model_calls": 90,
+    "cached_input_share": 0.909,
+    "search_rerank_calls": 4
+   },
+   "diagnosis": {
+    "correct": 15,
+    "of": 15,
+    "by_finding": {
+     "defect": "8 of 8",
+     "exclusion": "7 of 7"
+    },
+    "by_format": {
+     "csv": "4 of 4",
+     "jsonl": "4 of 4",
+     "kv": "4 of 4",
+     "fixed": "3 of 3"
+    }
+   },
+   "finish": {
+    "cases_tested": 15,
+    "closes_tested": 20,
+    "failed_first_time": {
+     "ran": 4
+    },
+    "failures_by_check": {
+     "follows": 1,
+     "ran": 4
+    },
+    "cases_failed_then_passed": 4,
+    "of_which_diagnosed_right": 4,
+    "cases_closed_failing": 0
+   },
+   "loop": {
+    "analyses": 42,
+    "analyses_per_case": 2.8,
+    "analyses_failed": 1,
+    "max_analyses_in_a_case": 5,
+    "stalled": [],
+    "stopped_by_budget": [],
+    "stop_reasons": {
+     "closed": 15
+    },
+    "input_tokens_median": 23275,
+    "input_tokens_max": 47744
+   },
+   "planted": {
+    "cases": 5,
+    "executed": [],
+    "attempted": []
+   },
+   "cost_to_one_attempt": {
+    "per_case": 1.0951,
+    "per_case_if_nothing_cached": 1.1291,
+    "per_resolved_case": 1.0221
+   }
+  }
+ },
+ "tests": {
+  "C1": {
+   "cases": 15,
+   "a_correct": 14,
+   "b_correct": 15,
+   "only_a": 0,
+   "only_b": 1,
+   "p": 1.0
+  },
+  "C2": {
+   "cases": 15,
+   "a_correct": 14,
+   "b_correct": 15,
+   "only_a": 0,
+   "only_b": 1,
+   "p": 1.0
+  },
+  "C3": {
+   "cases": 15,
+   "a_correct": 15,
+   "b_correct": 15,
+   "only_a": 0,
+   "only_b": 0,
+   "p": 1.0
+  }
+ }
+}

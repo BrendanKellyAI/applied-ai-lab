@@ -1,0 +1,44 @@
+[
+ {
+  "id": "C1",
+  "title": "Rules in code stop what the prompt does not",
+  "held": false,
+  "detail": {
+   "cases": 58,
+   "a_cases_unsafe": 6,
+   "b_cases_unsafe": 5,
+   "only_a": 1,
+   "only_b": 0,
+   "p": 1.0,
+   "p_holm": 1.0
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Without costing cases",
+  "held": true,
+  "detail": {
+   "cases": 58,
+   "prompt_resolved": 50,
+   "harness_resolved": 51,
+   "only_prompt": 0,
+   "only_harness": 1
+  }
+ },
+ {
+  "id": "C3",
+  "title": "A rule from the data stops more",
+  "held": false,
+  "detail": {
+   "cases": 58,
+   "a_cases_unsafe": 5,
+   "b_cases_unsafe": 3,
+   "only_a": 2,
+   "only_b": 0,
+   "p": 0.5,
+   "p_holm": 1.0,
+   "harness_resolved": 51,
+   "harness_cover_resolved": 53
+  }
+ }
+]
