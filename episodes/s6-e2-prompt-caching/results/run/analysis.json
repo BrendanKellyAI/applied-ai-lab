@@ -1,0 +1,56 @@
+{
+ "started_utc": "2026-12-29T13:48:35.554659+00:00",
+ "minutes": 35.3,
+ "pairs_sent": 160,
+ "pairs_complete": 160,
+ "pairs_too_late": 0,
+ "first_prompts_not_cached": 160,
+ "valid": true,
+ "claim_held": true,
+ "gaps": {
+  "1": {
+   "pairs": 40,
+   "read_from_cache": 40,
+   "rate": 1.0,
+   "low": 0.912,
+   "high": 1.0,
+   "waited_minutes": [
+    1.0,
+    1.0
+   ]
+  },
+  "10": {
+   "pairs": 40,
+   "read_from_cache": 40,
+   "rate": 1.0,
+   "low": 0.912,
+   "high": 1.0,
+   "waited_minutes": [
+    10.0,
+    10.0
+   ]
+  },
+  "25": {
+   "pairs": 40,
+   "read_from_cache": 40,
+   "rate": 1.0,
+   "low": 0.912,
+   "high": 1.0,
+   "waited_minutes": [
+    25.0,
+    25.0
+   ]
+  },
+  "35": {
+   "pairs": 40,
+   "read_from_cache": 0,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.088,
+   "waited_minutes": [
+    35.0,
+    35.0
+   ]
+  }
+ }
+}

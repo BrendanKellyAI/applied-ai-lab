@@ -136,9 +136,11 @@ def cheap_count(monkeypatch):
 
 
 def test_a_live_run_needs_a_budget_before_it_reads_any_key(tmp_path, cheap_count):
+    config = tmp_path / "config.yaml"
+    config.write_text(GAP_CONFIG.read_text(encoding="utf-8"), encoding="utf-8")
     prices, env = tmp_path / "prices.yaml", tmp_path / ".env"
     args = ["economics", "cache-gap", "--live", "--prices", str(prices), "--env-file", str(env)]
-    shown = CliRunner().invoke(app, args)
+    shown = CliRunner().invoke(app, [*args, "--config", str(config)])
 
     assert shown.exit_code == 1
     assert "Refusing: set budgets.s6-e2-prompt-caching" in shown.output

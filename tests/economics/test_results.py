@@ -1,6 +1,7 @@
 """The published figures: they match the committed results, and the sources they came from."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -11,8 +12,9 @@ from lab.economics import charts
 from lab.economics.export import LEADERBOARD, TRIAGE, draft_rows, reasoning_rows
 from lab.economics.results import (
     EPISODES,
-    RECORDED_NAME,
+    _call_cost,
     _contacts_to_pay,
+    e2_gap_costs,
     warranty_outcomes,
     write_results,
 )
@@ -29,8 +31,7 @@ def written(inputs, tmp_path_factory):
 
 @pytest.mark.parametrize("episode", EPISODES)
 def test_committed_results_are_reproduced(written, episode):
-    name = RECORDED_NAME.get(episode, "results.json")
-    committed = Path("episodes") / episode / "results" / name
+    committed = Path("episodes") / episode / "results" / "results.json"
 
     assert json.loads(committed.read_text(encoding="utf-8")) == json.loads(
         json.dumps(written[0][episode])
@@ -64,6 +65,19 @@ def test_the_warranty_options_include_the_case_that_was_decided(written):
     assert agent["net_present_value"] == case["systems"]["warranty"]["net_present_value"]
     assert agent["net_present_value"] == errors["value_at_rate"][1]
     assert errors["most_wrong_that_would_be_funded"] <= errors["most_wrong_with_positive_value"]
+
+
+def test_a_prompt_read_from_the_cache_is_priced_from_its_recorded_counts(inputs):
+    first = {"input_tokens": 1155, "cached_tokens": 0, "written_tokens": 1155, "output_tokens": 0}
+    second = {**first, "cached_tokens": 1155, "written_tokens": 0}
+
+    # gpt-6-luna: 0.125 to store, 0.01 to read back, per million tokens.
+    assert _call_cost(inputs, "gpt-6-luna", first) == pytest.approx(1155 * 0.125 / 1e6)
+    assert _call_cost(inputs, "gpt-6-luna", second) == pytest.approx(1155 * 0.01 / 1e6)
+
+
+def test_e2_has_no_gap_result_before_its_run(inputs, tmp_path):
+    assert e2_gap_costs(replace(inputs, root=tmp_path)) is None
 
 
 def test_a_switch_that_saves_nothing_never_pays():

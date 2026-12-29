@@ -1,6 +1,6 @@
 # Season 6: AI economics, episode guide
 
-Status: **approved by Brendan, 29 December 2026** (titles, prices shown in S6 only, volumes). The code is built and E1 and E3 to E11 are computed. **E2's paid run waits for approval.** E0, E12 and the deck handovers follow it.
+Status: **approved by Brendan, 29 December 2026** (titles, prices shown in S6 only, volumes). The code is built and E1 to E11 are done, E2's paid run included. E0, E12 and the deck handovers are left.
 
 **Subtitle (proposed):** What AI really costs, and how to tell whether it pays
 
@@ -70,7 +70,7 @@ S5 E1 used 20,000 warranty cases a month as a stand-alone example. S6 uses S3's 
 Each episode's README has its result, decision rule and limits. Halvard's business inputs are invented.
 
 - **[E1](../episodes/s6-e1-token-pricing/README.md):** one bill, line by line. Cached input was 81% of the warranty agent's tokens and 21% of its cost.
-- **[E2](../episodes/s6-e2-prompt-caching/README.md):** Season 4's 1,193-token prompt cost a third of its 947-token one. The run tests the same saving after gaps of 1 to 35 minutes.
+- **[E2](../episodes/s6-e2-prompt-caching/README.md):** Season 4's 1,193-token prompt cost a third of its 947-token one. The saving held for repeats 25 minutes apart and was gone at 35.
 - **[E3](../episodes/s6-e3-unit-economics/README.md):** the agent with rules in code costs GBP 5.80 per resolved case, the pipeline 7.38. The model is a fraction of a penny of either.
 - **[E4](../episodes/s6-e4-cost-of-errors/README.md):** the pipeline becomes the cheaper system once a mistake costs more than about GBP 49.
 - **[E5](../episodes/s6-e5-cost-forecasting/README.md):** estimates from an experiment's own pilot were within 13%; the others ran from 0.4 to 1.7 times.
@@ -110,7 +110,7 @@ The package is `src/lab/economics/`, with tests and no new dependencies.
 
 ## Models and spend
 
-- One paid run, E2, on `gpt-6-luna`: 320 calls, about 380,000 input tokens, USD 0.08 at most, in about 37 minutes ([estimate](../episodes/s6-e2-prompt-caching/ESTIMATE.md)).
+- One paid run, E2, on `gpt-6-luna`: 320 calls, about 380,000 input tokens, USD 0.037, in 35 minutes ([estimate](../episodes/s6-e2-prompt-caching/ESTIMATE.md)).
 - No expensive model is called. E7 reuses S3's recorded answers.
 - No GPU job. E8 uses S4's recorded times.
 

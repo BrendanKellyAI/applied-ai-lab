@@ -13,6 +13,7 @@ from typing import Any, Literal
 from lab.economics import routing
 from lab.economics.assumptions import ASSUMPTIONS_FILE, Assumptions, load_assumptions
 from lab.economics.business_case import Measured, decide, month, ownership
+from lab.economics.cache_gap import complete_pair
 from lab.economics.export import LEADERBOARD, MODEL_CHANGE, TRIAGE_MESSAGES
 from lab.economics.forecast import FORECASTS_FILE, budget_range, load_forecasts, spread
 from lab.economics.hosting import Host, break_even_messages
@@ -44,6 +45,8 @@ AGENT_RESULTS = {
 TRIAGE_ANALYSIS = "episodes/s4-e2-instructions-first/results/analysis-task-a-test.json"
 TUNED_JOB = "episodes/s4-e5-does-fine-tuning-beat-a-good-prompt/results/e5-tuned-short/job.json"
 Bound = Literal["low", "high"]
+E2_RUN = "episodes/s6-e2-prompt-caching/results/run"
+E2_MODEL = "gpt-6-luna"
 WRONG_COSTS = (0, 15, 30, 75, 150)
 
 
@@ -153,6 +156,48 @@ def e1_token_pricing(i: Inputs) -> dict[str, Any]:
             ),
         }
     return {"bills": bills, "reasoning": reasoning, "batch_share": i.rates.batch_share_of_price}
+
+
+def _call_cost(i: Inputs, model: str, call: dict[str, Any]) -> float:
+    """One E2 call at list price. Exact, because its cache writes were recorded."""
+    usage = Usage(
+        arm="e2",
+        stage="call",
+        model=model,
+        items=1,
+        calls=1,
+        input_tokens=call["input_tokens"],
+        cached_tokens=call["cached_tokens"] or 0,
+        long_fresh_tokens=0,
+        written_tokens=call["written_tokens"] or 0,
+        output_tokens=call["output_tokens"],
+        reasoning_tokens=0,
+        source=E2_RUN,
+    )
+    return i.rates.cost(usage).high
+
+
+def e2_gap_costs(i: Inputs) -> dict[str, Any] | None:
+    """What the second prompt cost against the first, at each gap. None before the run."""
+    folder = i.root / E2_RUN
+    if not (folder / "analysis.json").exists():
+        return None
+    analysis = _json(folder / "analysis.json")
+    lines = (folder / "pairs.jsonl").read_text(encoding="utf-8").splitlines()
+    rows = [r for r in map(json.loads, lines) if complete_pair(r)]
+    gaps = {}
+    for gap, found in analysis["gaps"].items():
+        mine = [r for r in rows if f"{r['gap_minutes']:g}" == gap]
+        first, second = (
+            sum(_call_cost(i, E2_MODEL, r[which]) for r in mine) for which in ("first", "second")
+        )
+        gaps[gap] = {**found, "second_cost_to_first": round(second / first, 3)}
+    spent = sum(_call_cost(i, E2_MODEL, r[w]) for r in rows for w in ("first", "second"))
+    return {"claim_held": analysis["claim_held"], "usd_spent": round(spent, 4), "gaps": gaps}
+
+
+def e2_caching(i: Inputs) -> dict[str, Any]:
+    return {"back_to_back": e2_recorded(i), "after_a_gap": e2_gap_costs(i)}
 
 
 def e2_recorded(i: Inputs) -> dict[str, Any]:
@@ -447,7 +492,7 @@ def warranty_error_check(i: Inputs, m: Measured) -> dict[str, Any]:
 
 EPISODES = {
     "s6-e1-token-pricing": e1_token_pricing,
-    "s6-e2-prompt-caching": e2_recorded,
+    "s6-e2-prompt-caching": e2_caching,
     "s6-e3-unit-economics": e3_unit_costs,
     "s6-e4-cost-of-errors": e4_cost_of_errors,
     "s6-e5-cost-forecasting": e5_forecasts,
@@ -458,14 +503,13 @@ EPISODES = {
     "s6-e10-vendor-pricing": e10_fair_prices,
     "s6-e11-business-case": e11_business_case,
 }
-RECORDED_NAME = {"s6-e2-prompt-caching": "recorded.json"}
 
 
 def write_results(i: Inputs, out: Path) -> dict[str, dict[str, Any]]:
     written = {}
     for episode, compute in EPISODES.items():
         data = {"rates_checked": i.rates.checked.isoformat(), **compute(i)}
-        path = out / episode / "results" / RECORDED_NAME.get(episode, "results.json")
+        path = out / episode / "results" / "results.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
         written[episode] = data

@@ -233,7 +233,7 @@ def _row(pair: Pair, first: dict[str, Any], second: dict[str, Any] | None) -> di
     }
 
 
-def _complete(row: dict[str, Any]) -> bool:
+def complete_pair(row: dict[str, Any]) -> bool:
     return all(row[k] is not None and not row[k]["error"] for k in ("first", "second"))
 
 
@@ -246,7 +246,7 @@ def _hit(call: dict[str, Any]) -> bool:
 
 
 def analyse(rows: Sequence[dict[str, Any]], plan: GapPlan) -> dict[str, Any]:
-    finished = [r for r in rows if _complete(r)]
+    finished = [r for r in rows if complete_pair(r)]
     complete = [r for r in finished if _on_time(r, plan)]
     fresh_first = sum(not _hit(r["first"]) for r in complete)
     gaps = {}

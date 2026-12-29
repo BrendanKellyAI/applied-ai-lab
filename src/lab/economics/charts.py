@@ -67,6 +67,7 @@ def token_pricing(r: Mapping[str, Any]) -> Bars:
 
 
 def prompt_caching(r: Mapping[str, Any]) -> Bars:
+    r = r["back_to_back"]
     arms = {
         "one-line": "One line\n308 tokens",
         "definitions": "Definitions\n947 tokens",
@@ -82,9 +83,26 @@ def prompt_caching(r: Mapping[str, Any]) -> Bars:
             "s6-e2-recorded",
             "Cost per message, multiple of the 947-token prompt",
             "600 messages each",
-            footnote="Calls sent back to back; slower traffic not yet tested",
+            footnote="Calls sent back to back",
         ),
         "{:.1f}",
+    )
+
+
+def cache_gaps(r: Mapping[str, Any]) -> Bars:
+    gaps = r["after_a_gap"]["gaps"]
+    return Bars(
+        [f"{gap} min\n{g['read_from_cache']} of {g['pairs']}" for gap, g in gaps.items()],
+        [("Read from the cache", [g["read_from_cache"] / g["pairs"] for g in gaps.values()])],
+        None,
+        ChartSpec(
+            "s6-e2-gaps",
+            "Repeated prompts read from the cache, by wait",
+            "40 pairs a gap",
+            no_highlight_note="OpenAI documents a life of at least 30 minutes",
+            footnote="gpt-6-luna, 29 December 2026",
+        ),
+        "{:.0%}",
     )
 
 
@@ -310,4 +328,7 @@ def draw_all(results: Mapping[str, Mapping[str, Any]], out: Path) -> list[Path]:
     paths: list[Path] = []
     for episode, data in results.items():
         paths += _draw(CHARTS[episode](data), out / episode / "results" / "charts")
+    caching = results.get("s6-e2-prompt-caching")
+    if caching and caching["after_a_gap"]:
+        paths += _draw(cache_gaps(caching), out / "s6-e2-prompt-caching" / "results" / "charts")
     return paths

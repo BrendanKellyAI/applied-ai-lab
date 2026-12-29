@@ -1,0 +1,104 @@
+{
+ "rates_checked": "2026-12-29",
+ "back_to_back": {
+  "one-line": {
+   "tokens_a_message": 308,
+   "cached_share": 0.0,
+   "usd_per_1000": [
+    0.04446,
+    0.04446
+   ],
+   "cost_to_definitions": 0.41
+  },
+  "definitions": {
+   "tokens_a_message": 947,
+   "cached_share": 0.0,
+   "usd_per_1000": [
+    0.10834,
+    0.10855
+   ],
+   "cost_to_definitions": 1.0
+  },
+  "unsure": {
+   "tokens_a_message": 1193,
+   "cached_share": 0.915,
+   "usd_per_1000": [
+    0.03473,
+    0.03728
+   ],
+   "cost_to_definitions": 0.33
+  },
+  "8-examples": {
+   "tokens_a_message": 1512,
+   "cached_share": 0.932,
+   "usd_per_1000": [
+    0.03796,
+    0.04052
+   ],
+   "cost_to_definitions": 0.36
+  },
+  "32-examples": {
+   "tokens_a_message": 4654,
+   "cached_share": 0.977,
+   "usd_per_1000": [
+    0.06986,
+    0.07255
+   ],
+   "cost_to_definitions": 0.66
+  }
+ },
+ "after_a_gap": {
+  "claim_held": true,
+  "usd_spent": 0.0372,
+  "gaps": {
+   "1": {
+    "pairs": 40,
+    "read_from_cache": 40,
+    "rate": 1.0,
+    "low": 0.912,
+    "high": 1.0,
+    "waited_minutes": [
+     1.0,
+     1.0
+    ],
+    "second_cost_to_first": 0.221
+   },
+   "10": {
+    "pairs": 40,
+    "read_from_cache": 40,
+    "rate": 1.0,
+    "low": 0.912,
+    "high": 1.0,
+    "waited_minutes": [
+     10.0,
+     10.0
+    ],
+    "second_cost_to_first": 0.227
+   },
+   "25": {
+    "pairs": 40,
+    "read_from_cache": 40,
+    "rate": 1.0,
+    "low": 0.912,
+    "high": 1.0,
+    "waited_minutes": [
+     25.0,
+     25.0
+    ],
+    "second_cost_to_first": 0.229
+   },
+   "35": {
+    "pairs": 40,
+    "read_from_cache": 0,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.088,
+    "waited_minutes": [
+     35.0,
+     35.0
+    ],
+    "second_cost_to_first": 0.995
+   }
+  }
+ }
+}
