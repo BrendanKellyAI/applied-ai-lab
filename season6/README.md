@@ -15,18 +15,18 @@ Status: **proposed, 29 December 2026.** Nothing is built. Titles, slugs, acts an
 | Ep | Title | Tag | Question it answers | Read it when | Builds on |
 |---|---|---|---|---|---|
 | E0 | Season 6 intro: AI economics | | What will this season help you decide? | You are starting out | S3, S4, S5 |
-| E1 | Token pricing: how an AI model bill is made up | Calculation | What are you paying for: input, cached input, output, reasoning, images? | The first invoice arrives | S1 E2, E10, E11 |
-| E2 | Prompt caching: when a longer prompt costs less | Experiment | When does repeated text get cheaper, and does the saving survive real traffic? | Your prompts are long and repeated | E1, S4 E2, E3 |
-| E3 | Unit economics: the cost of one resolved case | Calculation | What does one correct outcome cost, not one call? | Someone quotes a cost per token | E1, S5 E1 |
+| E1 | Token pricing: what you pay for when you use an AI model | Calculation | What are you paying for: input, cached input, output, reasoning, images? | The first invoice arrives | S1 E2, E10, E11 |
+| E2 | Prompt caching: paying less for repeated text | Experiment | When does repeated text get cheaper, and does the saving survive real traffic? | Your prompts are long and repeated | E1, S4 E2, E3 |
+| E3 | Unit economics: the cost of each completed task | Calculation | What does one correct outcome cost, not one call? | Someone quotes a cost per token | E1, S5 E1 |
 | E4 | The cost of errors and human review | Calculation | When is the more expensive system the cheaper one? | A cheap option makes more mistakes | E3, S3 E4, S5 E9, E11 |
 | E5 | AI cost forecasting: from a pilot to a monthly budget | Calculation | How far out will your estimate be, and what limits the damage? | Finance asks for next year's number | E1, E3, S5 estimates |
 | E6 | Total cost of ownership: build, run and maintain | | What does the system cost over three years, beyond the model? | A business case shows only API costs | E3, E5, S3 E8 |
-| E7 | Model routing: can a cheaper model do most of the work? | Calculation | How much could routing save, and what is the most it could gain? | Someone proposes a router, or a bigger model | E3, S3 E3, E7 |
-| E8 | Self-hosting an open model: when it beats an API | Calculation | At what volume does your own GPU cost less? | Someone says "let's host our own" | E6, S4 E5, E11 |
-| E9 | Switching costs: the price of changing model or provider | Calculation | What does it cost to move, and what does it cost to stay? | A provider changes a price or retires a model | S2 E12, S3 E9 |
+| E7 | Model routing: sending simple requests to a cheaper model | Calculation | How much could routing save, and what is the most it could gain? | Someone proposes a router, or a bigger model | E3, S3 E3, E7 |
+| E8 | Self-hosting an open model: when it costs less than an API | Calculation | At what volume does your own GPU cost less? | Someone says "let's host our own" | E6, S4 E5, E11 |
+| E9 | Switching costs: what it costs to change AI model or provider | Calculation | What does it cost to move, and what does it cost to stay? | A provider changes a price or retires a model | S2 E12, S3 E9 |
 | E10 | AI vendor pricing: per token, per seat or per outcome | | Which pricing model puts the risk on whom? | You are comparing build with buy | E3, E6, S3 E8 |
-| E11 | The AI business case: payback, sensitivity and when to stop | Decision | Does it pay, and which assumption would change the answer? | You are asking for budget | Whole season, S3 E10 |
-| E12 | Season 6 recap: the economics card | Recap | What are the season's decision rules? | You need the whole season on one page | Whole season |
+| E11 | The AI business case: costs, payback and when to stop | Decision | Does it pay, and which assumption would change the answer? | You are asking for budget | Whole season, S3 E10 |
+| E12 | Season 6 recap: decision rules for AI costs | Recap | What are the season's decision rules? | You need the whole season on one page | Whole season |
 
 **Tags.** *Calculation* means arithmetic over usage already recorded in this repo: no new calls, and no "claim held", because the results were known before the season was planned. *Experiment* means new calls with a pre-registration. E2 is the only one.
 
