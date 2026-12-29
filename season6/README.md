@@ -1,6 +1,6 @@
 # Season 6: AI economics, episode guide
 
-Status: **approved by Brendan, 29 December 2026** (titles, prices shown in S6 only, volumes). The code is being built.
+Status: **approved by Brendan, 29 December 2026** (titles, prices shown in S6 only, volumes). The code is built and E1 and E3 to E11 are computed. **E2's paid run waits for approval.** E0, E12 and the deck handovers follow it.
 
 **Subtitle (proposed):** What AI really costs, and how to tell whether it pays
 
@@ -67,31 +67,31 @@ S5 E1 used 20,000 warranty cases a month as a stand-alone example. S6 uses S3's 
 
 ## Episode notes
 
-Figures marked "first look" are quick sums made while planning, to check that each episode has something to say. They are recomputed and tested in the build.
+Each episode's README has its result, decision rule and limits. Halvard's business inputs are invented.
 
-- **E1:** one bill, line by line, from recorded calls. Output and reasoning tokens cost more than input; S1 E10 has reasoning tokens to show it. Includes batch discounts, checked against provider pages at build time.
-- **E2:** first look: S4's 1,193-token triage prompt cost about a third of its 947-token one, because 91% of the longer prompt was billed at the cached rate and none of the shorter one was. Those calls ran back to back. The experiment tests what a real desk would see: the same prefix sent again after gaps from seconds to 30 minutes.
-- **E3:** cost per call, per case, then per resolved case, with staff time added. First look: the agent's model cost per case is a small fraction of a penny, so staff minutes decide the answer.
-- **E4:** adds the cost of wrong outcomes. Pipeline against agent (S5 E1), rules in code (E9), and approvals (E11: never asking used 210 human minutes against 70).
-- **E5:** S5 recorded an estimate before each run and the actual after it. E1 used under half its estimate; E4's pilot read 1.3 times its own. Shows the spread, then budgets as ranges with caps.
-- **E6:** teaching deck with a worked three-year sheet: build, evaluation, maintenance, model changes, review time, model bill.
-- **E7:** S3 E3 ran eight models on the same 520 questions, so a router can be replayed answer by answer. First look: even a perfect router between the cheapest model and a top one gains about 10 answers in 520. Rule: work out the ceiling before building the router.
-- **E8:** S4 measured GPU and laptop speed for the tuned model. First look: at 45,000 messages a month Halvard is about 50 to 150 times below break-even for an always-on GPU, at assumed rental rates. Also covers what changes the answer: volume, dearer models, data that may not leave, spare hardware.
-- **E9:** S3 E9 switched provider and version: totals barely moved, 18 to 41 answers changed, and cost per item rose 1.8 to 3.4 times. S2 E12 covers re-embedding. Staying has a price too: a provider can change its rates.
-- **E10:** teaching deck: the same case priced three ways, with who carries the risk of volume, of errors and of long cases. Names pricing models, not a ranking of vendors.
-- **E11:** the case for all three systems, with payback, a sensitivity chart, and the stop condition written first. **"Do not fund it" is an allowed answer.**
+- **[E1](../episodes/s6-e1-token-pricing/README.md):** one bill, line by line. Cached input was 81% of the warranty agent's tokens and 21% of its cost.
+- **[E2](../episodes/s6-e2-prompt-caching/README.md):** Season 4's 1,193-token prompt cost a third of its 947-token one. The run tests the same saving after gaps of 1 to 35 minutes.
+- **[E3](../episodes/s6-e3-unit-economics/README.md):** the agent with rules in code costs GBP 5.80 per resolved case, the pipeline 7.38. The model is a fraction of a penny of either.
+- **[E4](../episodes/s6-e4-cost-of-errors/README.md):** the pipeline becomes the cheaper system once a mistake costs more than about GBP 49.
+- **[E5](../episodes/s6-e5-cost-forecasting/README.md):** estimates from an experiment's own pilot were within 13%; the others ran from 0.4 to 1.7 times.
+- **[E6](../episodes/s6-e6-total-cost-of-ownership/README.md):** a worked three-year sheet. Model calls are under 0.3% of the total for all three systems.
+- **[E7](../episodes/s6-e7-model-routing/README.md):** even a perfect router gains 12 to 14 answers in 520.
+- **[E8](../episodes/s6-e8-self-hosting/README.md):** an always-on GPU breaks even at about 183 times Halvard's volume.
+- **[E9](../episodes/s6-e9-switching-costs/README.md):** none of the three recorded switches saves money, and one switch costs GBP 2,400 against a model bill of 6.25 a month.
+- **[E10](../episodes/s6-e10-vendor-pricing/README.md):** who carries which risk under each pricing model, with the cost of building as the yardstick.
+- **[E11](../episodes/s6-e11-business-case/README.md):** fund triage and reply drafts; do not fund the warranty agent yet. The simpler pipeline passes on the same claims, and a handful of errors in 236 separates them.
 - **Every episode:** the decision rule must stand alone for readers who arrive from a share or search.
 
 ## Tools readers keep
 
-- **Cost calculator:** `lab economics`, run on their own rates, volumes and staff costs.
-- **Assumptions sheet:** every input, its value, its source or "invented", and the date.
-- **One-page business case template.**
-- **Economics card (E12).**
+- **Cost calculator:** `lab economics cost` for one task's model bill; `lab economics case` for the whole case, on their own sheet.
+- **[Assumptions sheet](case/assumptions.yaml):** every input, its value, its source or "invented", and the date.
+- **[One-page business case template](business-case-template.md).**
+- **Economics card:** comes with E12.
 
-## Code to build
+## Code
 
-A new package, `src/lab/economics/`, with tests. No new dependencies are expected.
+The package is `src/lab/economics/`, with tests and no new dependencies.
 
 | Part | What it does | Used by |
 |---|---|---|
@@ -104,11 +104,13 @@ A new package, `src/lab/economics/`, with tests. No new dependencies are expecte
 | Business case | Payback and sensitivity | E11 |
 | Cache gap runner | The one paid run | E2 |
 
-**A gap to fix first:** S5's committed logs do not record cached tokens per turn; only the local response cache does. The build exports a small usage table (counts only, no text) so that readers can reproduce E1, E3 and E4.
+**Usage table.** S5's committed logs do not hold cached tokens per turn; only a local response cache does. [usage.json](usage.json) keeps the counts, with no text, so anyone can reproduce E1, E3 and E4.
+
+**Cache writes.** OpenAI bills text it stores above the normal input rate. The lab did not record that count before this season, so earlier costs are shown as ranges. It is recorded now.
 
 ## Models and spend
 
-- One paid run, E2, on `gpt-6-luna`: about 0.2 million input tokens, a few cents, in about 35 minutes (the longest gap sets the time). It still gets its estimate and budget line first.
+- One paid run, E2, on `gpt-6-luna`: 320 calls, about 380,000 input tokens, USD 0.08 at most, in about 37 minutes ([estimate](../episodes/s6-e2-prompt-caching/ESTIMATE.md)).
 - No expensive model is called. E7 reuses S3's recorded answers.
 - No GPU job. E8 uses S4's recorded times.
 

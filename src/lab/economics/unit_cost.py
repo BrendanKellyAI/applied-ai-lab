@@ -13,7 +13,8 @@ class Outcomes:
     # Handed to a person although the arm could have settled them, and handed over rightly.
     handed_over: int
     handed_over_rightly: int
-    acted_wrongly: int
+    # A count when measured; a fraction when testing the ends of its interval.
+    acted_wrongly: float
     approvals: int
 
 

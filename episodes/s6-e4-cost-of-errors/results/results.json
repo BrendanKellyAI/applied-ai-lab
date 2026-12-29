@@ -23,11 +23,11 @@
    "150": 10.127
   },
   "warranty/ask-every": {
-   "0": 0.583,
-   "15": 1.41,
-   "30": 2.236,
-   "75": 4.715,
-   "150": 8.846
+   "0": 0.566,
+   "15": 1.393,
+   "30": 2.219,
+   "75": 4.698,
+   "150": 8.829
   },
   "warranty/never-ask": {
    "0": 0.814,
@@ -70,7 +70,7 @@
    "cases": 236,
    "resolved": 221,
    "handed_over": 2,
-   "handed_over_rightly": 27,
+   "handed_over_rightly": 26,
    "acted_wrongly": 13,
    "approvals": 27
   },

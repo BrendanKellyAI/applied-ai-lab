@@ -5,15 +5,17 @@ pair is sent once, left alone for its gap, then sent again with a different cust
 The response cache is never used: a replayed answer would carry the old cached token count.
 """
 
+import heapq
 import json
+import threading
 import time
 from collections.abc import Callable, Sequence
-from concurrent.futures import Executor, Future
+from concurrent.futures import FIRST_COMPLETED, Executor, Future, wait
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from lab.config import ConfigError
 from lab.economics.rates import PER_MILLION, Rates
@@ -40,9 +42,17 @@ class GapPlan(BaseModel):
     pairs_per_gap: int = Field(gt=0)
     max_output_tokens: int = Field(gt=0)
     max_concurrency: int = Field(gt=0, le=16)
+    # A second prompt sent later than this after its gap is left out of that gap's count.
+    max_late_minutes: float = Field(gt=0)
     # The claim covers these gaps; the others are reported without a prediction.
     claimed_gaps_minutes: tuple[float, ...]
     claimed_hit_rate: float = Field(gt=0, le=1)
+
+    @model_validator(mode="after")
+    def _claims_cover_gaps_that_are_run(self) -> "GapPlan":
+        if not set(self.claimed_gaps_minutes) <= set(self.gaps_minutes):
+            raise ValueError("every claimed gap must be one of the gaps")
+        return self
 
 
 @dataclass(frozen=True)
@@ -147,28 +157,64 @@ def _send(provider: Generates, request: GenerationRequest, clock: Clock) -> dict
     return {**counts, "started": started, "finished": clock.now()}
 
 
+OnCall = Callable[[Pair, str, dict[str, Any]], None]
+
+
 def run_pairs(
     pairs: Sequence[Pair],
     provider: Generates,
     executor: Executor,
     clock: Clock | None = None,
+    on_call: OnCall = lambda pair, which, call: None,
 ) -> list[dict[str, Any]]:
-    """Send every first prompt, then each second one when its own gap has passed."""
+    """Send every first prompt, and each second one when its own gap has passed.
+
+    Each pair's wait starts when its own first call returns, so one slow call delays nothing
+    else. `on_call` sees every call as it returns, so a run that stops early loses nothing.
+    """
     clock = clock or Clock()
-    with executor as pool:
-        opened = [(p, pool.submit(_send, provider, p.first, clock)) for p in pairs]
-        waiting = sorted(
-            ((f.result()["finished"] + p.gap_minutes * SECONDS, p, f.result()) for p, f in opened),
-            key=lambda row: (row[0], row[1].id),
-        )
-        closed: list[tuple[Pair, dict[str, Any], Future[dict[str, Any]]]] = []
-        for due, pair, first in waiting:
-            if first["error"]:
-                continue
-            clock.sleep(max(0.0, due - clock.now()))
-            closed.append((pair, first, pool.submit(_send, provider, pair.second, clock)))
-        done = {p.id: (first, future.result()) for p, first, future in closed}
-    return [_row(p, *(done.get(p.id) or (f.result(), None))) for p, f in opened]
+
+    def send(pair: Pair, which: str) -> dict[str, Any]:
+        call = _send(provider, pair.first if which == "first" else pair.second, clock)
+        on_call(pair, which, call)
+        return call
+
+    try:
+        opened = {executor.submit(send, p, "first"): p for p in pairs}
+        closed = _send_seconds(opened, lambda p: executor.submit(send, p, "second"), clock)
+        firsts = {p.id: f.result() for f, p in opened.items()}
+        seconds = {pair_id: f.result() for pair_id, f in closed.items()}
+    except BaseException:
+        # Nothing still queued should be paid for once the run has failed or been stopped.
+        executor.shutdown(wait=True, cancel_futures=True)
+        raise
+    executor.shutdown(wait=True)
+    return [_row(p, firsts[p.id], seconds.get(p.id)) for p in pairs]
+
+
+def _send_seconds(
+    opened: dict[Future[dict[str, Any]], Pair],
+    submit: Callable[[Pair], Future[dict[str, Any]]],
+    clock: Clock,
+) -> dict[str, Future[dict[str, Any]]]:
+    pending = set(opened)
+    due: list[tuple[float, str, Pair]] = []
+    closed: dict[str, Future[dict[str, Any]]] = {}
+    while pending or due:
+        until_next = max(0.0, due[0][0] - clock.now()) if due else None
+        if pending:
+            done, pending = wait(pending, timeout=until_next, return_when=FIRST_COMPLETED)
+            for future in done:
+                first, pair = future.result(), opened[future]
+                if not first["error"]:
+                    ready = first["finished"] + pair.gap_minutes * SECONDS
+                    heapq.heappush(due, (ready, pair.id, pair))
+        elif until_next:
+            clock.sleep(until_next)
+        while due and due[0][0] <= clock.now():
+            _, pair_id, pair = heapq.heappop(due)
+            closed[pair_id] = submit(pair)
+    return closed
 
 
 def _row(pair: Pair, first: dict[str, Any], second: dict[str, Any] | None) -> dict[str, Any]:
@@ -191,12 +237,17 @@ def _complete(row: dict[str, Any]) -> bool:
     return all(row[k] is not None and not row[k]["error"] for k in ("first", "second"))
 
 
+def _on_time(row: dict[str, Any], plan: GapPlan) -> bool:
+    return row["waited_minutes"] - row["gap_minutes"] <= plan.max_late_minutes
+
+
 def _hit(call: dict[str, Any]) -> bool:
     return (call["cached_tokens"] or 0) >= CACHE_MINIMUM
 
 
 def analyse(rows: Sequence[dict[str, Any]], plan: GapPlan) -> dict[str, Any]:
-    complete = [r for r in rows if _complete(r)]
+    finished = [r for r in rows if _complete(r)]
+    complete = [r for r in finished if _on_time(r, plan)]
     fresh_first = sum(not _hit(r["first"]) for r in complete)
     gaps = {}
     for gap in plan.gaps_minutes:
@@ -220,7 +271,8 @@ def analyse(rows: Sequence[dict[str, Any]], plan: GapPlan) -> dict[str, Any]:
     held = all(gaps[f"{g:g}"]["rate"] >= plan.claimed_hit_rate for g in plan.claimed_gaps_minutes)
     return {
         "pairs_sent": len(rows),
-        "pairs_complete": len(complete),
+        "pairs_complete": len(finished),
+        "pairs_too_late": len(finished) - len(complete),
         "first_prompts_not_cached": fresh_first,
         "valid": valid and enough,
         "claim_held": held if valid and enough else None,
@@ -228,9 +280,26 @@ def analyse(rows: Sequence[dict[str, Any]], plan: GapPlan) -> dict[str, Any]:
     }
 
 
-def write_run(folder: Path, rows: Sequence[dict[str, Any]], analysis: dict[str, Any]) -> None:
-    folder.mkdir(parents=True, exist_ok=True)
-    lines = "".join(json.dumps(r) + "\n" for r in rows)
-    (folder / "pairs.jsonl").write_text(lines, encoding="utf-8", newline="\n")
-    text = json.dumps(analysis, indent=1) + "\n"
-    (folder / "analysis.json").write_text(text, encoding="utf-8", newline="\n")
+class RunFolder:
+    """Saves each paid call as it returns, then the pairs, then the analysis."""
+
+    def __init__(self, folder: Path) -> None:
+        if folder.exists() and any(folder.iterdir()):
+            raise ConfigError(f"{folder} already holds a run; move it before making another")
+        self._folder = folder
+        self._lock = threading.Lock()
+
+    def save_call(self, pair: Pair, which: str, call: dict[str, Any]) -> None:
+        line = json.dumps({"pair": pair.id, "gap_minutes": pair.gap_minutes, "call": which, **call})
+        with self._lock:
+            self._folder.mkdir(parents=True, exist_ok=True)
+            with (self._folder / "calls.jsonl").open("a", encoding="utf-8", newline="\n") as out:
+                out.write(line + "\n")
+
+    def save_pairs(self, rows: Sequence[dict[str, Any]]) -> None:
+        lines = "".join(json.dumps(r) + "\n" for r in rows)
+        (self._folder / "pairs.jsonl").write_text(lines, encoding="utf-8", newline="\n")
+
+    def save_analysis(self, analysis: dict[str, Any]) -> None:
+        text = json.dumps(analysis, indent=1) + "\n"
+        (self._folder / "analysis.json").write_text(text, encoding="utf-8", newline="\n")

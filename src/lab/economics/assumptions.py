@@ -17,6 +17,42 @@ from lab.config import ConfigError
 ASSUMPTIONS_FILE = Path("season6/case/assumptions.yaml")
 
 
+# Every input the calculations read, by group. A sheet without one of them is refused.
+_SYSTEM = [
+    "volume",
+    "adoption",
+    "minutes_by_hand",
+    "wrong_by_hand",
+    "cost_of_wrong",
+    "build_days",
+    "upkeep_days_a_month",
+    "model_changes_a_year",
+    "days_per_model_change",
+    "platform_a_month",
+]
+REQUIRED = {
+    "shared": [
+        "gbp_per_usd",
+        "staff_cost_per_minute",
+        "day_rate",
+        "share_of_time_realised",
+        "discount_rate",
+    ],
+    "minutes": ["approval", "escalation"],
+    "triage": [*_SYSTEM, "minutes_with_ai"],
+    "drafts": [*_SYSTEM, "minutes_right_draft", "minutes_wrong_draft", "wrong_draft_sent"],
+    "warranty": _SYSTEM,
+}
+SHARES = {
+    "adoption",
+    "wrong_by_hand",
+    "wrong_draft_sent",
+    "share_of_time_realised",
+    "discount_rate",
+}
+ABOVE_ZERO = {"volume", "adoption"}
+
+
 class _Frozen(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -50,6 +86,21 @@ class Assumptions(_Frozen):
     # "shared.day_rate", "minutes.approval", "triage.volume" and so on.
     inputs: dict[str, Range]
     funding_rule: FundingRule
+
+    @model_validator(mode="after")
+    def _inputs_can_be_used(self) -> "Assumptions":
+        wanted = {f"{group}.{name}" for group, names in REQUIRED.items() for name in names}
+        if missing := sorted(wanted - set(self.inputs)):
+            raise ValueError(f"missing inputs: {', '.join(missing)}")
+        if unknown := sorted(set(self.inputs) - wanted):
+            raise ValueError(f"unknown inputs: {', '.join(unknown)}")
+        for key, r in self.inputs.items():
+            name = key.split(".")[1]
+            if name in SHARES and r.high > 1:
+                raise ValueError(f"{key} is a share, so it cannot be above 1")
+            if name in ABOVE_ZERO and r.low <= 0:
+                raise ValueError(f"{key} must be above zero")
+        return self
 
     def values(self, overrides: Mapping[str, float] | None = None) -> dict[str, float]:
         changed = dict(overrides or {})

@@ -15,7 +15,7 @@ DEFAULT_THINKING_PROMPT = (
 )
 
 # Providers may leave this empty when no prompt cache was involved.
-_OPTIONAL_FIELDS = {"cached_input_tokens"}
+_OPTIONAL_FIELDS = {"cached_input_tokens", "cache_write_tokens"}
 _NOT_CHECKED = {"request_hash", "error"}
 
 

@@ -9,7 +9,13 @@ from typer.testing import CliRunner
 from lab.cli import app
 from lab.economics import charts
 from lab.economics.export import LEADERBOARD, TRIAGE, draft_rows, reasoning_rows
-from lab.economics.results import EPISODES, RECORDED_NAME, warranty_outcomes, write_results
+from lab.economics.results import (
+    EPISODES,
+    RECORDED_NAME,
+    _contacts_to_pay,
+    warranty_outcomes,
+    write_results,
+)
 from lab.economics.usage import add_up, read_raw
 
 RUN = CliRunner()
@@ -48,6 +54,21 @@ def test_usage_table_matches_the_logs_it_was_exported_from(inputs):
 def test_every_warranty_case_is_accounted_for():
     for outcome in warranty_outcomes(Path(".")).values():
         assert outcome.resolved + outcome.handed_over + outcome.acted_wrongly == outcome.cases
+
+
+def test_the_warranty_options_include_the_case_that_was_decided(written):
+    case = written[0]["s6-e11-business-case"]
+    agent = case["warranty_options"]["warranty/agent-rules"]
+    errors = case["warranty_errors"]
+
+    assert agent["net_present_value"] == case["systems"]["warranty"]["net_present_value"]
+    assert agent["net_present_value"] == errors["value_at_rate"][1]
+    assert errors["most_wrong_that_would_be_funded"] <= errors["most_wrong_with_positive_value"]
+
+
+def test_a_switch_that_saves_nothing_never_pays():
+    assert _contacts_to_pay(1200, 0.1) == 1000
+    assert _contacts_to_pay(1200, 0) is None
 
 
 def test_a_perfect_router_is_a_ceiling(written):

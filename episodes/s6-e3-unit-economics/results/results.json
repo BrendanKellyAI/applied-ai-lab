@@ -38,12 +38,12 @@
  },
  "warranty/ask-every": {
   "model": 0.00036,
-  "people": 0.58305,
+  "people": 0.5661,
   "errors": 4.13136,
   "resolved_share": 0.93644,
-  "total": 4.71477,
-  "per_resolved": 5.03477,
-  "minutes_a_case": 1.46
+  "total": 4.69782,
+  "per_resolved": 5.01667,
+  "minutes_a_case": 1.42
  },
  "warranty/never-ask": {
   "model": 0.00035,

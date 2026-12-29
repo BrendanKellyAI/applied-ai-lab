@@ -6,9 +6,9 @@ seasons committed. Nothing here calls a model.
 
 import json
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from lab.economics import routing
 from lab.economics.assumptions import ASSUMPTIONS_FILE, Assumptions, load_assumptions
@@ -16,7 +16,7 @@ from lab.economics.business_case import Measured, decide, month, ownership
 from lab.economics.export import LEADERBOARD, MODEL_CHANGE, TRIAGE_MESSAGES
 from lab.economics.forecast import FORECASTS_FILE, budget_range, load_forecasts, spread
 from lab.economics.hosting import Host, break_even_messages
-from lab.economics.rates import PER_MILLION, RATES_FILE, Cost, Rates, load_rates
+from lab.economics.rates import RATES_FILE, Cost, Rates, load_rates
 from lab.economics.unit_cost import (
     Outcomes,
     agent_unit_cost,
@@ -27,6 +27,7 @@ from lab.economics.unit_cost import (
 from lab.economics.usage import USAGE_FILE, Usage, load_usage
 from lab.rag.compare import handled
 from lab.rag.log import ItemLog, read_log
+from lab.scoring import wilson_interval
 
 SYSTEM_ARMS = {
     "triage": "triage/definitions",
@@ -42,6 +43,7 @@ AGENT_RESULTS = {
 }
 TRIAGE_ANALYSIS = "episodes/s4-e2-instructions-first/results/analysis-task-a-test.json"
 TUNED_JOB = "episodes/s4-e5-does-fine-tuning-beat-a-good-prompt/results/e5-tuned-short/job.json"
+Bound = Literal["low", "high"]
 WRONG_COSTS = (0, 15, 30, 75, 150)
 
 
@@ -84,8 +86,9 @@ def warranty_outcomes(root: Path) -> dict[str, Outcomes]:
         a = _json(results / "analysis.json")["arms"][name]
         scores = (results / "config" / name / "scores.jsonl").read_text(encoding="utf-8")
         rightly = sum(
-            any(x["got"] == x["expected"] == "escalate" for x in json.loads(line)["appliances"])
-            for line in scores.splitlines()
+            row["resolved"]
+            and any(x["got"] == x["expected"] == "escalate" for x in row["appliances"])
+            for row in map(json.loads, scores.splitlines())
         )
         found[arm] = Outcomes(
             cases=a["cases"],
@@ -238,44 +241,62 @@ def e6_ownership(i: Inputs) -> dict[str, Any]:
     return {"years": i.assumptions.years, "currency": i.assumptions.currency, "systems": out}
 
 
-def _answers(i: Inputs, model: str) -> dict[str, routing.Answer]:
+def _answers(i: Inputs, model: str, bound: Bound) -> dict[str, routing.Answer]:
     folder = f"drafts/{model}"
     name = next(r.model for r in i.usage[folder] if r.stage == "answer")
-    rate = i.rates.rate(name)
     found = {}
     for log in library_logs(i.root, LEADERBOARD / model):
         usd = 0.0
         if log.answer is not None:
-            usd = (
-                log.answer.input_tokens * rate.input + log.answer.output_tokens * rate.output
-            ) / PER_MILLION
+            # The recorded calls read nothing from the cache (season6/usage.json).
+            fresh = log.answer.input_tokens
+            call = Usage(
+                arm=folder,
+                stage="answer",
+                model=name,
+                items=1,
+                calls=1,
+                input_tokens=fresh,
+                cached_tokens=0,
+                long_fresh_tokens=fresh if fresh >= i.rates.caching.minimum_tokens else 0,
+                output_tokens=log.answer.output_tokens,
+                reasoning_tokens=0,
+                source="log.jsonl",
+            )
+            usd = getattr(i.rates.cost(call), bound)
         declined = bool(log.verdict and log.verdict.declined)
         found[log.item_id] = routing.Answer(handled(log), declined, usd)
     return found
 
 
+def _routes(i: Inputs, model: str, bound: Bound) -> dict[str, tuple[routing.Routed, float]]:
+    """Each way of using the dearer model, and its answer cost against the cheap model's."""
+    cheap, dear = _answers(i, "gpt-6-luna", bound), _answers(i, model, bound)
+    base = routing.only(cheap).usd
+    found = {
+        "dear_only": routing.only(dear),
+        "when_cheap_declines": routing.replay(
+            cheap, dear, routing.when_cheap_declines, call_cheap_first=True
+        ),
+        "perfect": routing.replay(cheap, dear, routing.perfect, call_cheap_first=False),
+    }
+    return {name: (r, r.usd / base) for name, r in found.items()}
+
+
 def e7_routing(i: Inputs) -> dict[str, Any]:
-    cheap = _answers(i, "gpt-6-luna")
-    base = routing.only(cheap)
+    base = routing.only(_answers(i, "gpt-6-luna", "low"))
     out = {}
     for model in ("gpt-6-1-sol", "claude-sonnet-5-5", "claude-opus-5-5"):
-        dear = _answers(i, model)
-        arms = {
-            "dear_only": routing.only(dear),
-            "when_cheap_declines": routing.replay(
-                cheap, dear, routing.when_cheap_declines, call_cheap_first=True
-            ),
-            "perfect": routing.replay(cheap, dear, routing.perfect, call_cheap_first=False),
-        }
+        low, high = _routes(i, model, "low"), _routes(i, model, "high")
         out[model] = {
             name: {
-                "right": r.right,
-                "answer_cost_to_cheap": round(r.usd / base.usd, 2),
-                "sent_to_dear": r.escalated,
+                "right": routed.right,
+                "answer_cost_to_cheap": sorted([round(ratio, 1), round(high[name][1], 1)]),
+                "sent_to_dear": routed.escalated,
             }
-            for name, r in arms.items()
+            for name, (routed, ratio) in low.items()
         }
-    return {"questions": len(cheap), "cheap_only": {"right": base.right}, "routes": out}
+    return {"questions": 520, "cheap_only": {"right": base.right}, "routes": out}
 
 
 def e8_self_hosting(i: Inputs) -> dict[str, Any]:
@@ -305,6 +326,11 @@ def e8_self_hosting(i: Inputs) -> dict[str, Any]:
     }
 
 
+def _contacts_to_pay(one_off: float, saving_each: float) -> int | None:
+    """Contacts a month at which a switch pays back in a year; None if it saves nothing."""
+    return round(one_off / 12 / saving_each) if saving_each > 0 else None
+
+
 def e9_switching(i: Inputs) -> dict[str, Any]:
     v = i.assumptions.values()
     fx, contacts = v["shared.gbp_per_usd"], v["drafts.volume"] * v["drafts.adoption"]
@@ -319,13 +345,14 @@ def e9_switching(i: Inputs) -> dict[str, Any]:
     out = {}
     for model, (arm, name) in arms.items():
         usd = i.per_item(arm).high
-        gap = abs(usd - today) * fx
+        saving = (today - usd) * fx
         out[model] = {
             "right": changes["measures"][name]["handled"]["count"],
             "bill_to_today": round(usd / today, 2),
             "bill_a_month": round(usd * contacts * fx, 2),
-            "gap_a_month": round(gap * contacts, 2),
-            "contacts_a_month_to_recover_a_switch_in_a_year": round(one_off / 12 / gap),
+            "saving_a_month_by_moving": round(saving * contacts, 2),
+            "contacts_a_month_for_moving_to_pay_in_a_year": _contacts_to_pay(one_off, saving),
+            "contacts_a_month_for_moving_back_to_pay_in_a_year": _contacts_to_pay(one_off, -saving),
         }
     announced = {
         c.model: {
@@ -373,6 +400,48 @@ def e11_business_case(i: Inputs) -> dict[str, Any]:
         "currency": i.assumptions.currency,
         "rule": i.assumptions.funding_rule.model_dump(),
         "systems": {s: decide(s, i.assumptions, m) for s in SYSTEM_ARMS},
+        "warranty_errors": warranty_error_check(i, m),
+        "warranty_options": warranty_options(i, m),
+    }
+
+
+def warranty_options(i: Inputs, m: Measured) -> dict[str, Any]:
+    """The same claims, sheet and rule, for every way Season 5 handled them."""
+    out = {}
+    for arm, o in warranty_outcomes(i.root).items():
+        usd = {**m.model_usd, "warranty": i.per_item(arm).high}
+        case = decide("warranty", i.assumptions, replace(m, warranty=o, model_usd=usd))
+        kept = ("payback_months", "net_present_value", "share_of_checks_positive", "fund")
+        out[arm] = {"wrong_of_236": o.acted_wrongly, "net_a_month": case["month"]["net"]} | {
+            k: case[k] for k in kept
+        }
+    return out
+
+
+def warranty_error_check(i: Inputs, m: Measured) -> dict[str, Any]:
+    """The agent's error rate was measured on 236 cases, so it has a range of its own.
+
+    Reported beside the funding rule, which was fixed before this check was added.
+    """
+    o = m.warranty
+    _, low, high = wilson_interval(o.acted_wrongly, o.cases)
+
+    def case(wrong: float) -> dict[str, Any]:
+        changed = replace(m, warranty=replace(o, acted_wrongly=wrong))
+        return decide("warranty", i.assumptions, changed)
+
+    def value(wrong: float) -> int:
+        return int(case(wrong)["net_present_value"])
+
+    cases = [case(n) for n in range(int(o.acted_wrongly) + 1)]
+    pays = [n for n, c in enumerate(cases) if c["net_present_value"] > 0]
+    funds = [n for n, c in enumerate(cases) if c["fund"]]
+    return {
+        "wrong_of_236": o.acted_wrongly,
+        "rate": [round(low, 3), round(o.acted_wrongly / o.cases, 3), round(high, 3)],
+        "value_at_rate": [value(low * o.cases), value(o.acted_wrongly), value(high * o.cases)],
+        "most_wrong_with_positive_value": max(pays, default=None),
+        "most_wrong_that_would_be_funded": max(funds, default=None),
     }
 
 

@@ -8,51 +8,78 @@
   "gpt-6-1-sol": {
    "dear_only": {
     "right": 462,
-    "answer_cost_to_cheap": 20.65,
+    "answer_cost_to_cheap": [
+     20.5,
+     20.6
+    ],
     "sent_to_dear": 0
    },
    "when_cheap_declines": {
     "right": 460,
-    "answer_cost_to_cheap": 6.65,
+    "answer_cost_to_cheap": [
+     6.7,
+     6.7
+    ],
     "sent_to_dear": 155
    },
    "perfect": {
     "right": 473,
-    "answer_cost_to_cheap": 1.57,
+    "answer_cost_to_cheap": [
+     1.6,
+     1.6
+    ],
     "sent_to_dear": 12
    }
   },
   "claude-sonnet-5-5": {
    "dear_only": {
     "right": 465,
-    "answer_cost_to_cheap": 36.47,
+    "answer_cost_to_cheap": [
+     29.9,
+     36.5
+    ],
     "sent_to_dear": 0
    },
    "when_cheap_declines": {
     "right": 463,
-    "answer_cost_to_cheap": 11.38,
+    "answer_cost_to_cheap": [
+     9.5,
+     11.4
+    ],
     "sent_to_dear": 155
    },
    "perfect": {
     "right": 475,
-    "answer_cost_to_cheap": 2.22,
+    "answer_cost_to_cheap": [
+     2.0,
+     2.2
+    ],
     "sent_to_dear": 14
    }
   },
   "claude-opus-5-5": {
    "dear_only": {
     "right": 461,
-    "answer_cost_to_cheap": 83.66,
+    "answer_cost_to_cheap": [
+     68.7,
+     83.7
+    ],
     "sent_to_dear": 0
    },
    "when_cheap_declines": {
     "right": 460,
-    "answer_cost_to_cheap": 24.47,
+    "answer_cost_to_cheap": [
+     20.3,
+     24.5
+    ],
     "sent_to_dear": 155
    },
    "perfect": {
     "right": 474,
-    "answer_cost_to_cheap": 3.5,
+    "answer_cost_to_cheap": [
+     3.0,
+     3.5
+    ],
     "sent_to_dear": 13
    }
   }

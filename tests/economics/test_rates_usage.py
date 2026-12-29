@@ -132,6 +132,29 @@ def test_anthropic_input_excludes_cached_tokens_so_they_are_added_back():
     assert row.input_tokens == 3500
 
 
+def test_recorded_cache_writes_are_kept_and_give_one_exact_cost(rates):
+    row = add_up(
+        [result(cached_input_tokens=0, cache_write_tokens=2000)],
+        arm="a", stage="s", items=1, source="s",
+    )  # fmt: skip
+    partly = add_up(
+        [result(cache_write_tokens=0), result()], arm="a", stage="s", items=1, source="s"
+    )
+
+    assert row.written_tokens == 2000
+    assert rates.cost(row).low == rates.cost(row).high
+    assert partly.written_tokens is None
+
+
+def test_anthropic_input_excludes_stored_tokens_so_they_are_added_back():
+    call = result(
+        provider="anthropic", input_tokens=100, cached_input_tokens=0, cache_write_tokens=5000
+    )
+    row = add_up([call], arm="a", stage="s", items=1, source="s")
+
+    assert (row.input_tokens, row.written_tokens) == (5100, 5000)
+
+
 def test_two_models_in_one_row_are_refused():
     with pytest.raises(ConfigError, match="expected one model"):
         add_up([result(), result(model_requested="n")], arm="a", stage="s", items=1, source="s")

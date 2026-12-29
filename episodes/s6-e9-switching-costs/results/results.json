@@ -11,22 +11,25 @@
    "right": 461,
    "bill_to_today": 1.27,
    "bill_a_month": 7.96,
-   "gap_a_month": 1.71,
-   "contacts_a_month_to_recover_a_switch_in_a_year": 737707
+   "saving_a_month_by_moving": -1.71,
+   "contacts_a_month_for_moving_to_pay_in_a_year": null,
+   "contacts_a_month_for_moving_back_to_pay_in_a_year": 737707
   },
   "claude-haiku-5-5": {
    "right": 456,
    "bill_to_today": 1.16,
    "bill_a_month": 7.22,
-   "gap_a_month": 0.98,
-   "contacts_a_month_to_recover_a_switch_in_a_year": 1291296
+   "saving_a_month_by_moving": -0.98,
+   "contacts_a_month_for_moving_to_pay_in_a_year": null,
+   "contacts_a_month_for_moving_back_to_pay_in_a_year": 1291296
   },
   "gemini-3.5-flash-lite": {
    "right": 436,
    "bill_to_today": 1.43,
    "bill_a_month": 8.95,
-   "gap_a_month": 2.71,
-   "contacts_a_month_to_recover_a_switch_in_a_year": 465408
+   "saving_a_month_by_moving": -2.71,
+   "contacts_a_month_for_moving_to_pay_in_a_year": null,
+   "contacts_a_month_for_moving_back_to_pay_in_a_year": 465408
   }
  },
  "announced_changes": {

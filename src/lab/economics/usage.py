@@ -64,7 +64,9 @@ def add_up(
     model: str | None = None,
 ) -> Usage:
     """One usage row from recorded results, whichever season wrote them."""
+    results = list(results)
     rows = [_counts(r) for r in results]
+    writes = [r.get("cache_write_tokens") for r in results]
     models = {r["model_requested"] for r in results if "model_requested" in r}
     if model is None:
         if len(models) != 1:
@@ -81,6 +83,7 @@ def add_up(
         long_fresh_tokens=sum(r[0] - r[1] for r in rows if r[0] >= CACHE_MINIMUM),
         output_tokens=sum(r[2] for r in rows),
         reasoning_tokens=sum(r[3] for r in rows),
+        written_tokens=sum(writes) if all(w is not None for w in writes) else None,
         source=source,
     )
 
@@ -88,9 +91,9 @@ def add_up(
 def _counts(result: Mapping[str, Any]) -> tuple[int, int, int, int]:
     cached = int(result.get("cached_input_tokens") or 0)
     total = int(result["input_tokens"])
-    # Anthropic reports input without the cached part; the others include it.
+    # Anthropic reports input without the cached or stored parts; the others include them.
     if result.get("provider") == "anthropic":
-        total += cached
+        total += cached + int(result.get("cache_write_tokens") or 0)
     output = int(result["output_tokens"])
     return total, cached, output, int(result.get("reasoning_tokens") or 0)
 

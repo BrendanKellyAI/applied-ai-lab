@@ -1,4 +1,5 @@
 import json
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
@@ -12,22 +13,24 @@ from lab.economics.cache_gap import (
     Clock,
     GapPlan,
     InlineExecutor,
+    RunFolder,
     analyse,
     build_pairs,
     check_allowed,
     highest_cost,
     run_pairs,
-    write_run,
 )
 from lab.economics.cli import GAP_CONFIG, TASKS
 from lab.economics.rates import RATES_FILE, load_rates
 from lab.economics.usage import CACHE_MINIMUM
 from lab.providers.base import ServerError
 from lab.providers.mock import MockProvider
+from lab.providers.registry import AvailableProviders
 
 PLAN = GapPlan(
     experiment="t", provider="openai", model="gpt-6-luna", gaps_minutes=(1, 40), pairs_per_gap=2,
-    max_output_tokens=10, max_concurrency=1, claimed_gaps_minutes=(1,), claimed_hit_rate=0.9,
+    max_output_tokens=10, max_concurrency=1, max_late_minutes=1,
+    claimed_gaps_minutes=(1,), claimed_hit_rate=0.9,
 )  # fmt: skip
 MESSAGES = [f"message {n}" for n in range(8)]
 
@@ -151,7 +154,8 @@ def test_a_live_run_needs_a_key_and_never_overwrites(tmp_path, cheap_count, monk
     with pytest.raises(ConfigError, match="Missing API keys"):
         gap_run.run_live(*args)
 
-    write_run(tmp_path / "results" / "run", [{"a": 1}], {"b": 2})
+    (tmp_path / "results" / "run").mkdir(parents=True)
+    (tmp_path / "results" / "run" / "calls.jsonl").write_text("{}", encoding="utf-8")
     with pytest.raises(ConfigError, match="already holds a run"):
         gap_run.run_live(*args)
 
@@ -177,3 +181,67 @@ def test_missing_and_broken_designs_are_refused(tmp_path):
     (tmp_path / "c.yaml").write_text("experiment: t", encoding="utf-8")
     with pytest.raises(ConfigError, match="not a valid design"):
         gap_run.load_plan(tmp_path / "c.yaml")
+
+
+def test_a_slow_first_call_does_not_hold_up_the_other_pairs(pairs):
+    slow, quick = replace(pairs[0], gap_minutes=0), replace(pairs[1], gap_minutes=0)
+    release = threading.Event()
+
+    def respond(request):
+        if request.prompt == slow.first.prompt:
+            assert release.wait(5), "the quick pair was held up"
+        if request.prompt == quick.second.prompt:
+            release.set()
+        return "ok"
+
+    rows = run_pairs([slow, quick], MockProvider(respond=respond), ThreadPoolExecutor(2))
+
+    assert all(r["second"]["error"] is None for r in rows)
+
+
+def test_a_second_prompt_sent_late_is_left_out_of_its_gap(pairs, clock):
+    rows = run(pairs, clock, gap_run._RememberingMock(clock, 30))
+    late = {**rows[0], "waited_minutes": 2.5}
+    found = analyse([late, *rows[1:]], PLAN)
+
+    assert found["pairs_too_late"] == 1
+    assert found["gaps"]["1"]["pairs"] == 1
+    assert found["valid"] is False
+
+
+def test_every_paid_call_is_saved_even_when_the_run_stops(pairs, tmp_path, clock):
+    folder = RunFolder(tmp_path / "run")
+    provider = MockProvider(failures={"message 4": [RuntimeError("stopped")]})
+    with pytest.raises(RuntimeError):
+        run_pairs(
+            pairs, provider, InlineExecutor(), Clock(clock.now, clock.sleep), folder.save_call
+        )
+    saved = (tmp_path / "run" / "calls.jsonl").read_text(encoding="utf-8").splitlines()
+
+    assert len(saved) >= 3
+    assert json.loads(saved[0])["call"] == "first"
+    with pytest.raises(ConfigError, match="already holds a run"):
+        RunFolder(tmp_path / "run")
+
+
+def test_a_claim_about_a_gap_that_is_not_run_is_refused():
+    with pytest.raises(ValueError, match="claimed gap"):
+        GapPlan.model_validate({**PLAN.model_dump(), "claimed_gaps_minutes": (7,)})
+
+
+def test_a_whole_live_run_is_saved(tmp_path, cheap_count, monkeypatch):
+    raw = GAP_CONFIG.read_text(encoding="utf-8").replace("[1, 10, 25, 35]", "[0.001]")
+    raw = raw.replace("[1, 10, 25]", "[0.001]").replace("pairs_per_gap: 40", "pairs_per_gap: 3")
+    (tmp_path / "config.yaml").write_text(raw, encoding="utf-8")
+    prices = tmp_path / "prices.yaml"
+    prices.write_text("budgets: {s6-e2-prompt-caching: 1}", encoding="utf-8")
+    mock = AvailableProviders({"openai": MockProvider()}, {})
+    monkeypatch.setattr("lab.providers.registry.available_providers", lambda names: mock)
+
+    args = (tmp_path / "config.yaml", TASKS, RATES_FILE, prices, tmp_path / ".env")
+    report = gap_run.run_live(*args)
+
+    run_folder = tmp_path / "results" / "run"
+    assert report["pairs_complete"] == 3
+    assert len((run_folder / "calls.jsonl").read_text(encoding="utf-8").splitlines()) == 6
+    assert json.loads((run_folder / "analysis.json").read_text(encoding="utf-8")) == report

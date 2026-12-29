@@ -19,12 +19,12 @@ from lab.economics.cache_gap import (
     GapPlan,
     InlineExecutor,
     Pair,
+    RunFolder,
     analyse,
     build_pairs,
     check_allowed,
     highest_cost,
     run_pairs,
-    write_run,
 )
 from lab.economics.rates import load_rates
 from lab.estimate import default_token_counter
@@ -105,9 +105,7 @@ def run_live(
     from lab.providers.registry import available_providers
 
     plan = load_plan(config)
-    folder = config.parent / "results" / "run"
-    if (folder / "pairs.jsonl").exists():
-        raise ConfigError(f"{folder} already holds a run; move it before making another")
+    folder = RunFolder(config.parent / "results" / "run")
     expected = estimate(config, tasks, rates)
     table = load_prices(prices)
     budget = table.budget_for(plan.experiment) if table else None
@@ -123,8 +121,10 @@ def run_live(
         _pairs(plan, tasks, run_id),
         available.providers[plan.provider],
         ThreadPoolExecutor(max_workers=plan.max_concurrency),
+        on_call=folder.save_call,
     )
+    folder.save_pairs(rows)
     minutes = round((time.monotonic() - began) / SECONDS, 1)
     report = {"started_utc": started.isoformat(), "minutes": minutes, **analyse(rows, plan)}
-    write_run(folder, rows, report)
+    folder.save_analysis(report)
     return report

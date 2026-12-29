@@ -490,5 +490,62 @@
     }
    ]
   }
+ },
+ "warranty_errors": {
+  "wrong_of_236": 15,
+  "rate": [
+   0.039,
+   0.064,
+   0.102
+  ],
+  "value_at_rate": [
+   118019,
+   -33738,
+   -271509
+  ],
+  "most_wrong_with_positive_value": 13,
+  "most_wrong_that_would_be_funded": 11
+ },
+ "warranty_options": {
+  "warranty/pipeline": {
+   "wrong_of_236": 9,
+   "net_a_month": 3931,
+   "payback_months": 13.7,
+   "net_present_value": 71951,
+   "share_of_checks_positive": 0.824,
+   "fund": true
+  },
+  "warranty/agent": {
+   "wrong_of_236": 26,
+   "net_a_month": -8282,
+   "payback_months": null,
+   "net_present_value": -319386,
+   "share_of_checks_positive": 0.0,
+   "fund": false
+  },
+  "warranty/agent-rules": {
+   "wrong_of_236": 15,
+   "net_a_month": 632,
+   "payback_months": 85.4,
+   "net_present_value": -33738,
+   "share_of_checks_positive": 0.206,
+   "fund": false
+  },
+  "warranty/ask-every": {
+   "wrong_of_236": 13,
+   "net_a_month": 2294,
+   "payback_months": 23.5,
+   "net_present_value": 19514,
+   "share_of_checks_positive": 0.706,
+   "fund": false
+  },
+  "warranty/never-ask": {
+   "wrong_of_236": 17,
+   "net_a_month": -1277,
+   "payback_months": null,
+   "net_present_value": -94912,
+   "share_of_checks_positive": 0.147,
+   "fund": false
+  }
  }
 }

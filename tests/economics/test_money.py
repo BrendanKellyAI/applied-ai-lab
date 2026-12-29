@@ -103,6 +103,10 @@ def test_unknown_overrides_are_refused(sheet):
         (lambda d: d["shared"].pop("years"), "missing"),
         (lambda d: d["shared"]["day_rate"].update(low=9999), "in order"),
         (lambda d: d.update(systems=[]), "not a valid"),
+        (lambda d: d["systems"]["triage"].pop("volume"), "missing inputs: triage.volume"),
+        (lambda d: d["shared"].update(typo=dict(value=1, low=1, high=1)), "unknown inputs"),
+        (lambda d: d["systems"]["drafts"]["adoption"].update(value=90, high=90), "is a share"),
+        (lambda d: d["systems"]["drafts"]["volume"].update(low=0), "above zero"),
     ],
 )
 def test_damaged_sheets_are_refused(tmp_path, damage, message):
