@@ -1,0 +1,32 @@
+# Season 5's own estimates, each written down before its run, against the input tokens the run
+# then read. Millions of input tokens on gpt-6-luna, copied from each episode's README and
+# ESTIMATE.md.
+#
+# basis: dry_run       a stand-in agent, no model
+#        earlier_run   a dry run scaled by a real run of a different experiment
+#        own_pilot     scaled from this experiment's own small pilot
+#
+# Left out: E9 and E12, where most requests were replayed from this repo's own cache, and E14,
+# which made no new calls. Their gaps say nothing about forecasting.
+runs:
+  - {run: E1 pipeline test, basis: dry_run, estimated: 0.237865, actual: 0.238440, source: s5-e1-agents-or-pipelines}
+  - {run: E1 agent test, basis: dry_run, estimated: 6.486732, actual: 2.747346, source: s5-e1-agents-or-pipelines}
+  - {run: E5 pipeline pilot, basis: dry_run, estimated: 0.31, actual: 0.54, source: s5-e5-agentic-rag}
+  - {run: E5 agent pilot, basis: dry_run, estimated: 0.68, actual: 1.00, source: s5-e5-agentic-rag}
+  - {run: E5 capped agent pilot, basis: dry_run, estimated: 0.68, actual: 0.89, source: s5-e5-agentic-rag}
+  - {run: E10 both arms, basis: dry_run, estimated: 8.12, actual: 4.32, source: s5-e10-sandboxing}
+  - {run: E3 terse test, basis: earlier_run, estimated: 2.38, actual: 2.34, source: s5-e3-tool-design}
+  - {run: E3 strict test, basis: earlier_run, estimated: 2.80, actual: 2.71, source: s5-e3-tool-design}
+  - {run: E3 raised test, basis: earlier_run, estimated: 2.75, actual: 2.54, source: s5-e3-tool-design}
+  - {run: E4 plan first pilot, basis: earlier_run, estimated: 0.78, actual: 1.05, source: s5-e4-agent-patterns}
+  - {run: E4 check pilot, basis: earlier_run, estimated: 0.68, actual: 0.97, source: s5-e4-agent-patterns}
+  - {run: E6 three new arms test, basis: earlier_run, estimated: 2.13, actual: 2.0, source: s5-e6-multimodal-agents}
+  - {run: E7 test, basis: earlier_run, estimated: 10.1, actual: 9.23, source: s5-e7-agent-memory}
+  - {run: E8 test, basis: earlier_run, estimated: 7.0, actual: 2.80, source: s5-e8-context-management}
+  - {run: E11 pilot and test, basis: earlier_run, estimated: 6.82, actual: 6.71, source: s5-e11-human-in-the-loop}
+  - {run: E13 pilots and test, basis: earlier_run, estimated: 11.8, actual: 9.65, source: s5-e13-multi-agent-systems}
+  - {run: E4 plan first test, basis: own_pilot, estimated: 4.33, actual: 4.12, source: s5-e4-agent-patterns}
+  - {run: E4 check test, basis: own_pilot, estimated: 4.00, actual: 4.03, source: s5-e4-agent-patterns}
+  - {run: E5 pipeline test, basis: own_pilot, estimated: 2.3, actual: 2.34, source: s5-e5-agentic-rag}
+  - {run: E5 agent test, basis: own_pilot, estimated: 3.9, actual: 4.39, source: s5-e5-agentic-rag}
+  - {run: E5 capped agent test, basis: own_pilot, estimated: 3.5, actual: 3.62, source: s5-e5-agentic-rag}

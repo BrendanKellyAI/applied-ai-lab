@@ -1,0 +1,177 @@
+{
+ "rates_checked": "2026-12-29",
+ "actual_over_estimate": {
+  "dry_run": {
+   "runs": 6,
+   "lowest": 0.42,
+   "median": 1.16,
+   "highest": 1.74
+  },
+  "earlier_run": {
+   "runs": 10,
+   "lowest": 0.4,
+   "median": 0.95,
+   "highest": 1.43
+  },
+  "own_pilot": {
+   "runs": 5,
+   "lowest": 0.95,
+   "median": 1.02,
+   "highest": 1.13
+  }
+ },
+ "runs": [
+  {
+   "run": "E1 pipeline test",
+   "basis": "dry_run",
+   "ratio": 1.0
+  },
+  {
+   "run": "E1 agent test",
+   "basis": "dry_run",
+   "ratio": 0.42
+  },
+  {
+   "run": "E5 pipeline pilot",
+   "basis": "dry_run",
+   "ratio": 1.74
+  },
+  {
+   "run": "E5 agent pilot",
+   "basis": "dry_run",
+   "ratio": 1.47
+  },
+  {
+   "run": "E5 capped agent pilot",
+   "basis": "dry_run",
+   "ratio": 1.31
+  },
+  {
+   "run": "E10 both arms",
+   "basis": "dry_run",
+   "ratio": 0.53
+  },
+  {
+   "run": "E3 terse test",
+   "basis": "earlier_run",
+   "ratio": 0.98
+  },
+  {
+   "run": "E3 strict test",
+   "basis": "earlier_run",
+   "ratio": 0.97
+  },
+  {
+   "run": "E3 raised test",
+   "basis": "earlier_run",
+   "ratio": 0.92
+  },
+  {
+   "run": "E4 plan first pilot",
+   "basis": "earlier_run",
+   "ratio": 1.35
+  },
+  {
+   "run": "E4 check pilot",
+   "basis": "earlier_run",
+   "ratio": 1.43
+  },
+  {
+   "run": "E6 three new arms test",
+   "basis": "earlier_run",
+   "ratio": 0.94
+  },
+  {
+   "run": "E7 test",
+   "basis": "earlier_run",
+   "ratio": 0.91
+  },
+  {
+   "run": "E8 test",
+   "basis": "earlier_run",
+   "ratio": 0.4
+  },
+  {
+   "run": "E11 pilot and test",
+   "basis": "earlier_run",
+   "ratio": 0.98
+  },
+  {
+   "run": "E13 pilots and test",
+   "basis": "earlier_run",
+   "ratio": 0.82
+  },
+  {
+   "run": "E4 plan first test",
+   "basis": "own_pilot",
+   "ratio": 0.95
+  },
+  {
+   "run": "E4 check test",
+   "basis": "own_pilot",
+   "ratio": 1.01
+  },
+  {
+   "run": "E5 pipeline test",
+   "basis": "own_pilot",
+   "ratio": 1.02
+  },
+  {
+   "run": "E5 agent test",
+   "basis": "own_pilot",
+   "ratio": 1.13
+  },
+  {
+   "run": "E5 capped agent test",
+   "basis": "own_pilot",
+   "ratio": 1.03
+  }
+ ],
+ "model_bill_a_month": {
+  "triage": {
+   "expected": 1.48,
+   "dry_run": [
+    0.63,
+    2.58
+   ],
+   "earlier_run": [
+    0.59,
+    2.12
+   ],
+   "own_pilot": [
+    1.41,
+    1.67
+   ]
+  },
+  "drafts": {
+   "expected": 6.25,
+   "dry_run": [
+    2.65,
+    10.88
+   ],
+   "earlier_run": [
+    2.5,
+    8.91
+   ],
+   "own_pilot": [
+    5.94,
+    7.03
+   ]
+  },
+  "warranty": {
+   "expected": 0.97,
+   "dry_run": [
+    0.41,
+    1.68
+   ],
+   "earlier_run": [
+    0.39,
+    1.38
+   ],
+   "own_pilot": [
+    0.92,
+    1.09
+   ]
+  }
+ }
+}

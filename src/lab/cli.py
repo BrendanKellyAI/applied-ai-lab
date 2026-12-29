@@ -13,6 +13,7 @@ from lab.adapt.cli import adapt_app
 from lab.agent.cli import agent_app
 from lab.cache import ResponseCache
 from lab.config import ConfigError, ExperimentConfig, load_config
+from lab.economics.cli import economics_app
 from lab.estimate import (
     BudgetError,
     build_report,
@@ -44,6 +45,7 @@ app.add_typer(rag_app, name="rag")
 app.add_typer(strategy_app, name="strategy")
 app.add_typer(adapt_app, name="adapt")
 app.add_typer(agent_app, name="agent")
+app.add_typer(economics_app, name="economics")
 
 
 def _print_version(value: bool) -> None:

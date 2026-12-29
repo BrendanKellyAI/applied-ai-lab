@@ -1,0 +1,57 @@
+{
+ "rates_checked": "2026-12-29",
+ "currency": "GBP",
+ "by_hand": {
+  "model": 0.0,
+  "people": 7.2,
+  "errors": 3.0,
+  "resolved_share": 0.96,
+  "total": 10.2,
+  "per_resolved": 10.625
+ },
+ "warranty/pipeline": {
+  "model": 0.00011,
+  "people": 1.83051,
+  "errors": 2.86017,
+  "resolved_share": 0.63559,
+  "total": 4.69078,
+  "per_resolved": 7.38017,
+  "minutes_a_case": 4.58
+ },
+ "warranty/agent": {
+  "model": 0.00037,
+  "people": 0.5661,
+  "errors": 8.26271,
+  "resolved_share": 0.87712,
+  "total": 8.82918,
+  "per_resolved": 10.06612,
+  "minutes_a_case": 1.42
+ },
+ "warranty/agent-rules": {
+  "model": 0.00038,
+  "people": 0.59322,
+  "errors": 4.76695,
+  "resolved_share": 0.92373,
+  "total": 5.36055,
+  "per_resolved": 5.80316,
+  "minutes_a_case": 1.48
+ },
+ "warranty/ask-every": {
+  "model": 0.00036,
+  "people": 0.58305,
+  "errors": 4.13136,
+  "resolved_share": 0.93644,
+  "total": 4.71477,
+  "per_resolved": 5.03477,
+  "minutes_a_case": 1.46
+ },
+ "warranty/never-ask": {
+  "model": 0.00035,
+  "people": 0.81356,
+  "errors": 5.40254,
+  "resolved_share": 0.84322,
+  "total": 6.21646,
+  "per_resolved": 7.37228,
+  "minutes_a_case": 2.03
+ }
+}

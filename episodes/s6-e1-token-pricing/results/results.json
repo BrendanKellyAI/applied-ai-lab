@@ -1,0 +1,92 @@
+{
+ "rates_checked": "2026-12-29",
+ "bills": {
+  "triage/one-line": {
+   "usd_per_1000": [
+    0.04446,
+    0.04446
+   ],
+   "share_of_tokens": {
+    "input": 0.919,
+    "cached_input": 0.0,
+    "output": 0.081
+   },
+   "share_of_cost": {
+    "input": 0.693,
+    "cache_write_premium": 0.0,
+    "cached_input": 0.0,
+    "reasoning": 0.0,
+    "answer": 0.307
+   }
+  },
+  "triage/unsure": {
+   "usd_per_1000": [
+    0.03473,
+    0.03728
+   ],
+   "share_of_tokens": {
+    "input": 0.084,
+    "cached_input": 0.894,
+    "output": 0.022
+   },
+   "share_of_cost": {
+    "input": 0.273,
+    "cache_write_premium": 0.068,
+    "cached_input": 0.293,
+    "reasoning": 0.0,
+    "answer": 0.365
+   }
+  },
+  "drafts/gpt-6-luna": {
+   "usd_per_1000": [
+    1.06973,
+    1.32214
+   ],
+   "share_of_tokens": {
+    "input": 0.991,
+    "cached_input": 0.0,
+    "output": 0.009
+   },
+   "share_of_cost": {
+    "input": 0.776,
+    "cache_write_premium": 0.191,
+    "cached_input": 0.0,
+    "reasoning": 0.0,
+    "answer": 0.034
+   }
+  },
+  "warranty/agent-rules": {
+   "usd_per_1000": [
+    0.44813,
+    0.50379
+   ],
+   "share_of_tokens": {
+    "input": 0.169,
+    "cached_input": 0.814,
+    "output": 0.018
+   },
+   "share_of_cost": {
+    "input": 0.442,
+    "cache_write_premium": 0.11,
+    "cached_input": 0.213,
+    "reasoning": 0.0,
+    "answer": 0.234
+   }
+  }
+ },
+ "reasoning": {
+  "gpt-5.6-terra": {
+   "high_over_lowest": 3.0,
+   "reasoning_share_of_output_at_high": 0.86
+  },
+  "claude-sonnet-5": {
+   "high_over_lowest": 1.29,
+   "reasoning_share_of_output_at_high": 0.674
+  },
+  "gemini-3.6-flash": {
+   "high_over_lowest": 4.92,
+   "reasoning_share_of_output_at_high": 0.888
+  }
+ },
+ "batch_share": 0.5
+}

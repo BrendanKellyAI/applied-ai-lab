@@ -43,6 +43,8 @@ caching:
   # OpenAI, GPT-5.6 and later: shortest prompt that is cached, and how long it is kept at least.
   minimum_tokens: 1024
   minimum_life_minutes: 30
+  # Providers that store long prompts without being asked, and so may bill cache_write.
+  automatic: [openai]
 
 gpu:
   # Google Cloud, NVIDIA T4 attached to a machine, on demand. The page states no region.
