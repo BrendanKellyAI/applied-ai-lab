@@ -1,0 +1,24 @@
+{
+ "rates_checked": "2026-12-29",
+ "currency": "GBP",
+ "systems": {
+  "triage": {
+   "own_cost_a_month": 1101,
+   "per_task": 0.06,
+   "per_finished_task": 0.062,
+   "model_calls_per_task": 8e-05
+  },
+  "drafts": {
+   "own_cost_a_month": 2423,
+   "per_task": 0.385,
+   "per_finished_task": 0.434,
+   "model_calls_per_task": 0.00099
+  },
+  "warranty": {
+   "own_cost_a_month": 4801,
+   "per_task": 1.875,
+   "per_finished_task": 2.03,
+   "model_calls_per_task": 0.00038
+  }
+ }
+}

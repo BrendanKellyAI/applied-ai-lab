@@ -78,6 +78,7 @@ class AnthropicProvider:
                 output_tokens=state.output_tokens,
                 reasoning_tokens=state.thinking_tokens,
                 cached_input_tokens=state.cached_input_tokens,
+                cache_write_tokens=state.cache_write_tokens,
             ),
             finish_reason=_STOP_REASONS.get(state.stop_reason, "other"),
             times=clock.finish(),
@@ -130,6 +131,7 @@ class _StreamState:
         self.output_tokens = 0
         self.thinking_tokens: int | None = None
         self.cached_input_tokens: int | None = None
+        self.cache_write_tokens: int | None = None
         self.tools = ToolUseCollector()
 
     def apply(self, event: Any, clock: StreamClock) -> None:
@@ -160,6 +162,8 @@ class _StreamState:
             self.input_tokens = usage.input_tokens
         if getattr(usage, "cache_read_input_tokens", None) is not None:
             self.cached_input_tokens = usage.cache_read_input_tokens
+        if getattr(usage, "cache_creation_input_tokens", None) is not None:
+            self.cache_write_tokens = usage.cache_creation_input_tokens
         if getattr(usage, "output_tokens", None):
             self.output_tokens = usage.output_tokens
         details = getattr(usage, "output_tokens_details", None)

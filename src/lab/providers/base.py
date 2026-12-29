@@ -115,6 +115,9 @@ class GenerationResult(BaseModel):
     error: str | None = None
     # Season 5. Tool calls the model asked for, in the order it asked. Empty for older results.
     tool_calls: tuple[ToolCall, ...] = ()
+    # Season 6. Input tokens stored in the provider's prompt cache, billed at a rate of their own.
+    # None on results recorded before Season 6, which did not read this field.
+    cache_write_tokens: int | None = None
 
 
 def request_hash(request: GenerationRequest) -> str:

@@ -1,0 +1,40 @@
+{
+ "rates_checked": "2026-12-29",
+ "years": 3,
+ "currency": "GBP",
+ "systems": {
+  "triage": {
+   "lines": {
+    "build": 9000,
+    "upkeep": 21600,
+    "model_changes": 7200,
+    "platform": 1800,
+    "model_calls": 53,
+    "total": 39653
+   },
+   "model_calls_share": 0.0013
+  },
+  "drafts": {
+   "lines": {
+    "build": 24000,
+    "upkeep": 43200,
+    "model_changes": 14400,
+    "platform": 5400,
+    "model_calls": 225,
+    "total": 87225
+   },
+   "model_calls_share": 0.0026
+  },
+  "warranty": {
+   "lines": {
+    "build": 54000,
+    "upkeep": 86400,
+    "model_changes": 21600,
+    "platform": 10800,
+    "model_calls": 35,
+    "total": 172835
+   },
+   "model_calls_share": 0.0002
+  }
+ }
+}

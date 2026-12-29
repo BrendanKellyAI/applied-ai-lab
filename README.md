@@ -63,6 +63,15 @@ mcp-serve` serves one case's tools to any MCP client. The short version: one age
 rules enforced in code did best (218 against the first agent's 207 of 236, with unsafe actions
 in 13 cases against 24).
 
+Season 6, AI economics, is the second leadership season. It prices what Seasons 2 to 5 built,
+from the token counts they recorded, at list prices kept in one dated file
+([season6/rates.yaml](season6/rates.yaml)). The season guide, economics card and business case
+template are in [season6/](season6/). `uv run lab economics cost` prices one task from your own
+token counts, and `uv run lab economics case --assumptions <file>` runs the business case on your
+own inputs, with no key and no call. The short version: the model bill was under 0.3% of the cost
+of owning any of the three systems; people's time, upkeep and the cost of mistakes decided what
+was worth funding.
+
 ## Episode code
 
 | Episode | Sample | Folder |
@@ -114,6 +123,18 @@ in 13 cases against 24).
 | S5 E14 | MCP: sharing tools with the Model Context Protocol | [episodes/s5-e14-mcp](episodes/s5-e14-mcp/) |
 | S5 E15 | Agent frameworks: build the loop or adopt one | [episodes/s5-e15-agent-frameworks](episodes/s5-e15-agent-frameworks/) |
 | S5 E16 | Season 5 recap: the agent card and the ladder | [season5/agent-card.md](season5/agent-card.md) |
+| S6 E1 | Token pricing: one bill, line by line | [episodes/s6-e1-token-pricing](episodes/s6-e1-token-pricing/) |
+| S6 E2 | Prompt caching: how long a repeated prompt stays cheap | [episodes/s6-e2-prompt-caching](episodes/s6-e2-prompt-caching/) |
+| S6 E3 | Unit economics: the cost of each completed task | [episodes/s6-e3-unit-economics](episodes/s6-e3-unit-economics/) |
+| S6 E4 | The cost of errors and human review | [episodes/s6-e4-cost-of-errors](episodes/s6-e4-cost-of-errors/) |
+| S6 E5 | AI cost forecasting: estimates against what was used | [episodes/s6-e5-cost-forecasting](episodes/s6-e5-cost-forecasting/) |
+| S6 E6 | Total cost of ownership over three years | [episodes/s6-e6-total-cost-of-ownership](episodes/s6-e6-total-cost-of-ownership/) |
+| S6 E7 | Model routing: the most a router could gain | [episodes/s6-e7-model-routing](episodes/s6-e7-model-routing/) |
+| S6 E8 | Self-hosting an open model against an API | [episodes/s6-e8-self-hosting](episodes/s6-e8-self-hosting/) |
+| S6 E9 | Switching costs: changing model or provider | [episodes/s6-e9-switching-costs](episodes/s6-e9-switching-costs/) |
+| S6 E10 | AI vendor pricing: per token, per seat or per outcome | [episodes/s6-e10-vendor-pricing](episodes/s6-e10-vendor-pricing/) |
+| S6 E11 | The AI business case: costs, payback and when to stop | [episodes/s6-e11-business-case](episodes/s6-e11-business-case/) |
+| S6 E12 | Season 6 recap: the economics card | [season6/economics-card.md](season6/economics-card.md) |
 
 ## Reproduce a result for free
 

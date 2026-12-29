@@ -229,3 +229,16 @@ def test_rejected_request_in_the_stream_is_not_retried():
 
     with pytest.raises(InvalidRequestError):
         _provider(endpoint).generate(_request())
+
+
+def test_reads_the_tokens_the_provider_stored_in_its_cache():
+    final = _final()
+    final.usage.input_tokens_details = ns(cached_tokens=0, cache_write_tokens=1200)
+
+    assert (
+        _provider(RecordingEndpoint(_events(final))).generate(_request()).cache_write_tokens == 1200
+    )
+
+
+def test_cache_writes_are_unknown_when_the_provider_does_not_report_them():
+    assert _provider(RecordingEndpoint(_events())).generate(_request()).cache_write_tokens is None

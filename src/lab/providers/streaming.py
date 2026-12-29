@@ -50,6 +50,7 @@ class Usage:
     output_tokens: int
     reasoning_tokens: int | None
     cached_input_tokens: int | None
+    cache_write_tokens: int | None = None
 
 
 def build_result(
@@ -72,6 +73,7 @@ def build_result(
         output_tokens=usage.output_tokens,
         reasoning_tokens=usage.reasoning_tokens,
         cached_input_tokens=usage.cached_input_tokens,
+        cache_write_tokens=usage.cache_write_tokens,
         time_to_first_answer_token_ms=times.first_answer_token_ms,
         time_to_first_thinking_ms=times.first_thinking_ms,
         total_latency_ms=times.total_ms,

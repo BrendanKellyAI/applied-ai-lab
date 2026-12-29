@@ -161,6 +161,7 @@ def _result(
             output_tokens=usage.output_tokens,
             reasoning_tokens=getattr(output_details, "reasoning_tokens", None),
             cached_input_tokens=getattr(input_details, "cached_tokens", None),
+            cache_write_tokens=getattr(input_details, "cache_write_tokens", None),
         ),
         finish_reason=_finish_reason(response, bool(calls)),
         times=clock.finish(),

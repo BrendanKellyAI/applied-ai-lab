@@ -1,0 +1,11 @@
+# S6 E2, how long a repeated prompt stays at the cached price. See PREREGISTRATION.md.
+experiment: s6-e2-prompt-caching
+provider: openai
+model: gpt-6-luna
+gaps_minutes: [1, 10, 25, 35]
+pairs_per_gap: 40
+max_output_tokens: 200
+max_concurrency: 8
+max_late_minutes: 1
+claimed_gaps_minutes: [1, 10, 25]
+claimed_hit_rate: 0.9

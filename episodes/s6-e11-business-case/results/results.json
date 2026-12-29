@@ -1,0 +1,551 @@
+{
+ "rates_checked": "2026-12-29",
+ "currency": "GBP",
+ "rule": {
+  "max_payback_months": 18.0,
+  "min_net_present_value": 0.0,
+  "min_share_of_checks_positive": 0.8
+ },
+ "systems": {
+  "triage": {
+   "system": "triage",
+   "name": "Message triage",
+   "month": {
+    "people_saved": 3645,
+    "errors_saved": 668,
+    "model_calls": 1.48,
+    "upkeep": 600,
+    "model_changes": 200,
+    "platform": 50,
+    "net": 3462
+   },
+   "build": 9000,
+   "payback_months": 2.6,
+   "net_present_value": 101927,
+   "share_of_checks_positive": 1.0,
+   "tests": {
+    "payback": true,
+    "net_present_value": true,
+    "checks_positive": true
+   },
+   "fund": true,
+   "sensitivity": [
+    {
+     "input": "shared.share_of_time_realised",
+     "low": 0.25,
+     "high": 0.9,
+     "value_at_low": 43528,
+     "value_at_high": 195365,
+     "swing": 151837
+    },
+    {
+     "input": "triage.minutes_by_hand",
+     "low": 0.5,
+     "high": 1.5,
+     "value_at_low": 43528,
+     "value_at_high": 160325,
+     "swing": 116798
+    },
+    {
+     "input": "triage.volume",
+     "low": 14000.0,
+     "high": 26000.0,
+     "value_at_low": 59284,
+     "value_at_high": 141158,
+     "swing": 81875
+    },
+    {
+     "input": "shared.staff_cost_per_minute",
+     "low": 0.3,
+     "high": 0.55,
+     "value_at_low": 72727,
+     "value_at_high": 145726,
+     "swing": 72999
+    },
+    {
+     "input": "triage.wrong_by_hand",
+     "low": 0.02,
+     "high": 0.08,
+     "value_at_low": 78567,
+     "value_at_high": 148646,
+     "swing": 70079
+    },
+    {
+     "input": "triage.adoption",
+     "low": 0.7,
+     "high": 1.0,
+     "value_at_low": 71224,
+     "value_at_high": 117278,
+     "swing": 46054
+    },
+    {
+     "input": "triage.cost_of_wrong",
+     "low": 1.0,
+     "high": 5.0,
+     "value_at_low": 91220,
+     "value_at_high": 134046,
+     "swing": 42826
+    },
+    {
+     "input": "triage.upkeep_days_a_month",
+     "low": 0.5,
+     "high": 2.0,
+     "value_at_low": 111540,
+     "value_at_high": 82701,
+     "swing": 28839
+    },
+    {
+     "input": "shared.day_rate",
+     "low": 450.0,
+     "high": 900.0,
+     "value_at_low": 110585,
+     "value_at_high": 84609,
+     "swing": 25976
+    },
+    {
+     "input": "triage.build_days",
+     "low": 10.0,
+     "high": 30.0,
+     "value_at_low": 104927,
+     "value_at_high": 92927,
+     "swing": 12000
+    },
+    {
+     "input": "triage.minutes_with_ai",
+     "low": 0.0,
+     "high": 0.1,
+     "value_at_low": 101927,
+     "value_at_high": 90247,
+     "swing": 11680
+    },
+    {
+     "input": "shared.discount_rate",
+     "low": 0.05,
+     "high": 0.12,
+     "value_at_low": 106697,
+     "value_at_high": 96150,
+     "swing": 10546
+    },
+    {
+     "input": "triage.model_changes_a_year",
+     "low": 1.0,
+     "high": 4.0,
+     "value_at_low": 105131,
+     "value_at_high": 95518,
+     "swing": 9613
+    },
+    {
+     "input": "triage.days_per_model_change",
+     "low": 1.0,
+     "high": 4.0,
+     "value_at_low": 105131,
+     "value_at_high": 95518,
+     "swing": 9613
+    },
+    {
+     "input": "triage.platform_a_month",
+     "low": 25.0,
+     "high": 150.0,
+     "value_at_low": 102728,
+     "value_at_high": 98722,
+     "swing": 4005
+    },
+    {
+     "input": "shared.gbp_per_usd",
+     "low": 0.7,
+     "high": 0.85,
+     "value_at_low": 101930,
+     "value_at_high": 101920,
+     "swing": 10
+    }
+   ]
+  },
+  "drafts": {
+   "system": "drafts",
+   "name": "Reply drafts",
+   "month": {
+    "people_saved": 3065,
+    "errors_saved": 1763,
+    "model_calls": 6.25,
+    "upkeep": 1200,
+    "model_changes": 400,
+    "platform": 150,
+    "net": 3072
+   },
+   "build": 24000,
+   "payback_months": 7.8,
+   "net_present_value": 74429,
+   "share_of_checks_positive": 0.972,
+   "tests": {
+    "payback": true,
+    "net_present_value": true,
+    "checks_positive": true
+   },
+   "fund": true,
+   "sensitivity": [
+    {
+     "input": "drafts.minutes_by_hand",
+     "low": 4.0,
+     "high": 8.0,
+     "value_at_low": -6321,
+     "value_at_high": 155178,
+     "swing": 161498
+    },
+    {
+     "input": "drafts.wrong_by_hand",
+     "low": 0.01,
+     "high": 0.06,
+     "value_at_low": 13867,
+     "value_at_high": 165271,
+     "swing": 151405
+    },
+    {
+     "input": "drafts.cost_of_wrong",
+     "low": 5.0,
+     "high": 40.0,
+     "value_at_low": 36772,
+     "value_at_high": 168571,
+     "swing": 131800
+    },
+    {
+     "input": "shared.share_of_time_realised",
+     "low": 0.25,
+     "high": 0.9,
+     "value_at_low": 25319,
+     "value_at_high": 153004,
+     "swing": 127685
+    },
+    {
+     "input": "drafts.adoption",
+     "low": 0.4,
+     "high": 0.9,
+     "value_at_low": 8212,
+     "value_at_high": 118573,
+     "swing": 110360
+    },
+    {
+     "input": "drafts.volume",
+     "low": 6000.0,
+     "high": 12000.0,
+     "value_at_low": 22927,
+     "value_at_high": 125930,
+     "swing": 103003
+    },
+    {
+     "input": "drafts.wrong_draft_sent",
+     "low": 0.02,
+     "high": 0.3,
+     "value_at_low": 101914,
+     "value_at_high": 5714,
+     "swing": 96200
+    },
+    {
+     "input": "drafts.minutes_right_draft",
+     "low": 2.0,
+     "high": 4.5,
+     "value_at_low": 110222,
+     "value_at_high": 20738,
+     "swing": 89484
+    },
+    {
+     "input": "shared.staff_cost_per_minute",
+     "low": 0.3,
+     "high": 0.55,
+     "value_at_low": 49874,
+     "value_at_high": 111261,
+     "swing": 61387
+    },
+    {
+     "input": "drafts.upkeep_days_a_month",
+     "low": 1.0,
+     "high": 4.0,
+     "value_at_low": 93655,
+     "value_at_high": 35977,
+     "swing": 57678
+    },
+    {
+     "input": "shared.day_rate",
+     "low": 450.0,
+     "high": 900.0,
+     "value_at_low": 93246,
+     "value_at_high": 36794,
+     "swing": 56452
+    },
+    {
+     "input": "drafts.build_days",
+     "low": 25.0,
+     "high": 70.0,
+     "value_at_low": 83429,
+     "value_at_high": 56429,
+     "swing": 27000
+    },
+    {
+     "input": "drafts.model_changes_a_year",
+     "low": 1.0,
+     "high": 4.0,
+     "value_at_low": 80837,
+     "value_at_high": 61611,
+     "swing": 19226
+    },
+    {
+     "input": "drafts.days_per_model_change",
+     "low": 2.0,
+     "high": 8.0,
+     "value_at_low": 80837,
+     "value_at_high": 61611,
+     "swing": 19226
+    },
+    {
+     "input": "drafts.minutes_wrong_draft",
+     "low": 6.0,
+     "high": 10.0,
+     "value_at_low": 83591,
+     "value_at_high": 65267,
+     "swing": 18324
+    },
+    {
+     "input": "drafts.platform_a_month",
+     "low": 75.0,
+     "high": 400.0,
+     "value_at_low": 76832,
+     "value_at_high": 66418,
+     "swing": 10414
+    },
+    {
+     "input": "shared.discount_rate",
+     "low": 0.05,
+     "high": 0.12,
+     "value_at_low": 78661,
+     "value_at_high": 69303,
+     "swing": 9358
+    },
+    {
+     "input": "shared.gbp_per_usd",
+     "low": 0.7,
+     "high": 0.85,
+     "value_at_low": 74442,
+     "value_at_high": 74402,
+     "swing": 40
+    }
+   ]
+  },
+  "warranty": {
+   "system": "warranty",
+   "name": "Warranty case agent",
+   "month": {
+    "people_saved": 8457,
+    "errors_saved": -4523,
+    "model_calls": 0.97,
+    "upkeep": 2400,
+    "model_changes": 600,
+    "platform": 300,
+    "net": 632
+   },
+   "build": 54000,
+   "payback_months": 85.4,
+   "net_present_value": -33738,
+   "share_of_checks_positive": 0.206,
+   "tests": {
+    "payback": false,
+    "net_present_value": false,
+    "checks_positive": false
+   },
+   "fund": false,
+   "sensitivity": [
+    {
+     "input": "warranty.wrong_by_hand",
+     "low": 0.02,
+     "high": 0.08,
+     "value_at_low": -156785,
+     "value_at_high": 212354,
+     "swing": 369139
+    },
+    {
+     "input": "shared.share_of_time_realised",
+     "low": 0.25,
+     "high": 0.9,
+     "value_at_low": -169228,
+     "value_at_high": 183046,
+     "swing": 352274
+    },
+    {
+     "input": "warranty.cost_of_wrong",
+     "low": 30.0,
+     "high": 150.0,
+     "value_at_low": 53228,
+     "value_at_high": -178683,
+     "swing": 231911
+    },
+    {
+     "input": "warranty.minutes_by_hand",
+     "low": 12.0,
+     "high": 25.0,
+     "value_at_low": -132175,
+     "value_at_high": 81105,
+     "swing": 213280
+    },
+    {
+     "input": "shared.staff_cost_per_minute",
+     "low": 0.3,
+     "high": 0.55,
+     "value_at_low": -101483,
+     "value_at_high": 67879,
+     "swing": 169363
+    },
+    {
+     "input": "warranty.upkeep_days_a_month",
+     "low": 2.0,
+     "high": 8.0,
+     "value_at_low": 4714,
+     "value_at_high": -110642,
+     "swing": 115356
+    },
+    {
+     "input": "shared.day_rate",
+     "low": 450.0,
+     "high": 900.0,
+     "value_at_low": 3794,
+     "value_at_high": -108803,
+     "swing": 112597
+    },
+    {
+     "input": "warranty.adoption",
+     "low": 0.5,
+     "high": 0.95,
+     "value_at_low": -80990,
+     "value_at_high": -10112,
+     "swing": 70878
+    },
+    {
+     "input": "warranty.volume",
+     "low": 2400.0,
+     "high": 4000.0,
+     "value_at_low": -65239,
+     "value_at_high": -2237,
+     "swing": 63002
+    },
+    {
+     "input": "warranty.build_days",
+     "low": 60.0,
+     "high": 150.0,
+     "value_at_low": -15738,
+     "value_at_high": -69738,
+     "swing": 54000
+    },
+    {
+     "input": "warranty.model_changes_a_year",
+     "low": 1.0,
+     "high": 4.0,
+     "value_at_low": -24125,
+     "value_at_high": -52964,
+     "swing": 28839
+    },
+    {
+     "input": "warranty.days_per_model_change",
+     "low": 3.0,
+     "high": 12.0,
+     "value_at_low": -24125,
+     "value_at_high": -52964,
+     "swing": 28839
+    },
+    {
+     "input": "warranty.platform_a_month",
+     "low": 150.0,
+     "high": 800.0,
+     "value_at_low": -28932,
+     "value_at_high": -49760,
+     "swing": 20828
+    },
+    {
+     "input": "minutes.escalation",
+     "low": 6.0,
+     "high": 15.0,
+     "value_at_low": -25118,
+     "value_at_high": -44514,
+     "swing": 19395
+    },
+    {
+     "input": "minutes.approval",
+     "low": 1.0,
+     "high": 4.0,
+     "value_at_low": -32348,
+     "value_at_high": -36519,
+     "swing": 4171
+    },
+    {
+     "input": "shared.discount_rate",
+     "low": 0.05,
+     "high": 0.12,
+     "value_at_low": -32867,
+     "value_at_high": -34793,
+     "swing": 1926
+    },
+    {
+     "input": "shared.gbp_per_usd",
+     "low": 0.7,
+     "high": 0.85,
+     "value_at_low": -33736,
+     "value_at_high": -33742,
+     "swing": 6
+    }
+   ]
+  }
+ },
+ "warranty_errors": {
+  "wrong_of_236": 15,
+  "rate": [
+   0.039,
+   0.064,
+   0.102
+  ],
+  "value_at_rate": [
+   118019,
+   -33738,
+   -271509
+  ],
+  "most_wrong_with_positive_value": 13,
+  "most_wrong_that_would_be_funded": 11
+ },
+ "warranty_options": {
+  "warranty/pipeline": {
+   "wrong_of_236": 9,
+   "net_a_month": 3931,
+   "payback_months": 13.7,
+   "net_present_value": 71951,
+   "share_of_checks_positive": 0.824,
+   "fund": true
+  },
+  "warranty/agent": {
+   "wrong_of_236": 26,
+   "net_a_month": -8282,
+   "payback_months": null,
+   "net_present_value": -319386,
+   "share_of_checks_positive": 0.0,
+   "fund": false
+  },
+  "warranty/agent-rules": {
+   "wrong_of_236": 15,
+   "net_a_month": 632,
+   "payback_months": 85.4,
+   "net_present_value": -33738,
+   "share_of_checks_positive": 0.206,
+   "fund": false
+  },
+  "warranty/ask-every": {
+   "wrong_of_236": 13,
+   "net_a_month": 2294,
+   "payback_months": 23.5,
+   "net_present_value": 19514,
+   "share_of_checks_positive": 0.706,
+   "fund": false
+  },
+  "warranty/never-ask": {
+   "wrong_of_236": 17,
+   "net_a_month": -1277,
+   "payback_months": null,
+   "net_present_value": -94912,
+   "share_of_checks_positive": 0.147,
+   "fund": false
+  }
+ }
+}

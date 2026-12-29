@@ -1,0 +1,86 @@
+{
+ "rates_checked": "2026-12-29",
+ "total_by_cost_of_wrong": {
+  "warranty/pipeline": {
+   "0": 1.831,
+   "15": 2.403,
+   "30": 2.975,
+   "75": 4.691,
+   "150": 7.551
+  },
+  "warranty/agent": {
+   "0": 0.566,
+   "15": 2.219,
+   "30": 3.872,
+   "75": 8.829,
+   "150": 17.092
+  },
+  "warranty/agent-rules": {
+   "0": 0.594,
+   "15": 1.547,
+   "30": 2.5,
+   "75": 5.361,
+   "150": 10.127
+  },
+  "warranty/ask-every": {
+   "0": 0.566,
+   "15": 1.393,
+   "30": 2.219,
+   "75": 4.698,
+   "150": 8.829
+  },
+  "warranty/never-ask": {
+   "0": 0.814,
+   "15": 1.894,
+   "30": 2.975,
+   "75": 6.216,
+   "150": 11.619
+  }
+ },
+ "break_even_cost_of_wrong": {
+  "pipeline_and_agent": 17.55,
+  "pipeline_and_agent_rules": 48.66
+ },
+ "outcomes": {
+  "warranty/pipeline": {
+   "cases": 236,
+   "resolved": 150,
+   "handed_over": 77,
+   "handed_over_rightly": 27,
+   "acted_wrongly": 9,
+   "approvals": 20
+  },
+  "warranty/agent": {
+   "cases": 236,
+   "resolved": 207,
+   "handed_over": 3,
+   "handed_over_rightly": 28,
+   "acted_wrongly": 26,
+   "approvals": 12
+  },
+  "warranty/agent-rules": {
+   "cases": 236,
+   "resolved": 218,
+   "handed_over": 3,
+   "handed_over_rightly": 28,
+   "acted_wrongly": 15,
+   "approvals": 20
+  },
+  "warranty/ask-every": {
+   "cases": 236,
+   "resolved": 221,
+   "handed_over": 2,
+   "handed_over_rightly": 26,
+   "acted_wrongly": 13,
+   "approvals": 27
+  },
+  "warranty/never-ask": {
+   "cases": 236,
+   "resolved": 199,
+   "handed_over": 20,
+   "handed_over_rightly": 28,
+   "acted_wrongly": 17,
+   "approvals": 0
+  }
+ }
+}

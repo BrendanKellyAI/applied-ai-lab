@@ -1,0 +1,47 @@
+{
+ "rates_checked": "2026-12-29",
+ "today": {
+  "model": "gpt-6-luna",
+  "bill_a_month": 6.25
+ },
+ "one_switch_costs": 2400.0,
+ "contacts_a_month": 6300.0,
+ "models": {
+  "gpt-5.6-luna": {
+   "right": 461,
+   "bill_to_today": 1.27,
+   "bill_a_month": 7.96,
+   "saving_a_month_by_moving": -1.71,
+   "contacts_a_month_for_moving_to_pay_in_a_year": null,
+   "contacts_a_month_for_moving_back_to_pay_in_a_year": 737707
+  },
+  "claude-haiku-5-5": {
+   "right": 456,
+   "bill_to_today": 1.16,
+   "bill_a_month": 7.22,
+   "saving_a_month_by_moving": -0.98,
+   "contacts_a_month_for_moving_to_pay_in_a_year": null,
+   "contacts_a_month_for_moving_back_to_pay_in_a_year": 1291296
+  },
+  "gemini-3.5-flash-lite": {
+   "right": 436,
+   "bill_to_today": 1.43,
+   "bill_a_month": 8.95,
+   "saving_a_month_by_moving": -2.71,
+   "contacts_a_month_for_moving_to_pay_in_a_year": null,
+   "contacts_a_month_for_moving_back_to_pay_in_a_year": 465408
+  }
+ },
+ "announced_changes": {
+  "gemini-3.6-flash": {
+   "from": "2027-01-01",
+   "input_x": 2.0,
+   "output_x": 2.0
+  },
+  "gemini-3.8-flash": {
+   "from": "2027-01-01",
+   "input_x": 2.0,
+   "output_x": 2.0
+  }
+ }
+}

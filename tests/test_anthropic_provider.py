@@ -220,3 +220,10 @@ def test_default_client_sends_workspace_header_when_set(monkeypatch):
     headers = AnthropicProvider()._client.default_headers
 
     assert headers["anthropic-workspace-id"] == "wrkspc_01TestWorkspaceId"
+
+
+def test_reads_the_tokens_the_provider_stored_in_its_cache():
+    events = _events()
+    events[0].message.usage.cache_creation_input_tokens = 900
+
+    assert _provider(RecordingEndpoint(events)).generate(_request()).cache_write_tokens == 900

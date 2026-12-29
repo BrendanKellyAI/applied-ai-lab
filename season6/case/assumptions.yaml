@@ -1,0 +1,68 @@
+# Halvard Home's business inputs for Season 6. ALL INVENTED, for teaching. Halvard is fictional.
+# Committed before any Season 6 result was computed. Replace them with your own.
+#
+# Each input has a value and a low and high used by the sensitivity check. Money is in pounds.
+committed: 2026-12-29
+currency: GBP
+
+shared:
+  gbp_per_usd: {value: 0.75, low: 0.70, high: 0.85, note: "Assumed exchange rate, not a quote"}
+  staff_cost_per_minute: {value: 0.40, low: 0.30, high: 0.55, note: "GBP 24 an hour, all costs included"}
+  day_rate: {value: 600, low: 450, high: 900, note: "One day of building or upkeep, any role"}
+  share_of_time_realised: {value: 0.5, low: 0.25, high: 0.9, note: "Saved minutes that become money or useful work"}
+  discount_rate: {value: 0.08, low: 0.05, high: 0.12, note: "A year"}
+  years: 3
+
+# The minutes for an approval (2) and an escalation (10) are Season 5 E11's.
+minutes:
+  approval: {value: 2, low: 1, high: 4, note: "Season 5 E11"}
+  escalation: {value: 10, low: 6, high: 15, note: "Season 5 E11"}
+
+systems:
+  triage:
+    name: Message triage
+    volume: {value: 20250, low: 14000, high: 26000, note: "The 45% of 45,000 contacts that are written: chat, email and web form (S3)"}
+    adoption: {value: 0.9, low: 0.7, high: 1.0, note: "Share of messages it handles"}
+    minutes_by_hand: {value: 1, low: 0.5, high: 1.5, note: "Read and route one message"}
+    minutes_with_ai: {value: 0, low: 0, high: 0.1, note: "Nobody reads a routed message twice"}
+    wrong_by_hand: {value: 0.04, low: 0.02, high: 0.08, note: "Share routed wrongly today"}
+    cost_of_wrong: {value: 2.0, low: 1.0, high: 5.0, note: "Five minutes to send it back"}
+    build_days: {value: 15, low: 10, high: 30}
+    upkeep_days_a_month: {value: 1, low: 0.5, high: 2}
+    model_changes_a_year: {value: 2, low: 1, high: 4}
+    days_per_model_change: {value: 2, low: 1, high: 4}
+    platform_a_month: {value: 50, low: 25, high: 150, note: "Hosting, logs and monitoring"}
+  drafts:
+    name: Reply drafts
+    volume: {value: 9000, low: 6000, high: 12000, note: "S3, candidate C2"}
+    adoption: {value: 0.7, low: 0.4, high: 0.9, note: "Share of contacts where the agent uses the draft"}
+    minutes_by_hand: {value: 6, low: 4, high: 8, note: "Find the policy and write the reply"}
+    minutes_right_draft: {value: 3, low: 2, high: 4.5, note: "Read, edit and send"}
+    minutes_wrong_draft: {value: 8, low: 6, high: 10, note: "Read, reject, then write by hand"}
+    wrong_by_hand: {value: 0.03, low: 0.01, high: 0.06}
+    wrong_draft_sent: {value: 0.1, low: 0.02, high: 0.3, note: "Share of wrong drafts the agent sends anyway"}
+    cost_of_wrong: {value: 15, low: 5, high: 40, note: "A customer told something untrue"}
+    build_days: {value: 40, low: 25, high: 70}
+    upkeep_days_a_month: {value: 2, low: 1, high: 4}
+    model_changes_a_year: {value: 2, low: 1, high: 4}
+    days_per_model_change: {value: 4, low: 2, high: 8}
+    platform_a_month: {value: 150, low: 75, high: 400}
+  warranty:
+    name: Warranty case agent
+    volume: {value: 3200, low: 2400, high: 4000, note: "S3, warranty claims a month"}
+    adoption: {value: 0.8, low: 0.5, high: 0.95, note: "Share of claims sent to the agent"}
+    minutes_by_hand: {value: 18, low: 12, high: 25, note: "One warranty claim, start to finish"}
+    wrong_by_hand: {value: 0.04, low: 0.02, high: 0.08, note: "Share a person decides wrongly today"}
+    cost_of_wrong: {value: 75, low: 30, high: 150, note: "A visit or refund the policy does not give"}
+    build_days: {value: 90, low: 60, high: 150}
+    upkeep_days_a_month: {value: 4, low: 2, high: 8}
+    model_changes_a_year: {value: 2, low: 1, high: 4}
+    days_per_model_change: {value: 6, low: 3, high: 12}
+    platform_a_month: {value: 300, low: 150, high: 800}
+
+# The funding rule, fixed before any result. A system is funded only if it meets all three.
+funding_rule:
+  max_payback_months: 18
+  min_net_present_value: 0
+  # Share of the one-at-a-time low and high checks in which the net present value stays positive.
+  min_share_of_checks_positive: 0.8
