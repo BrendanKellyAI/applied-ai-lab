@@ -1,6 +1,6 @@
 # Season 6: AI economics, episode guide
 
-Status: **approved by Brendan, 29 December 2026** (titles, prices shown in S6 only, volumes). The code is built and E1 to E11 are done, E2's paid run included. E0, E12 and the deck handovers are left.
+Status: **approved by Brendan, 29 December 2026** (titles, prices shown in S6 only, volumes). Every episode is done, E2's paid run included, with a deck handover for each.
 
 **Subtitle (proposed):** What AI really costs, and how to tell whether it pays
 
@@ -80,6 +80,7 @@ Each episode's README has its result, decision rule and limits. Halvard's busine
 - **[E9](../episodes/s6-e9-switching-costs/README.md):** none of the three recorded switches saves money, and one switch costs GBP 2,400 against a model bill of 6.25 a month.
 - **[E10](../episodes/s6-e10-vendor-pricing/README.md):** who carries which risk under each pricing model, with the cost of building as the yardstick.
 - **[E11](../episodes/s6-e11-business-case/README.md):** fund triage and reply drafts; do not fund the warranty agent yet. The simpler pipeline passes on the same claims, and a handful of errors in 236 separates them.
+- **E0** and **E12** have no experiment: their handovers are [the intro](deck-handovers/s6-e0-season-intro.md) and [the recap](deck-handovers/s6-e12-recap.md). E1 to E11 each have a `DECK_HANDOVER.md` beside their README.
 - **Every episode:** the decision rule must stand alone for readers who arrive from a share or search.
 
 ## Tools readers keep
@@ -87,7 +88,7 @@ Each episode's README has its result, decision rule and limits. Halvard's busine
 - **Cost calculator:** `lab economics cost` for one task's model bill; `lab economics case` for the whole case, on their own sheet.
 - **[Assumptions sheet](case/assumptions.yaml):** every input, its value, its source or "invented", and the date.
 - **[One-page business case template](business-case-template.md).**
-- **Economics card:** comes with E12.
+- **[Economics card](economics-card.md):** every rule, its evidence and a question for your team.
 
 ## Code
 

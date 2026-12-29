@@ -309,6 +309,31 @@ def business_case(r: Mapping[str, Any]) -> Bars:
     )
 
 
+def recap(r: Mapping[str, Any]) -> Bars:
+    """E12: the season's decision, with the simpler warranty system beside the agent."""
+    systems, options = r["systems"], r["warranty_options"]
+    rows = {
+        "Triage": systems["triage"],
+        "Reply drafts": systems["drafts"],
+        "Warranty pipeline": options["warranty/pipeline"],
+        "Warranty agent": options["warranty/agent-rules"],
+    }
+    return Bars(
+        [
+            f"{name}\n{'Passes the rule' if row['fund'] else 'Not yet'}"
+            for name, row in rows.items()
+        ],
+        [("Net present value", [row["net_present_value"] / 1000 for row in rows.values()])],
+        (0, 3),
+        ChartSpec(
+            "s6-e12-recap",
+            "Net present value, GBP thousand",
+            "three years",
+            footnote="Business inputs are invented; rule fixed before results",
+        ),
+    )
+
+
 CHARTS = {
     "s6-e1-token-pricing": token_pricing,
     "s6-e2-prompt-caching": prompt_caching,
@@ -331,4 +356,6 @@ def draw_all(results: Mapping[str, Mapping[str, Any]], out: Path) -> list[Path]:
     caching = results.get("s6-e2-prompt-caching")
     if caching and caching["after_a_gap"]:
         paths += _draw(cache_gaps(caching), out / "s6-e2-prompt-caching" / "results" / "charts")
+    if case := results.get("s6-e11-business-case"):
+        paths += _draw(recap(case), out / "s6-e11-business-case" / "results" / "charts")
     return paths

@@ -92,6 +92,17 @@ def test_a_perfect_router_is_a_ceiling(written):
         )
 
 
+def test_the_recap_chart_sets_the_pipeline_beside_the_agent(written):
+    bars = charts.recap(written[0]["s6-e11-business-case"])
+    assert [label.split("\n")[0] for label in bars.categories] == [
+        "Triage",
+        "Reply drafts",
+        "Warranty pipeline",
+        "Warranty agent",
+    ]
+    assert bars.categories[-1].endswith("Not yet")
+
+
 def test_charts_draw_from_the_results(written, tmp_path):
     episode = "s6-e11-business-case"
     paths = charts.draw_all({episode: written[0][episode]}, tmp_path)
