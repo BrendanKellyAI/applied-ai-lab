@@ -1,0 +1,58 @@
+# Published list prices used by Season 6, and only by Season 6. Every other season publishes cost
+# ratios only. Prices date quickly: change this file, rerun `lab economics case`, and every
+# Season 6 result follows.
+#
+# US dollars per 1 million tokens, standard tier, short prompts. cache_write is what a provider
+# charges for input it stores for reuse: it replaces the input rate, it is not added to it.
+checked: 2026-12-29
+currency: USD
+
+models:
+  gpt-6-luna:
+    {input: 0.10, cached_input: 0.01, cache_write: 0.125, output: 0.50, source: openai}
+  gpt-5.6-luna:
+    {input: 0.20, cached_input: 0.02, cache_write: 0.25, output: 1.20, source: openai}
+  gpt-6.1-sol:
+    {input: 2.00, cached_input: 0.10, cache_write: 2.50, output: 10.00, source: openai}
+  gpt-5.6-terra:
+    {input: 2.00, cached_input: 0.20, cache_write: 2.50, output: 12.00, source: openai}
+  claude-haiku-5-5:
+    {input: 0.10, cached_input: 0.01, cache_write: 0.125, output: 0.50, source: anthropic}
+  claude-sonnet-5:
+    {input: 2.00, cached_input: 0.20, cache_write: 2.50, output: 10.00, source: anthropic}
+  claude-sonnet-5-5:
+    {input: 2.00, cached_input: 0.10, cache_write: 2.50, output: 10.00, source: anthropic}
+  claude-opus-5-5:
+    {input: 4.00, cached_input: 0.20, cache_write: 5.00, output: 20.00, source: anthropic}
+  gemini-3.5-flash-lite:
+    {input: 0.30, cached_input: 0.03, output: 2.50, source: google}
+  gemini-3.6-flash:
+    {input: 0.75, cached_input: 0.075, output: 3.75, source: google}
+  gemini-3.8-flash:
+    {input: 0.75, cached_input: 0.075, output: 3.75, source: google}
+
+# Changes a provider has already announced.
+announced:
+  - {model: gemini-3.6-flash, from: 2027-01-01, input: 1.50, cached_input: 0.15, output: 7.50}
+  - {model: gemini-3.8-flash, from: 2027-01-01, input: 1.50, cached_input: 0.15, output: 7.50}
+
+# OpenAI, Anthropic and Google all list batch processing at half the standard price.
+batch_share_of_price: 0.5
+
+caching:
+  # OpenAI, GPT-5.6 and later: shortest prompt that is cached, and how long it is kept at least.
+  minimum_tokens: 1024
+  minimum_life_minutes: 30
+
+gpu:
+  # Google Cloud, NVIDIA T4 attached to a machine, on demand. The page states no region.
+  t4_per_hour: 0.35
+  # The machine the GPU is attached to is billed separately. ASSUMED, not read from a page.
+  host_per_hour_assumed: 0.20
+
+sources:
+  openai: https://developers.openai.com/api/docs/pricing
+  openai_caching: https://developers.openai.com/api/docs/guides/prompt-caching
+  anthropic: https://platform.claude.com/docs/en/about-claude/pricing
+  google: https://aistudio.google.com/docs/pricing
+  gpu: https://cloud.google.com/products/compute/pricing/accelerator-optimized

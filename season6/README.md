@@ -1,6 +1,6 @@
 # Season 6: AI economics, episode guide
 
-Status: **proposed, 29 December 2026.** Nothing is built. Titles, slugs, acts and the decisions at the end need Brendan's approval first.
+Status: **approved by Brendan, 29 December 2026** (titles, prices shown in S6 only, volumes). The code is being built.
 
 **Subtitle (proposed):** What AI really costs, and how to tell whether it pays
 
@@ -57,7 +57,7 @@ Halvard's finance director has seen the Season 3 strategy and the Season 5 agent
 
 | System | Measured in | Volume a month (S3, invented) |
 |---|---|---|
-| Message triage | S4: 587 of 600 by prompt, 592 by a tuned 0.6B model | 45,000 contacts |
+| Message triage | S4: 587 of 600 by prompt, 592 by a tuned 0.6B model | 20,250 written contacts (45% of 45,000; the rest are phone calls) |
 | Reply drafts from the library | S2, S3: 461 of 520 questions handled right | 9,000 contacts |
 | Warranty case agent | S5: 207 of 236 resolved, 218 with rules in code | 3,200 claims |
 
@@ -124,15 +124,15 @@ A new package, `src/lab/economics/`, with tests. No new dependencies are expecte
 
 **Out of scope (proposed):** the Amazon Bedrock adapter the first build spec listed as optional for this season. It needs a cloud account and adds no lesson; E10 covers managed access as a pricing model.
 
-## Decisions needed
+## Decisions made (29 December 2026)
 
-1. **Episodes:** the list, titles and slugs above.
-2. **Showing prices.** The repo's rule is that published results never include prices, only ratios. This season cannot show payback without money. Proposed: provider rates live in one dated file with sources, in S6 only; Halvard's own costs are shown in pounds and marked invented; decks lead with ratios and break-even volumes, which last longer than prices.
+1. **Episodes:** the list, titles and slugs above are approved.
+2. **Showing prices.** The repo's rule is that published results never include prices, only ratios. This season cannot show payback without money. Approved: provider rates live in one dated file with sources, in S6 only; Halvard's own costs are shown in pounds and marked invented; decks lead with ratios and break-even volumes, which last longer than prices.
 3. **Volume:** 3,200 warranty cases a month, from S3.
 
 ## Build order
 
-1. Rates and assumptions, approved and committed before any result (Gate 1).
+1. [Rates](rates.yaml) and [assumptions](case/assumptions.yaml), committed before any result (Gate 1).
 2. The economics package and usage export, with tests.
 3. E1, E3, E4 and E5; then E2's pre-registration, estimate and run (Gate 2).
 4. E7, E8 and E9; E6 and E10; then E11, E12 and E0.
